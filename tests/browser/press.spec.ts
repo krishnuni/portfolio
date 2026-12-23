@@ -1,7 +1,6 @@
 import { test } from '@playwright/test';
 
-// Compare two compositions for the public index on this design branch only.
-test('review lettering proofs', async ({ page, isMobile }, info) => {
+test('review the public compositions', async ({ page, isMobile }, info) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
   await page.evaluate(() => document.fonts.ready.then(() => true));
@@ -14,11 +13,29 @@ test('review lettering proofs', async ({ page, isMobile }, info) => {
       }
     }
   };
-  await capture('stacked');
-  if (isMobile) {
-    await page.addStyleTag({content:'.print{aspect-ratio:1.32}.moon-position{transform:translate(1040px,92px) scale(1.8)}.given{transform:translate(80px,-100px) scale(3.8)}.family{transform:translate(66px,375px) scale(2.44)}#near{display:none}.paths{transform:translate(-150px,90px) scale(1.1)}'});
-  } else {
-    await page.addStyleTag({content:'.given{transform:translate(55px,294px) scale(1.78)}.family{transform:translate(437px,294px) scale(1.78)}.moon-position{transform:translate(854px,153px) scale(.96)}.paths{transform:translate(0px,0px) scale(1,1.13)}.print g[clip-path="url(#near)"]{display:none}'});
+  for (const id of ['top','hush','gateway','search-atlas']) {
+    if (id !== 'top') {
+      const el=page.locator('#'+id);
+      await el.evaluate(el=>el.scrollIntoView());
+      await el.locator('img:visible').evaluateAll(images=>Promise.all(images.map(image=>(image as HTMLImageElement).decode())));
+      await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+    }
+    await capture(id);
   }
-  await capture('alt');
+  if (!isMobile) {
+    await page.goto('work/gateway/');
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    await capture('case');
+    await page.setViewportSize({width:1280,height:720});
+    await page.goto('./');
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    await capture('laptop');
+    await page.setViewportSize({width:320,height:700});
+    await capture('small');
+  }
+  await page.emulateMedia({ reducedMotion:'no-preference' });
+  await page.goto('./');
+  await page.mouse.move(1220,430);
+  await page.waitForTimeout(1850);
+  await capture('live');
 });

@@ -1,4 +1,4 @@
-import { signature, plate, vignette } from './illustrations.mjs';
+import { signature, plate, vignette, fan } from './illustrations.mjs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const projects = JSON.parse(await readFile('src/content/projects.json', 'utf8'));
@@ -30,6 +30,7 @@ const nav = (home) => `
   <div class="wrap header-inner">
     <a class="wordmark" href="${url()}" aria-label="Vai Krishnan, home">${signature}</a>
     <span class="byline">Software Engineering at UWA<span>Perth, Australia</span></span>
+    ${home ? '<button type="button" class="motion" data-motion hidden aria-label="Pause motion"><span aria-hidden="true"></span></button>' : ''}
     <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-navigation">Menu<span aria-hidden="true"></span></button>
     <nav id="site-navigation" aria-label="Main navigation">
       <a ${home ? 'data-section-link' : ''} href="${url()}#work">Work</a>
@@ -42,7 +43,7 @@ const nav = (home) => `
 const footer = () =>
   `<footer class="site-footer"><div class="wrap footer-inner"><span>© ${new Date().getFullYear()} Vai Krishnan</span><span>Perth, Western Australia</span><a href="https://github.com/krishnuni/portfolio">Site source ${external}</a><a href="${url('third-party-notices.txt')}">Colophon &amp; credits</a><a class="back-top" href="#top">Back to top ↑</a></div></footer>`;
 const head = (title, description, path = '', image = 'media/social.png') =>
-  `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141416"><meta name="color-scheme" content="light"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="author" content="Vai Krishnan"><link rel="canonical" href="${origin + path}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin + path}"><meta property="og:image" content="${origin + image}"><meta property="og:image:alt" content="Vai Krishnan’s software engineering portfolio featuring Hush, Gateway and Search Atlas"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="${url('favicon.svg')}"><link rel="preload" as="font" type="font/woff2" href="${url('fonts/Figtree-Latin.woff2')}" crossorigin><link rel="preload" as="font" type="font/ttf" href="${url('fonts/InstrumentSerif-Regular.ttf')}" crossorigin><link rel="stylesheet" href="/src/style.css"><script type="module" src="/src/main.ts"></script><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Vai Krishnan', url: origin, email: 'mailto:vaikrish8@gmail.com', sameAs: ['https://github.com/krishnuni'], affiliation: { '@type': 'CollegeOrUniversity', name: 'The University of Western Australia' }, jobTitle: 'Software engineering student' })}</script></head><body id="top"><noscript><style>.menu-toggle,.search-study,.reading-study,.surface-controls,.cutaway-toolbar,.cutaway-control{display:none!important}#site-navigation{display:flex;gap:12px;position:static;padding:0;border:0}#site-navigation a{font-size:14px}.nav-contact svg{display:none}@media(max-width:365px){.signature{width:42px}#site-navigation{gap:9px}#site-navigation a{font-size:13px}}</style></noscript><a class="skip-link" href="#main">Skip to content</a>`;
+  `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141416"><meta name="color-scheme" content="light"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="author" content="Vai Krishnan"><link rel="canonical" href="${origin + path}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin + path}"><meta property="og:image" content="${origin + image}"><meta property="og:image:alt" content="Vai Krishnan’s software engineering portfolio featuring Hush, Gateway and Search Atlas"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="${url('favicon.svg')}"><link rel="preload" as="font" type="font/woff2" href="${url('fonts/Figtree-Latin.woff2')}" crossorigin><link rel="stylesheet" href="/src/style.css"><script type="module" src="/src/main.ts"></script><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Vai Krishnan', url: origin, email: 'mailto:vaikrish8@gmail.com', sameAs: ['https://github.com/krishnuni'], affiliation: { '@type': 'CollegeOrUniversity', name: 'The University of Western Australia' }, jobTitle: 'Software engineering student' })}</script></head><body id="top"><noscript><style>.menu-toggle,.byline,.search-study,.reading-study,.surface-controls,.cutaway-toolbar,.cutaway-control{display:none!important}#site-navigation{display:flex;gap:12px;position:static;padding:0;border:0}#site-navigation a{font-size:14px}.nav-contact svg{display:none}@media(max-width:365px){.signature{width:42px}#site-navigation{gap:9px}#site-navigation a{font-size:13px}}</style></noscript><a class="skip-link" href="#main">Skip to content</a>`;
 function layout({ title, description, path = '', body, home = false }) {
   return (
     head(title, description, path) +
@@ -76,7 +77,7 @@ const projectHeading = (p) => `
 const projectActions = (p) => `
   <div class="project-actions">
     <a class="button" href="${p.live}"><span>Open <span class="full-name">${esc(p.name)}</span><span class="short-name">app<span class="sr-only"> — ${esc(p.name)}</span></span></span>${external}</a>
-    <a class="text-link" href="${url('work/' + p.id + '/')}">Case study ${arrow}</a>
+    <a class="text-link" style="view-transition-name:study-${p.id}" href="${url('work/' + p.id + '/')}">Case study ${arrow}</a>
     <a class="subtle-link" href="${p.repo}">GitHub ${external}</a>
   </div>`;
 const fieldNote = (p, question, detail) => `
@@ -92,7 +93,6 @@ const homeBody = `
   <div class="intro wrap">
     <p>I build software that reads books aloud, traces orbits and shows how algorithms find their way.</p>
     <a class="availability" href="#contact">Open to junior and graduate roles ${arrow}</a>
-    <button type="button" class="motion" data-motion hidden aria-label="Pause motion"><span aria-hidden="true"></span></button>
   </div>
 </section>
 <section class="work-index wrap" id="work" aria-labelledby="work-title">
@@ -101,9 +101,11 @@ const homeBody = `
     ${projects.map(p => `<li><a href="#${p.id}">${vignette(p.id)}<strong>${esc(p.name)}</strong>${arrow}</a></li>`).join('')}
   </ol>
 </section>
-<section id="hush" class="project wrap chapter" aria-labelledby="hush-title">
+<section id="hush" class="hush chapter" aria-labelledby="hush-title">
+ <div class="wrap book-layout">
   <div class="project-title">
     ${projectHeading(hush)}
+    ${fan()}
     <p class="lead">For the written word.<br><i>And the spoken one.</i></p>
   </div>
   ${cutaway(hush)}
@@ -113,15 +115,18 @@ const homeBody = `
     ${projectActions(hush)}
     ${fieldNote(hush, 'Why keep two bookmarks?', 'Turning a page shouldn’t interrupt a sentence. Hush stores separate positions for reading and listening, anchored to the source text. Media events keep the listening position in sync with the audio.')}
   </div>
+ </div>
 </section>
 <section id="gateway" class="gateway chapter" aria-labelledby="gateway-title">
   <div class="wrap">
-    <div class="gateway-head"><div>${projectHeading(gateway)}</div>
-      <p class="lead">The geometry of<br><i>gravitational transport.</i></p></div>
-    <a class="gateway-viewport" href="${gateway.live}" aria-label="Explore Gateway, the live scientific computing application">
-      <img src="${url('media/gateway.webp')}" alt="${esc(gateway.imageAlt)}" width="1440" height="900" loading="lazy" decoding="async">
-    </a>
-    <p class="gateway-caption">Sun–Jupiter manifold family in Gateway. Local experiments use the planar circular restricted three-body model.</p>
+    <div class="gateway-head">
+      <div>${projectHeading(gateway)}</div>
+      <p class="lead">The geometry of<br>gravitational transport.</p>
+    </div>
+    <figure class="crossing" data-crossing hidden>
+      <canvas aria-label="Computed Earth–Moon trajectories crossing through L1" role="img"></canvas>
+      <figcaption>Earth–Moon L1 <span>33 trajectories at the same Jacobi constant</span></figcaption>
+    </figure>
     <div class="gateway-end">
       <div><p>An original Rust engine computes periodic orbits and invariant manifolds. In the browser, you can change a parameter and explore the resulting geometry in 3D.</p>
       ${tags(gateway)}${projectActions(gateway)}</div>
@@ -130,9 +135,14 @@ const homeBody = `
         <a class="text-link" href="${gateway.evidence}">Numerical evidence ${external}</a>
       </div>
     </div>
+    <a class="gateway-viewport" href="${gateway.live}" aria-label="Explore Gateway, the live scientific computing application">
+      <img src="${url('media/gateway.webp')}" alt="${esc(gateway.imageAlt)}" width="1440" height="900" loading="lazy" decoding="async">
+    </a>
+    <p class="gateway-caption">Sun–Jupiter manifold family in Gateway. Local experiments use the planar circular restricted three-body model.</p>
   </div>
 </section>
-<section id="search-atlas" class="project wrap chapter atlas" aria-labelledby="search-atlas-title">
+<section id="search-atlas" class="atlas chapter" aria-labelledby="search-atlas-title">
+ <div class="wrap project">
   <div class="project-title">
     ${projectHeading(atlas)}
     <p class="lead">A shorter path can cost more.</p>
@@ -151,10 +161,11 @@ const homeBody = `
     ${projectActions(atlas)}
     ${fieldNote(atlas, 'How does rewind work?', 'Search Atlas records decisions and reconstructs state from packed transitions and checkpoints. You can inspect the actual search history, and benchmark the engine independently of playback speed.')}
   </div>
+ </div>
 </section>
 <section id="about" class="about wrap chapter" aria-labelledby="about-title">
   <div class="about-top">
-    <div><h2 id="about-title">About <i>me</i></h2></div>
+    <div><h2 id="about-title">About me</h2><div class="emblem" aria-hidden="true">${signature}</div></div>
     <div class="about-copy">
       <p class="large-copy">I’m Vai, a final-year Software Engineering student at the University of Western Australia, based in Perth.</p>
       <p>I usually start with something I want to use or a question I can’t leave alone. If I read ahead while listening to a book, how do I get back to the last sentence I heard? Where can a spacecraft go if it lets gravity do the work?</p>
@@ -173,7 +184,7 @@ const homeBody = `
 </section>
 <section id="contact" class="contact chapter" aria-labelledby="contact-title">
   <div class="wrap contact-layout">
-    <div><h2 id="contact-title">Get in <i>touch</i></h2>
+    <div><h2 id="contact-title">Get in touch</h2>
       <p>Based in Perth, Western Australia. I’m interested in junior and graduate software development roles after graduation.</p>
     </div>
     <div><a class="contact-email" href="mailto:vaikrish8@gmail.com">vaikrish8@gmail.com ${external}</a>
@@ -203,7 +214,7 @@ for (const [i, p] of projects.entries()) {
           <a class="text-link back-link" href="${url()}#work">← Selected work</a>
           <p class="eyebrow"><span>${p.number}</span> ${esc(p.category)}</p>
         </div>
-        <div class="case-identity">
+        <div class="case-identity" style="view-transition-name:study-${p.id}">
           <div>
             <h1>${p.id === 'hush' ? 'hush<span aria-hidden="true">.</span>' : esc(p.name)}</h1>
             <p class="case-tagline">${esc(p.tagline)}</p>
@@ -243,7 +254,7 @@ await writeFile(
     description:
       'Education and experience: UWA Software Engineering, Rhombuz.io internship, and selected software projects. Read or download Vai Krishnan’s CV.',
     path: 'resume/',
-    body: `<section class="wrap resume-section section-space"><p class="eyebrow">Résumé / Curriculum vitae</p><div class="resume-heading"><div><h1>Vai <i>Krishnan</i></h1><p>Final-year Software Engineering at UWA.<br>Australian citizen · Perth, Western Australia.</p></div><div>${action(url('documents/Vai_Krishnan_CV.pdf'), 'Download the PDF', '', download)}<a class="text-link" href="mailto:vaikrish8@gmail.com">Get in touch ${external}</a></div></div><div class="resume-context"><p>This is my October 2026 CV. The portfolio case studies cover Hush, Gateway and Search Atlas in more detail.</p><a class="text-link" href="${url()}#work">Explore the projects ${arrow}</a></div><object class="cv-document" type="application/pdf" data="${url('documents/Vai_Krishnan_CV.pdf')}" aria-label="Vai Krishnan curriculum vitae"><p>Your browser can open the CV directly. <a href="${url('documents/Vai_Krishnan_CV.pdf')}">Open the PDF</a>.</p></object><p class="study-help">If the document preview is unavailable on your device, use Download the PDF above.</p></section>`,
+    body: `<section class="wrap resume-section section-space"><p class="eyebrow">Résumé / Curriculum vitae</p><div class="resume-heading"><div><h1>Vai Krishnan</h1><p>Final-year Software Engineering at UWA.<br>Australian citizen · Perth, Western Australia.</p></div><div>${action(url('documents/Vai_Krishnan_CV.pdf'), 'Download the PDF', '', download)}<a class="text-link" href="mailto:vaikrish8@gmail.com">Get in touch ${external}</a></div></div><div class="resume-context"><p>This is my October 2026 CV. The portfolio case studies cover Hush, Gateway and Search Atlas in more detail.</p><a class="text-link" href="${url()}#work">Explore the projects ${arrow}</a></div><object class="cv-document" type="application/pdf" data="${url('documents/Vai_Krishnan_CV.pdf')}" aria-label="Vai Krishnan curriculum vitae"><p>Your browser can open the CV directly. <a href="${url('documents/Vai_Krishnan_CV.pdf')}">Open the PDF</a>.</p></object><p class="study-help">If the document preview is unavailable on your device, use Download the PDF above.</p></section>`,
   }),
 );
 await writeFile(
@@ -251,7 +262,7 @@ await writeFile(
   layout({
     title: 'Page not found — Vai Krishnan',
     description: 'Return to Vai Krishnan’s selected software engineering work.',
-    body: `<section class="wrap section-space not-found"><p class="eyebrow">Error 404</p><h1>Page <i>not found</i></h1><p>The page may have moved. You can find all three projects on the homepage.</p>${action(url(), 'Back to the portfolio')}</section>`,
+    body: `<section class="wrap section-space not-found"><p class="eyebrow">Error 404</p><h1>Page not found</h1><p>The page may have moved. You can find all three projects on the homepage.</p>${action(url(), 'Back to the portfolio')}</section>`,
   }),
 );
 const paths = ['', 'work/hush/', 'work/gateway/', 'work/search-atlas/', 'resume/'];

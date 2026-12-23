@@ -1,3 +1,5 @@
+import { strand, strands } from '../src/lib/ribbon.ts';
+
 // Each letter uses a 100 unit cap height, a 74 unit x-height and the same angled cuts.
 const shoulder = 'V26H21V36Q29 24 45 24C62 24 71 35 71 54V100H49V57Q49 43 37 43Q22 43 22 59V100Z';
 const forms = {
@@ -20,18 +22,8 @@ export const signature = `<svg viewBox="0 0 82 44" aria-hidden="true" class="sig
   <path fill="currentColor" d="M0 1H14L24 30L34 1H48L32 43H16ZM50 1H63L55 21L68 1H82L65 22L76 43H60L53 26L47 43H34Z"/>
 </svg>`;
 
-const lerp = (a,b,t) => +(a + (b-a)*t).toFixed(1);
-function strand(t) {
-  const mix = (a,b) => lerp(a,b,t);
-  return `M-110 ${mix(489,327)}
-    C133 ${mix(447,79)} 289 ${mix(116,510)} ${mix(543,563)} ${mix(238,237)}
-    S${mix(1177,1278)} ${mix(14,-157)} ${mix(1240,1335)} ${mix(115,74)}
-    C${mix(1330,1480)} ${mix(285,408)} ${mix(587,434)} ${mix(382,395)} ${mix(425,475)} ${mix(272,254)}
-    S710 ${mix(3,76)} 968 ${mix(149,171)}
-    S1318 ${mix(561,681)} 1540 ${mix(289,569)}`;
-}
 function sweep() {
-  return Array.from({length:29},(_,i)=>`<path d="${strand(i/28)}"/>`).join('');
+  return Array.from({length:strands},(_,i)=>`<path d="${strand(i/(strands-1))}"/>`).join('');
 }
 function sky() {
   // Seeded points keep the print identical through page transitions.
@@ -49,14 +41,13 @@ export function plate(url) {
   <svg class="print" viewBox="0 0 1440 600" aria-hidden="true">
     <defs>
       <clipPath id="limb"><circle r="135"/></clipPath>
-      <g id="current" fill="none" stroke="var(--red)" stroke-width="2.35">${sweep()}</g>
-      <clipPath id="near"><path d="M-3 5L330 0V274H-3ZM700 269L1242 182L1265 326L700 360Z"/></clipPath>
+      <g id="current" fill="none" stroke="var(--red)" stroke-width="2.1">${sweep()}</g>
       <path id="track" d="M-310 0a310 85 0 1 0 620 0a310 85 0 1 0-620 0"/>
     </defs>
     <g class="sky" fill="#ebebfa" opacity=".7">${sky()}</g>
-    <g class="paths"><use href="#current"/></g>
+    <g class="paths"><g class="silk"><use href="#current"/></g></g>
     <g class="moon-position">
-      <g class="moon">
+      <g class="moon" style="isolation:isolate">
         <use href="#track" transform="rotate(-21)" stroke="var(--purple)" stroke-width="2" fill="none"/>
         <g clip-path="url(#limb)">
           <image x="-143" y="-143" width="286" height="286" href="${url('media/luna.webp')}"/>
@@ -67,16 +58,23 @@ export function plate(url) {
       </g>
     </g>
     <g fill="currentColor">
-      <g class="given">${letters('Vai',[0,79,156])}</g>
-      <g class="family">${letters('Krishnan',[0,86,137,162,234,312,387,464])}</g>
+      <g class="given">${letters('Vai',[0,84,161])}</g>
+      <g class="family">${letters('Krishnan',[0,95,147,173,246,324,399,476])}</g>
     </g>
-    <g clip-path="url(#near)"><g class="paths"><use href="#current"/></g></g>
     <g class="sparks">
-      ${flare(650,80,16,'var(--lime)')}${flare(176,497,21,'var(--purple)')}${flare(1320,325,12,'currentColor')}
+      ${flare(628,62,13,'var(--lime)')}${flare(135,469,18,'var(--purple)')}${flare(1320,325,12,'currentColor')}
     </g>
   </svg></h1>`;
 }
 
+// The leaves of the book rotate on a shared spine as the reader scrolls.
+export function fan() {
+  const pages = Array.from({length:20}, (_,i) =>
+    `<path class="page" style="--leaf:${i-9.5}" transform="rotate(${(i-9.5)*7.7} 180 206)"
+      d="M180 206C168 152 163 100 181 24L215 11Q180 106 180 206Z"/>`
+  ).join('');
+  return `<svg aria-hidden="true" class="fan" viewBox="0 0 360 242"><g fill="var(--petal)" stroke="var(--paper)" stroke-width="1.5">${pages}</g></svg>`;
+}
 function pages() {
   return Array.from({length:10},(_,i)=>`<path class="leaf" d="M48 83Q46 67 ${5+4*i} ${43-i*3}L${10+4*i} ${27-i*2}Q47 52 48 83ZM48 83Q50 67 ${91-4*i} ${43-i*3}L${86-4*i} ${27-i*2}Q49 52 48 83Z"/>`).join('');
 }
@@ -90,4 +88,3 @@ export function vignette(id) {
   return `<svg class="vignette" viewBox="0 0 96 96" aria-hidden="true" stroke="currentColor"
     fill="none" stroke-width="2.25">${({ hush: pages, gateway: trajectories, 'search-atlas': terrain })[id]()}</svg>`;
 }
-

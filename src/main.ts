@@ -1,3 +1,4 @@
+import { motion } from './motion.ts';
 import { sampleTerrain, solve } from './lib/search.ts';
 import type { Algorithm, Terrain, SearchResult } from './lib/search.ts';
 
@@ -342,3 +343,6 @@ function mountSearchStudy(root: HTMLElement) {
   draw();
 }
 document.querySelectorAll<HTMLElement>('[data-search-study]').forEach(mountSearchStudy);
+
+const play = document.querySelector<HTMLButtonElement>('[data-motion]');
+if (play && 'IntersectionObserver' in window && 'ResizeObserver' in window) motion(play);
