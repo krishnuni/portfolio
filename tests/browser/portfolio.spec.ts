@@ -51,6 +51,7 @@ test('the weighted search study compares real computed results and supports edit
   await page.goto('./');
   const root = page.locator('[data-search-study]');
   await root.getByRole('button', { name: 'See result', exact: true }).click();
+  await expect(root.getByRole('gridcell', { name: /explored, cost 7/ }).first()).toBeVisible();
   const optimal = Number(await root.locator('[data-search-cost]').innerText());
   expect(optimal).toBeGreaterThan(0);
   await root.getByLabel('Search algorithm', { exact: true }).selectOption('bfs');
@@ -60,9 +61,13 @@ test('the weighted search study compares real computed results and supports edit
   await root.getByLabel('Search history position').focus();
   await page.keyboard.press('Home');
   await expect(root.locator('[data-search-visited]')).toHaveText('0');
+  await root.getByRole('button', { name: 'Step', exact: true }).click();
+  await expect(root.locator('[data-search-run]')).toHaveText('Continue search');
   const cell = root.locator('[data-cell="0"]');
   await expect(cell).toHaveAccessibleName('Row 1, column 1: cost 1');
   await cell.click();
+  await expect(root.locator('[data-search-run]')).toHaveText('Run search');
+  await expect(root.locator('[data-search-progress]')).toBeDisabled();
   await expect(cell).toHaveAccessibleName('Row 1, column 1: wall');
   await root.getByRole('button', { name: 'Reset terrain', exact: true }).click();
   await expect(cell).toHaveAccessibleName('Row 1, column 1: cost 1');
@@ -121,13 +126,18 @@ test('the opening leads to contact and the CV link requests a download', async (
   await expect(page.locator('#contact a[download]')).toHaveAttribute('href', /CV\.pdf$/);
 });
 
-test('the index jumps to each feature and the case studies form a complete circuit', async ({ page }) => {
+test('the index jumps to each feature and the case studies form a complete circuit', async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const id of ['hush', 'gateway', 'search-atlas']) {
     await page.goto('./#work');
     await page.locator(`.project-index a[href="#${id}"]`).click();
     await expect(page).toHaveURL(new RegExp('#' + id + '$'));
-    await page.locator('#' + id).getByRole('link', {name:'Case study',exact:true}).click();
+    const project = page.locator('#' + id);
+    const name = id === 'hush' ? 'Hush' : id === 'gateway' ? 'Gateway' : 'Search Atlas';
+    await expect(project.locator('.project-actions .button')).toHaveAccessibleName(
+      isMobile ? 'Open app — ' + name : 'Open ' + name,
+    );
+    await project.getByRole('link', { name: 'Case study', exact: true }).click();
     await expect(page).toHaveURL(new RegExp('/work/' + id + '/$'));
     await page.locator('.next-project').click();
     const next = id === 'hush' ? 'gateway' : id === 'gateway' ? 'search-atlas' : 'hush';

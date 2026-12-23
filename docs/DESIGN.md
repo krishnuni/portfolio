@@ -1,31 +1,21 @@
-# Design
+# Design direction
 
-A harmonious mineral palette, selected after visual review:
+The first screen introduces Vai, identifies his field and location, and puts the work within reach. The signature, book, trajectories and weighted grid are line drawings. Each index link leads straight to its project. The lunar print illustrates one interest. It has no model, controls or scientific claim.
 
-| Token   | Colour    | Role                                         |
-| ------- | --------- | -------------------------------------------- |
-| Ink     | `#142D30` | Main text, primary controls, Gateway chapter |
-| Teal    | `#36565A` | Active details and surface shading           |
-| Mineral | `#ABC3BF` | Quiet depth and secondary surfaces           |
-| Mist    | `#DAE5DF` | Architecture and reading transitions         |
-| Pearl   | `#F2F1E9` | Background and clear reading surface         |
+## Type and composition
 
-Figtree provides a consistent identity. Large, closely set headings establish scale; body text stays open. Hush's display treatment references its publication character. Actual app typography is preserved inside captures.
+Instrument Serif sets the name, editorial titles and reading passages. Its narrow capitals leave the full name on one line at phone widths. Figtree carries navigation, descriptions and the Search Atlas study. Technology lists read as text, and numerical output uses a monospaced face. The paper background and near-black ink stay consistent across the index and longer pages. Red marks the signature and small details in the drawings. Links and controls keep a readable contrast independently of those marks.
 
-## Composition
+- Hush pairs an editorial reading column with the actual library. Its layered paper edge and italic type reference a book. The library and architecture controls let the reader inspect one system from two sides.
+- Gateway has a dark, full-width break in the page. The Sun–Jupiter capture gets space for the paths to converge. Its caption names the model and the validation link leads directly to the evidence.
+- Search Atlas switches to a sans-serif heading and a blue and ochre grid. The initial route is a deterministic A* result. A reader can change the algorithm, replay a run or edit a cell.
 
-Identity, role, work and résumé are visible immediately. The analytic surface is progressive enhancement. A ruled index leads to three different showcases: Hush's narrative/product spread, Gateway's dark viewport, and Search Atlas's working search study. Expandable notes expose concrete engineering choices. About, experience and contact are ordinary readable HTML.
+Each project keeps the same order of links to the application, case study and source. The project-specific question sits with its answer. The About section keeps earlier experience and the optional surface experiment behind native disclosures.
 
-Case studies use complete documents and standard URLs. Technical depth does not depend on an overlay or canvas.
+## Review and access
 
-## Interaction and access
+The first rendered draft put a running Perth clock beside the signature and playback controls below the Moon. The clock competed with the menu on a phone, the name was too tightly set, and the animation took attention away from the actual tools. The next pass removed both controls, opened the name spacing and used the recovered space for the index.
 
-The hero supports phase scrubbing, play/pause, reset and pointer orientation. Reduced motion and narrow layouts begin paused. Offscreen and hidden-document rendering stops.
+The third pass moved previews directly below their titles on phones and kept the app, study and source links together. A shallower opening for wide screens keeps all three project links in view at 1280 × 720.
 
-The cutaway has named Experience/Structure buttons and a native range. Clipped content is inert until fully revealed; invisible links are kept out of keyboard order. The independent case-study architecture is always readable.
-
-Search uses actual computed output. Its range replays visited history; route cost appears at a completed result. Editing uses buttons, arrow keys and Enter. The small study is explicitly distinct from the complete Search Atlas application.
-
-Semantic landmarks, skip navigation, descriptive media, visible focus and native controls are part of the design. The phone menu is a disclosure. The reading study has named size and appearance controls. Clipboard success is announced only after the operation succeeds; the email link always remains available.
-
-Phone-profile and narrow-frame checks are separate from physical-device certification.
+Check desktop, tablet and phone screenshots at the top of the page and at each project anchor. Inspect headings and links at 320 CSS pixels. Check that focus remains visible, menus dismiss with Escape, the library cutaway does not expose hidden links to the keyboard, and reduced motion is respected. Automated checks complement visual inspection.

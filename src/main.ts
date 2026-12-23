@@ -159,12 +159,13 @@ function mountSearchStudy(root: HTMLElement) {
   function stop() {
     playing = false;
     clearTimeout(timer);
-    run.textContent = result && cursor < result.visited.length ? 'Continue search' : 'Run search';
-    run.setAttribute('aria-pressed', 'false');
   }
   function draw() {
     const seen = new Set(result?.visited.slice(0, cursor) ?? []),
       complete = !!result && cursor === result.visited.length;
+    const label = playing ? 'Pause search' : cursor > 0 && !complete ? 'Continue search' : 'Run search';
+    if (run.textContent !== label) run.textContent = label;
+    run.setAttribute('aria-pressed', String(playing));
     const path = new Set(complete ? result?.path : []),
       walls = new Set(terrain.walls);
     cells.forEach((b, id) => {
@@ -191,9 +192,9 @@ function mountSearchStudy(root: HTMLElement) {
             : walls.has(id)
               ? 'wall'
               : path.has(id)
-                ? 'route'
+                ? `route, cost ${terrain.costs[id]}`
                 : seen.has(id)
-                  ? 'explored'
+                  ? `explored, cost ${terrain.costs[id]}`
                   : `cost ${terrain.costs[id]}`;
       b.setAttribute(
         'aria-label',
@@ -288,8 +289,6 @@ function mountSearchStudy(root: HTMLElement) {
     }
     if (!result || cursor === result.visited.length) compute();
     playing = true;
-    run.textContent = 'Pause search';
-    run.setAttribute('aria-pressed', 'true');
     status.textContent = 'Exploring the terrain.';
     tick();
   });
