@@ -6,12 +6,15 @@ test('homepage, project destinations and the real CV are available', async ({ pa
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('./');
   await expect(page.getByRole('heading', { name: /Vai\s*Krishnan/ })).toBeVisible();
+  await expect(page.locator('[data-surface]')).toHaveAttribute('data-surface-state','loading');
+  await page.locator('[data-sketchbook] summary').click();
   const surface = page.locator('[data-surface]');
   await expect(surface.locator('[data-surface-toggle]')).toBeEnabled({ timeout: 20000 });
   await surface.getByLabel('Surface phase', { exact: true }).focus();
   await page.keyboard.press('Home');
   await expect(surface.getByLabel('Surface phase', { exact: true })).toHaveValue('0');
   await expect(surface.locator('[data-surface-toggle]')).toHaveAttribute('aria-pressed', 'false');
+  await page.locator('[data-sketchbook] summary').click();
   await expect(page.locator('section#hush')).toBeVisible();
   for (const id of ['hush', 'gateway', 'search-atlas']) {
     const response = await request.get(`work/${id}/`);
@@ -96,7 +99,7 @@ test('reduced-motion presentation and selected pages pass automated accessibilit
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const path of ['./', 'work/hush/', 'resume/']) {
+  for (const path of ['./', 'work/hush/', 'work/gateway/', 'work/search-atlas/', 'resume/', '404.html']) {
     await page.goto(path);
     await page.locator('h1').waitFor();
     // Font/paint completion avoids checking temporary fallback layout.
@@ -108,5 +111,35 @@ test('reduced-motion presentation and selected pages pass automated accessibilit
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
+  }
+});
+
+test('the plate pauses for reduced motion and can be moved with the keyboard', async ({page}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./');
+  const play = page.locator('[data-play]');
+  await expect(play).toHaveAttribute('aria-pressed', 'false');
+  await play.click();
+  await expect(play).toHaveAttribute('aria-pressed', 'true');
+  const phase = page.getByRole('slider', {name:'Orbit position'});
+  await phase.press('Home');
+  await expect(play).toHaveAttribute('aria-pressed', 'false');
+  await phase.press('ArrowRight');
+  await expect(phase).toHaveValue('1');
+  await expect(page.locator('[data-near]')).toHaveAttribute('visibility','visible');
+  await expect(page.locator('a[download]').first()).toHaveAttribute('href', /CV\.pdf$/);
+});
+
+test('the index jumps to each feature and the case studies form a complete circuit', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const id of ['hush', 'gateway', 'search-atlas']) {
+    await page.goto('./#work');
+    await page.locator(`.project-index a[href="#${id}"]`).click();
+    await expect(page).toHaveURL(new RegExp('#' + id + '$'));
+    await page.locator('#' + id).getByRole('link', {name:'Case study',exact:true}).click();
+    await expect(page).toHaveURL(new RegExp('/work/' + id + '/$'));
+    await page.locator('.next-project').click();
+    const next = id === 'hush' ? 'gateway' : id === 'gateway' ? 'search-atlas' : 'hush';
+    await expect(page).toHaveURL(new RegExp('/work/' + next + '/$'));
   }
 });

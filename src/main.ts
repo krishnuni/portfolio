@@ -1,4 +1,4 @@
-import './style.css';
+import { mountPlate } from './plate.ts';
 import { sampleTerrain, solve } from './lib/search.ts';
 import type { Algorithm, Terrain, SearchResult } from './lib/search.ts';
 
@@ -37,40 +37,54 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((butto
   });
 });
 
-// A progressive enhancement: no content is hidden before this observer exists.
-if (!reduced.matches && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
-          observer.unobserve(entry.target);
-        }
-      }
-    },
-    { threshold: 0.07 },
-  );
-  document.querySelectorAll('[data-reveal]').forEach((element) => {
-    element.classList.add('will-reveal');
-    observer.observe(element);
+// Perth time is computed locally and never requests the visitor's location.
+const clock = document.querySelector<HTMLTimeElement>('[data-clock]');
+if (clock) {
+  const format = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Australia/Perth', hourCycle: 'h23', hour: '2-digit', minute: '2-digit',
   });
+  function updateClock() {
+    const time = format.format(new Date());
+    const [h, m] = time.split(':').map(Number);
+    clock!.dateTime = time;
+    clock!.textContent = time + ' AWST';
+    document.querySelector('[data-hour]')?.setAttribute('transform', `rotate(${h * 30 + m / 2} 12 12)`);
+    document.querySelector('[data-minute]')?.setAttribute('transform', `rotate(${m * 6} 12 12)`);
+  }
+  updateClock();
+  window.setInterval(updateClock, 15000);
 }
-const sectionLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')];
-if (sectionLinks.length) {
-  const sections = document.querySelectorAll('main section[id]');
-  const current = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        sectionLinks.forEach((l) => {
-          if (l.hash === '#' + e.target.id) l.setAttribute('aria-current', 'location');
-          else l.removeAttribute('aria-current');
-        });
-      }
-    },
-    { rootMargin: '-25% 0px -60% 0px' },
-  );
-  sections.forEach((s) => current.observe(s));
+
+const plate = document.querySelector<HTMLElement>('[data-plate]');
+if (plate) mountPlate(plate);
+document.addEventListener('click', (event) => {
+  if (event.target instanceof Element && !event.target.closest('.site-header')) closeMenu();
+});
+navigation?.addEventListener('focusout', (event) => {
+  if (event.relatedTarget instanceof Node && !navigation.contains(event.relatedTarget) &&
+      event.relatedTarget !== menuButton) closeMenu();
+});
+const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')];
+if (links.length) {
+  const sections = links.map((link) => document.getElementById(link.hash.slice(1))!);
+  let pending = false;
+  function highlight() {
+    pending = false;
+    const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const current = end ? sections.length - 1 :
+      sections.reduce((last, section, i) => section.getBoundingClientRect().top <= innerHeight * .35 ? i : last, -1);
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  const queue = () => {
+    if (!pending) requestAnimationFrame(highlight);
+    pending = true;
+  };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  highlight();
 }
 
 // Project architecture cutaway. Native range + named buttons cover every input.
@@ -136,17 +150,15 @@ if (surfaceRoot) {
       }
     }
   };
-  if ('requestIdleCallback' in window)
-    window.requestIdleCallback(
-      () => {
-        void load();
-      },
-      { timeout: 1200 },
-    );
-  else
-    setTimeout(() => {
+  const sketch = surfaceRoot.closest('details');
+  if (sketch && !sketch.open) {
+    const onToggle = () => {
+      if (!sketch.open) return;
+      sketch.removeEventListener('toggle', onToggle);
       void load();
-    }, 250);
+    };
+    sketch.addEventListener('toggle', onToggle);
+  } else void load();
 }
 
 function mountSearchStudy(root: HTMLElement) {
@@ -216,6 +228,7 @@ function mountSearchStudy(root: HTMLElement) {
     progress.max = String(result?.visited.length || 1);
     progress.value = String(cursor);
     progress.disabled = !result;
+    if (!complete && result && !playing) status.textContent = 'Reviewing search history.';
     if (complete)
       status.textContent = result?.found
         ? 'Route found. Change the algorithm to compare the same terrain.'
@@ -289,6 +302,7 @@ function mountSearchStudy(root: HTMLElement) {
   run.addEventListener('click', () => {
     if (playing) {
       stop();
+      draw();
       return;
     }
     if (!result || cursor === result.visited.length) compute();
@@ -308,7 +322,7 @@ function mountSearchStudy(root: HTMLElement) {
     terrain = sampleTerrain();
     result = null;
     cursor = 0;
-    status.textContent = 'Weighted passage restored. The dark cells cost seven to enter.';
+    status.textContent = 'Weighted passage restored. Cells marked 7 cost seven to enter.';
     draw();
   });
   root.querySelector('[data-search-finish]')?.addEventListener('click', () => {
@@ -329,11 +343,18 @@ function mountSearchStudy(root: HTMLElement) {
     cursor = Number(progress.value);
     draw();
   });
-  new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting && playing) stop();
-  }).observe(root);
+  function pauseSearch() {
+    if (!playing) return;
+    stop();
+    draw();
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) pauseSearch();
+    }).observe(root);
+  }
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stop();
+    if (document.hidden) pauseSearch();
   });
   draw();
 }

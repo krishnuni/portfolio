@@ -1,6 +1,9 @@
 Vai Krishnan — Portfolio
 
-Original portfolio implementation and analytic surface study.
+Original portfolio implementation, line drawings and analytic surface study.
+Moon illustration generated with OpenAI image generation. It is decorative, not observational data.
+Instrument Serif — SIL Open Font License 1.1, see fonts/OFL-InstrumentSerif.txt.
+https://github.com/Instrument/instrument-serif
 Project screenshots are actual captures from Hush, Gateway and Search Atlas, used to document the corresponding work.
 CV: user-supplied October 2026 PDF, reproduced unchanged.
 
