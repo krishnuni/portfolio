@@ -1,21 +1,19 @@
-# Architecture
+# Implementation
 
-The portfolio is a static multi-page application with separately loaded interactions.
+The generator reads the project manifest and produces six complete HTML documents. Vite processes the shared stylesheet and TypeScript entry point and copies the public fonts, images and CV. Canonical URLs and the asset base are separate so the same source can run at a domain root or under a project path.
 
-`projects.json` and `generate-pages.mjs` produce complete HTML. Vite compiles TypeScript/CSS, rewrites assets for the selected base path and copies public resources. The build verifier checks local references, landmarks and the actual CV PDF.
+## Illustration
 
-The main browser module enhances only the controls present on its current document. The hero imports Three.js after the initial document. WebGL failure loads an independent Canvas renderer of the same analytic field. If neither renderer works, the SVG remains and unavailable controls are removed.
+The generator composes an inline SVG from the lunar illustration, drawn tracks and a clip path for the foreground lines. The page can render the illustration with scripting disabled. It is decorative and does not represent measurements or use Gateway’s numerical model.
 
-## Surface
+The original surface study lives in a disclosure below experience. Only opening that disclosure imports the Three.js renderer. If WebGL is unavailable, the independent Canvas projection uses the same analytic height function. A static SVG remains available without either renderer.
 
-`surface-math.ts` defines original decorative geometry, not orbital data. Each renderer owns phase, orientation and animation lifetime. Pixel density is bounded; visibility pauses work and page exit releases observers/resources. The Canvas renderer retains playback and scrubbing without GPU availability.
+## Project controls
 
-## Search
+Hush’s library cutaway pairs an application capture with a build-time architecture list. The partially covered list is inert. The dedicated case study also contains the complete list. Its reading sample controls only that sample.
 
-`search.ts` is independent of DOM and rendering. Positive destination costs, cardinal movement and deterministic neighbour order define the scenario. A* and Dijkstra use a binary heap; BFS uses a FIFO queue. Manhattan is admissible here because legal edges cost at least one.
-
-The controller owns playback and editing. Edits or an algorithm change invalidate old output. Route and cost come from the selected run. The full Search Atlas worker/checkpoint architecture belongs to that separate application.
+The small terrain in Search Atlas uses a separate solver. Each cardinal move costs the positive weight of its destination. A* and Dijkstra use a binary heap and BFS uses a FIFO queue. Manhattan distance is admissible because each edge costs at least one. The controller invalidates replay history when the scenario or algorithm changes. Route cost and movement count appear at the final frame. The full worker and checkpoint implementation belongs to the linked application.
 
 ## Delivery
 
-Project content is curated at build time. No GitHub token or runtime repository request is shipped. Fonts, media, PDF and scripts are same-origin resources. There is no analytics SDK or third-party contact backend.
+The build checks the HTML landmarks, local references and PDF header. Browser tests exercise production files through Vite preview. The source has no analytics service, repository token or contact backend. Only explicit links take the reader to the project applications or GitHub.
