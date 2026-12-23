@@ -1,6 +1,5 @@
 import { signature, plate, vignette } from './illustrations.mjs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { resolve } from 'node:path';
 
 const projects = JSON.parse(await readFile('src/content/projects.json', 'utf8'));
 const rawBase = process.env.BASE_PATH ?? '/';
@@ -30,11 +29,6 @@ const nav = (home) => `
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="wordmark" href="${url()}" aria-label="Vai Krishnan, home">${signature}</a>
-    <div class="location">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>
-        <path data-hour d="M12 12V6.5"/><path data-minute d="M12 12V4"/></svg>
-      Perth, WA <time data-clock>AWST</time>
-    </div>
     <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-navigation">Menu<span aria-hidden="true"></span></button>
     <nav id="site-navigation" aria-label="Main navigation">
       <a ${home ? 'data-section-link' : ''} href="${url()}#work">Work</a>
@@ -62,14 +56,14 @@ function architecture(p) {
   return `<div class="architecture-sheet"><span class="eyebrow">${esc(p.name)}</span><h3>Architecture</h3><ol class="architecture-flow">${p.architecture.map((x, i) => `<li><span class="flow-number">0${i + 1}</span><span>${esc(x)}</span></li>`).join('')}</ol><a class="text-link" href="${p.repo}/blob/main/docs/${p.id === 'hush' ? 'NARRATION.md' : 'ARCHITECTURE.md'}">Inspect the architecture ${external}</a></div>`;
 }
 function cutaway(p) {
-  return `<div class="cutaway" data-cutaway style="--cut:100%"><div class="cutaway-toolbar"><span class="eyebrow">Library view</span><div class="view-switch" role="group" aria-label="${esc(p.name)} preview view"><button type="button" data-layer="experience" aria-pressed="true">Experience</button><button type="button" data-layer="structure" aria-pressed="false">Structure</button></div></div><div class="cutaway-stage"><img src="${url('media/' + p.image)}" alt="${esc(p.imageAlt)}" width="1440" height="${p.id === 'hush' ? 1441 : p.id === 'gateway' ? 900 : 1015}" loading="lazy" decoding="async"><div class="cutaway-reveal" inert aria-hidden="true">${architecture(p)}</div><span class="cutaway-seam" aria-hidden="true"></span></div><label class="cutaway-control"><span>Reveal architecture</span><input data-cutaway-range type="range" min="0" max="100" value="0" aria-label="Reveal ${esc(p.name)} architecture"><span aria-hidden="true">↔</span></label><div class="image-credit"><span>Actual application capture</span><a href="${url('media/' + p.image)}">View image ${external}</a></div></div>`;
+  return `<div class="cutaway" data-cutaway style="--cut:100%"><div class="cutaway-toolbar"><div class="view-switch" role="group" aria-label="${esc(p.name)} preview view"><button type="button" data-layer="experience" aria-pressed="true">Library</button><button type="button" data-layer="structure" aria-pressed="false">Architecture</button></div></div><div class="cutaway-stage"><img src="${url('media/' + p.image)}" alt="${esc(p.imageAlt)}" width="1440" height="${p.id === 'hush' ? 1441 : p.id === 'gateway' ? 900 : 1015}" loading="lazy" decoding="async"><div class="cutaway-reveal" inert aria-hidden="true">${architecture(p)}</div><span class="cutaway-seam" aria-hidden="true"></span></div><label class="cutaway-control"><span>Compare views</span><input data-cutaway-range type="range" min="0" max="100" value="0" aria-label="Reveal ${esc(p.name)} architecture"><span aria-hidden="true">↔</span></label><div class="image-credit"><span>Hush on desktop</span><a href="${url('media/' + p.image)}">View image ${external}</a></div></div>`;
 }
 
 function readingStudy() {
   return `<div class="reading-study" data-reading-study style="--reading-size:22px"><div class="reading-toolbar"><span class="eyebrow">Reading sample</span><div class="view-switch" role="group" aria-label="Reading study appearance"><button type="button" data-reading-theme="day" aria-pressed="true">Day</button><button type="button" data-reading-theme="night" aria-pressed="false">Night</button></div></div><blockquote class="reading-excerpt"><p>I paused the recording halfway through a sentence, turned back three pages and found the line I’d been thinking about all morning.</p><cite>An original sample for this portfolio.</cite></blockquote><label class="reading-size">Type size<input aria-label="Reading study type size" type="range" min="18" max="32" value="22"><output>22 px</output></label></div>`;
 }
 function searchStudy() {
-  return `<div class="search-study" data-search-study><div class="search-toolbar"><div><span class="eyebrow">Try a search</span><h3>Compare routes</h3></div><label class="select-label">Algorithm<select data-search-algorithm aria-label="Search algorithm"><option value="astar">A* search</option><option value="dijkstra">Dijkstra</option><option value="bfs">Breadth-first</option></select></label></div><div class="search-grid" data-search-grid role="grid" aria-label="Interactive pathfinding terrain" aria-describedby="search-help"></div><div class="search-controls"><button type="button" class="button button-small" data-search-run aria-pressed="false">Run search</button><button type="button" class="quiet-button" data-search-step>Step</button><button type="button" class="quiet-button" data-search-finish>See result</button><button type="button" class="quiet-button" data-search-reset>Reset terrain</button></div><label class="search-playback">Search history<input data-search-progress type="range" min="0" max="1" value="0" aria-label="Search history position" disabled></label><div class="search-metrics"><span><strong data-search-visited>0</strong> visited</span><span><strong data-search-cost>—</strong> route cost</span><span><strong data-search-moves>—</strong> moves</span></div><p class="search-status" data-search-status role="status" aria-live="polite">Cells marked 7 cost seven to enter. A* and Dijkstra minimise cost. BFS minimises moves.</p><p id="search-help" class="study-help">Find a route from S to G. Select a cell to toggle a wall, or use the arrow keys and Enter. This example runs here. Open Search Atlas for the full laboratory.</p></div>`;
+  return `<div class="search-study" data-search-study><div class="search-toolbar"><div><span class="eyebrow">Weighted terrain</span><h3>Compare routes</h3></div><label class="select-label">Algorithm<select data-search-algorithm aria-label="Search algorithm"><option value="astar">A* search</option><option value="dijkstra">Dijkstra</option><option value="bfs">Breadth-first</option></select></label></div><div class="search-grid" data-search-grid role="grid" aria-label="Interactive pathfinding terrain" aria-describedby="search-help"></div><div class="search-controls"><button type="button" class="button button-small" data-search-run aria-pressed="false">Run search</button><button type="button" class="quiet-button" data-search-step>Step</button><button type="button" class="quiet-button" data-search-finish>See result</button><button type="button" class="quiet-button" data-search-reset>Reset terrain</button></div><label class="search-playback">Search history<input data-search-progress type="range" min="0" max="1" value="0" aria-label="Search history position" disabled></label><div class="search-metrics"><span><strong data-search-visited>0</strong> visited</span><span><strong data-search-cost>—</strong> route cost</span><span><strong data-search-moves>—</strong> moves</span></div><p class="search-status" data-search-status role="status" aria-live="polite">Cells marked 7 cost seven to enter. A* and Dijkstra minimise cost. BFS minimises moves.</p><p id="search-help" class="study-help">Find a route from S to G. Select a cell to toggle a wall, or use the arrow keys and Enter. This example runs here. Open Search Atlas for the full laboratory.</p></div>`;
 }
 
 const cv = url('documents/Vai_Krishnan_CV.pdf');
@@ -77,7 +71,7 @@ const resume = url('resume/');
 const [hush, gateway, atlas] = projects;
 const projectHeading = (p) => `
   <p class="eyebrow"><span>${p.number}</span> ${esc(p.category)}</p>
-  <h2 id="${p.id}-title">${esc(p.name)}</h2>`;
+  <h2 id="${p.id}-title">${p.id === 'hush' ? 'hush<span aria-hidden="true">.</span>' : esc(p.name)}</h2>`;
 const projectActions = (p) => `
   <div class="project-actions">
     ${action(p.live, 'Open ' + esc(p.name), '', external)}
@@ -94,16 +88,10 @@ const fieldNote = (p, question, detail) => `
 const homeBody = `
 <section class="hero wrap" aria-labelledby="hero-title">
   <div class="introduction">
-    <p class="discipline"><svg viewBox="0 0 32 32" aria-hidden="true">
-      ${Array.from({length:6}, (_,i)=>`<path transform="rotate(${i*30} 16 16)" d="M16 1v30"/>`).join('')}
-    </svg> Software engineering &nbsp; / &nbsp; UWA</p>
+    <p class="discipline">Software Engineering at UWA <span aria-hidden="true">·</span> Perth, WA</p>
     <h1 id="hero-title">Vai Krishnan</h1>
     <p class="intro-copy">I build software that reads books aloud, traces orbits and shows how algorithms find their way.</p>
-    <div class="hero-actions">
-      ${action('#work', 'Explore the work', 'down')}
-      <a class="text-link" href="${resume}">View résumé ${arrow}</a>
-    </div>
-    <p class="availability">Open to junior and graduate developer roles.</p>
+    <a class="availability" href="#contact">Open to junior and graduate roles ${arrow}</a>
   </div>
   ${plate(url)}
 </section>
@@ -132,7 +120,7 @@ const homeBody = `
       <p class="lead">The geometry of<br><i>gravitational transport.</i></p></div>
     <a class="gateway-viewport" href="${gateway.live}" aria-label="Explore Gateway, the live scientific computing application">
       <img src="${url('media/gateway.webp')}" alt="${esc(gateway.imageAlt)}" width="1440" height="900" loading="lazy" decoding="async">
-      <span>Enter the laboratory ${external}</span>
+      
     </a>
     <p class="gateway-caption">Sun–Jupiter manifold family in Gateway. Local experiments use the planar circular restricted three-body model.</p>
     <div class="gateway-end">
@@ -145,10 +133,10 @@ const homeBody = `
     </div>
   </div>
 </section>
-<section id="search-atlas" class="project wrap chapter" aria-labelledby="search-atlas-title">
+<section id="search-atlas" class="project wrap chapter atlas" aria-labelledby="search-atlas-title">
   <div class="story">
     ${projectHeading(atlas)}
-    <p class="lead">What made the algorithm<br><i>choose that path?</i></p>
+    <p class="lead">The shortest route can be the most expensive.</p>
     <p>${esc(atlas.summary)}</p>
     ${tags(atlas)}
     ${projectActions(atlas)}

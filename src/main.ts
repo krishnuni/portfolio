@@ -1,4 +1,3 @@
-import { mountPlate } from './plate.ts';
 import { sampleTerrain, solve } from './lib/search.ts';
 import type { Algorithm, Terrain, SearchResult } from './lib/search.ts';
 
@@ -37,32 +36,12 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((butto
   });
 });
 
-// Perth time is computed locally and never requests the visitor's location.
-const clock = document.querySelector<HTMLTimeElement>('[data-clock]');
-if (clock) {
-  const format = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Australia/Perth', hourCycle: 'h23', hour: '2-digit', minute: '2-digit',
-  });
-  function updateClock() {
-    const time = format.format(new Date());
-    const [h, m] = time.split(':').map(Number);
-    clock!.dateTime = time;
-    clock!.textContent = time + ' AWST';
-    document.querySelector('[data-hour]')?.setAttribute('transform', `rotate(${h * 30 + m / 2} 12 12)`);
-    document.querySelector('[data-minute]')?.setAttribute('transform', `rotate(${m * 6} 12 12)`);
-  }
-  updateClock();
-  window.setInterval(updateClock, 15000);
-}
-
-const plate = document.querySelector<HTMLElement>('[data-plate]');
-if (plate) mountPlate(plate);
 document.addEventListener('click', (event) => {
   if (event.target instanceof Element && !event.target.closest('.site-header')) closeMenu();
 });
 navigation?.addEventListener('focusout', (event) => {
-  if (event.relatedTarget instanceof Node && !navigation.contains(event.relatedTarget) &&
-      event.relatedTarget !== menuButton) closeMenu();
+  const target = event.relatedTarget;
+  if (target instanceof Node && !navigation.contains(target) && target !== menuButton) closeMenu();
 });
 const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')];
 if (links.length) {
@@ -356,6 +335,9 @@ function mountSearchStudy(root: HTMLElement) {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) pauseSearch();
   });
+  // Show a real route before the reader edits or replays the example.
+  compute();
+  cursor = result!.visited.length;
   draw();
 }
 document.querySelectorAll<HTMLElement>('[data-search-study]').forEach(mountSearchStudy);

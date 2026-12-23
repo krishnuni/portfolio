@@ -30,8 +30,8 @@ test('homepage, project destinations and the real CV are available', async ({ pa
 test('the project cutaway works through named controls and the keyboard', async ({ page }) => {
   await page.goto('./');
   const cutaway = page.locator('[data-cutaway]').first();
-  await cutaway.getByRole('button', { name: 'Structure', exact: true }).click();
-  await expect(cutaway.getByRole('button', { name: 'Structure', exact: true })).toHaveAttribute(
+  await cutaway.getByRole('button', { name: 'Architecture', exact: true }).click();
+  await expect(cutaway.getByRole('button', { name: 'Architecture', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
   );
@@ -39,8 +39,8 @@ test('the project cutaway works through named controls and the keyboard', async 
   await cutaway.locator('[data-cutaway-range]').focus();
   await page.keyboard.press('Home');
   await expect(cutaway.locator('[data-cutaway-range]')).toHaveValue('0');
-  await cutaway.getByRole('button', { name: 'Experience', exact: true }).click();
-  await expect(cutaway.getByRole('button', { name: 'Experience', exact: true })).toHaveAttribute(
+  await cutaway.getByRole('button', { name: 'Library', exact: true }).click();
+  await expect(cutaway.getByRole('button', { name: 'Library', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
   );
@@ -114,20 +114,11 @@ test('reduced-motion presentation and selected pages pass automated accessibilit
   }
 });
 
-test('the plate pauses for reduced motion and can be moved with the keyboard', async ({page}) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('the opening leads to contact and the CV link requests a download', async ({ page }) => {
   await page.goto('./');
-  const play = page.locator('[data-play]');
-  await expect(play).toHaveAttribute('aria-pressed', 'false');
-  await play.click();
-  await expect(play).toHaveAttribute('aria-pressed', 'true');
-  const phase = page.getByRole('slider', {name:'Orbit position'});
-  await phase.press('Home');
-  await expect(play).toHaveAttribute('aria-pressed', 'false');
-  await phase.press('ArrowRight');
-  await expect(phase).toHaveValue('1');
-  await expect(page.locator('[data-near]')).toHaveAttribute('visibility','visible');
-  await expect(page.locator('a[download]').first()).toHaveAttribute('href', /CV\.pdf$/);
+  await page.getByRole('link', {name:'Open to junior and graduate roles'}).click();
+  await expect(page).toHaveURL(/#contact$/);
+  await expect(page.locator('#contact a[download]')).toHaveAttribute('href', /CV\.pdf$/);
 });
 
 test('the index jumps to each feature and the case studies form a complete circuit', async ({ page }) => {
