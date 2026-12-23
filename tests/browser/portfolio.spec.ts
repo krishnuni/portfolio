@@ -6,12 +6,15 @@ test('homepage, project destinations and the real CV are available', async ({ pa
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('./');
   await expect(page.getByRole('heading', { name: /Vai\s*Krishnan/ })).toBeVisible();
+  await expect(page.locator('[data-surface]')).toHaveAttribute('data-surface-state','loading');
+  await page.locator('[data-sketchbook] summary').click();
   const surface = page.locator('[data-surface]');
   await expect(surface.locator('[data-surface-toggle]')).toBeEnabled({ timeout: 20000 });
   await surface.getByLabel('Surface phase', { exact: true }).focus();
   await page.keyboard.press('Home');
   await expect(surface.getByLabel('Surface phase', { exact: true })).toHaveValue('0');
   await expect(surface.locator('[data-surface-toggle]')).toHaveAttribute('aria-pressed', 'false');
+  await page.locator('[data-sketchbook] summary').click();
   await expect(page.locator('section#hush')).toBeVisible();
   for (const id of ['hush', 'gateway', 'search-atlas']) {
     const response = await request.get(`work/${id}/`);
@@ -27,8 +30,8 @@ test('homepage, project destinations and the real CV are available', async ({ pa
 test('the project cutaway works through named controls and the keyboard', async ({ page }) => {
   await page.goto('./');
   const cutaway = page.locator('[data-cutaway]').first();
-  await cutaway.getByRole('button', { name: 'Structure', exact: true }).click();
-  await expect(cutaway.getByRole('button', { name: 'Structure', exact: true })).toHaveAttribute(
+  await cutaway.getByRole('button', { name: 'Architecture', exact: true }).click();
+  await expect(cutaway.getByRole('button', { name: 'Architecture', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
   );
@@ -36,8 +39,8 @@ test('the project cutaway works through named controls and the keyboard', async 
   await cutaway.locator('[data-cutaway-range]').focus();
   await page.keyboard.press('Home');
   await expect(cutaway.locator('[data-cutaway-range]')).toHaveValue('0');
-  await cutaway.getByRole('button', { name: 'Experience', exact: true }).click();
-  await expect(cutaway.getByRole('button', { name: 'Experience', exact: true })).toHaveAttribute(
+  await cutaway.getByRole('button', { name: 'Library', exact: true }).click();
+  await expect(cutaway.getByRole('button', { name: 'Library', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
   );
@@ -48,6 +51,7 @@ test('the weighted search study compares real computed results and supports edit
   await page.goto('./');
   const root = page.locator('[data-search-study]');
   await root.getByRole('button', { name: 'See result', exact: true }).click();
+  await expect(root.getByRole('gridcell', { name: /explored, cost 7/ }).first()).toBeVisible();
   const optimal = Number(await root.locator('[data-search-cost]').innerText());
   expect(optimal).toBeGreaterThan(0);
   await root.getByLabel('Search algorithm', { exact: true }).selectOption('bfs');
@@ -57,9 +61,13 @@ test('the weighted search study compares real computed results and supports edit
   await root.getByLabel('Search history position').focus();
   await page.keyboard.press('Home');
   await expect(root.locator('[data-search-visited]')).toHaveText('0');
+  await root.getByRole('button', { name: 'Step', exact: true }).click();
+  await expect(root.locator('[data-search-run]')).toHaveText('Continue search');
   const cell = root.locator('[data-cell="0"]');
   await expect(cell).toHaveAccessibleName('Row 1, column 1: cost 1');
   await cell.click();
+  await expect(root.locator('[data-search-run]')).toHaveText('Run search');
+  await expect(root.locator('[data-search-progress]')).toBeDisabled();
   await expect(cell).toHaveAccessibleName('Row 1, column 1: wall');
   await root.getByRole('button', { name: 'Reset terrain', exact: true }).click();
   await expect(cell).toHaveAccessibleName('Row 1, column 1: cost 1');
@@ -96,7 +104,7 @@ test('reduced-motion presentation and selected pages pass automated accessibilit
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const path of ['./', 'work/hush/', 'resume/']) {
+  for (const path of ['./', 'work/hush/', 'work/gateway/', 'work/search-atlas/', 'resume/', '404.html']) {
     await page.goto(path);
     await page.locator('h1').waitFor();
     // Font/paint completion avoids checking temporary fallback layout.
@@ -108,5 +116,31 @@ test('reduced-motion presentation and selected pages pass automated accessibilit
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
+  }
+});
+
+test('the opening leads to contact and the CV link requests a download', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('link', {name:'Open to junior and graduate roles'}).click();
+  await expect(page).toHaveURL(/#contact$/);
+  await expect(page.locator('#contact a[download]')).toHaveAttribute('href', /CV\.pdf$/);
+});
+
+test('the index jumps to each feature and the case studies form a complete circuit', async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const id of ['hush', 'gateway', 'search-atlas']) {
+    await page.goto('./#work');
+    await page.locator(`.project-index a[href="#${id}"]`).click();
+    await expect(page).toHaveURL(new RegExp('#' + id + '$'));
+    const project = page.locator('#' + id);
+    const name = id === 'hush' ? 'Hush' : id === 'gateway' ? 'Gateway' : 'Search Atlas';
+    await expect(project.locator('.project-actions .button')).toHaveAccessibleName(
+      isMobile ? 'Open app — ' + name : 'Open ' + name,
+    );
+    await project.getByRole('link', { name: 'Case study', exact: true }).click();
+    await expect(page).toHaveURL(new RegExp('/work/' + id + '/$'));
+    await page.locator('.next-project').click();
+    const next = id === 'hush' ? 'gateway' : id === 'gateway' ? 'search-atlas' : 'hush';
+    await expect(page).toHaveURL(new RegExp('/work/' + next + '/$'));
   }
 });
