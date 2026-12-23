@@ -8,10 +8,10 @@ My software engineering portfolio features **Hush**, **Gateway** and **Search At
 
 ## The experience
 
-The illustrated index leads to three different kinds of work.
+The opening combines custom lettering with a moving print. Move the pointer across it to bend the paths, or use the motion control to hold the composition still. Each drawing in the index opens a different project.
 
 - **[Hush](https://vai.is-a.dev/work/hush/)** pairs a reading interface with on-device narration. Slide between its library and architecture, then try the reading controls in the case study.
-- **[Gateway](https://vai.is-a.dev/work/gateway/)** visualises the geometry of gravitational transport. A full-width capture accompanies the model, numerical choices and validation record.
+- **[Gateway](https://vai.is-a.dev/work/gateway/)** visualises the geometry of gravitational transport. Follow 33 computed trajectories through Earth–Moon L1, then explore the actual Sun–Jupiter experiment, numerical choices and validation record.
 - **[Search Atlas](https://vai.is-a.dev/work/search-atlas/)** demonstrates weighted pathfinding with an editable example. Compare A*, Dijkstra and breadth-first search on the same terrain.
 
 The case studies describe each implementation, its trade-offs and the limits of its verification. The résumé includes the original October 2026 CV. An optional surface sketch under About loads its renderer only on request.
@@ -23,7 +23,7 @@ The case studies describe each implementation, its trade-offs and the limits of 
 
 ![Hush library and book typography](docs/screenshots/hush.jpg)
 
-![Gateway with its Sun–Jupiter trajectories](docs/screenshots/gateway.jpg)
+![Gateway with the Earth–Moon trajectory study](docs/screenshots/gateway.jpg)
 
 ![Search Atlas with a computed route](docs/screenshots/search-atlas.jpg)
 
@@ -66,7 +66,10 @@ In PowerShell, set `$env:BASE_PATH = '/portfolio/'` for the project-path build a
 | ----------------------------- | ------------------------------------------------------------------- |
 | `src/content/projects.json`   | Curated project descriptions, source links, evidence and limits     |
 | `scripts/generate-pages.mjs`  | Complete static HTML for the homepage, case studies, résumé and 404 |
-| `scripts/illustrations.mjs`  | Wordmark, lunar print and project line drawings                    |
+| `scripts/illustrations.mjs`  | Glyph outlines, lunar print and project line drawings                    |
+| `src/lib/ribbon.ts`           | Static and time-varying curves for the poster                        |
+| `src/lib/transfer.ts`         | L1 equilibrium and the trajectory study                           |
+| `src/motion.ts`               | Spring response, visibility, motion preferences and Canvas rendering |
 | `src/main.ts`                 | Navigation, cutaway, reading study and search playback              |
 | `src/lib/search.ts`           | Original small search implementation for this portfolio             |
 | `src/surface.ts`              | Deferred Three.js renderer                                          |

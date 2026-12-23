@@ -3,14 +3,21 @@ import { l1, moon, transfer } from './lib/transfer.ts';
 
 // Cache the trails at screen resolution. Only the moving samples need to be
 // composited each frame. The rotating frame is tilted to fit the passage.
-function crossing(canvas: HTMLCanvasElement) {
+async function crossing(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d')!;
   const still = document.createElement('canvas');
   const lines = still.getContext('2d')!;
-  const paths = Array.from({length:33}, (_,i) => {
+  // Yield between batches so the integrator never monopolises a scroll.
+  const paths: ReturnType<typeof transfer>[] = [];
+  let started = performance.now();
+  for (let i = 0; i < 33; i++) {
     const y = -.027 + .054 * i / 32;
-    return [...transfer(y,-1).reverse().slice(0,-1), ...transfer(y,1)];
-  });
+    paths.push([...transfer(y, -1).reverse().slice(0, -1), ...transfer(y, 1)]);
+    if (performance.now() - started >= 4) {
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+      started = performance.now();
+    }
+  }
   const dot = (x:number, y:number, r:number, colour:string, layer=ctx) => {
     layer.fillStyle = colour;
     layer.beginPath();
@@ -86,7 +93,20 @@ export function motion(button: HTMLButtonElement) {
   let x=0, y=0, tx=0, ty=0, vx=0, vy=0;
   let frame=0, last=0, time=0, previous=-1;
   button.hidden=false;
-  if (canvas.getContext('2d')) study.hidden=false;
+  if (canvas.getContext('2d')) {
+    study.hidden = false;
+    const warmup = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      warmup.disconnect();
+      crossing(canvas).then((render) => {
+        rerender = render;
+        canvas.dataset.ready = 'true';
+      }).catch(() => {
+        study.hidden = true;
+      });
+    }, { rootMargin: '480px 0px' });
+    warmup.observe(study);
+  }
   print.addEventListener('pointermove', e => {
     if (e.pointerType==='touch') return;
     const bounds=print.getBoundingClientRect();
@@ -140,7 +160,6 @@ export function motion(button: HTMLButtonElement) {
     for (const entry of entries) {
       if (entry.isIntersecting) {
         visible.add(entry.target);
-        if (entry.target===study && !rerender) rerender=crossing(canvas);
       } else visible.delete(entry.target);
     }
     sync();

@@ -7,6 +7,9 @@ test('record the opening and feature spreads for visual review', async ({ page }
   for (const id of ['top', 'hush', 'gateway', 'search-atlas', 'about']) {
     const section = page.locator('#' + id);
     if (id !== 'top') await section.evaluate((el) => el.scrollIntoView());
+    if (id === 'gateway') {
+      await expect(section.locator('[data-crossing] canvas')).toHaveAttribute('data-ready', 'true');
+    }
     await section.locator('img:visible').evaluateAll((images) =>
       Promise.all(images.map((image) => (image as HTMLImageElement).decode())),
     );
@@ -19,7 +22,7 @@ test('record the opening and feature spreads for visual review', async ({ page }
 });
 
 test('the demos and article text stay within the viewport', async ({ page, isMobile }) => {
-  const widths = isMobile ? [320, 375, 430, 740] : [768, 921, 1024, 1280, 1920];
+  const widths = isMobile ? [320, 375, 430, 740] : [741, 768, 921, 1024, 1280, 1920];
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const path of ['./', 'work/hush/', 'work/gateway/', 'work/search-atlas/', 'resume/', '404.html']) {
     await page.goto(path);
@@ -34,4 +37,13 @@ test('the demos and article text stay within the viewport', async ({ page, isMob
       expect.soft(issues, path + ' at ' + width).toEqual([]);
     }
   }
+});
+
+test('the compact laptop opening includes all three project destinations', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('./');
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  const links = page.locator('.project-index a');
+  await expect(links).toHaveCount(3);
+  for (const link of await links.all()) await expect(link).toBeInViewport({ ratio: 1 });
 });
