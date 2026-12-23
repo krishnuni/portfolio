@@ -210,7 +210,9 @@ function mountSearchStudy(root: HTMLElement) {
     if (!complete && result && !playing) status.textContent = 'Reviewing search history.';
     if (complete)
       status.textContent = result?.found
-        ? 'Route found. Change the algorithm to compare the same terrain.'
+        ? select.value === 'bfs'
+          ? 'Breadth-first search minimises moves. Try A* to compare the cost.'
+          : 'A* and Dijkstra minimise cost. Breadth-first search minimises moves.'
         : 'No route. Remove a wall or reset the terrain.';
     root.dataset.searchState = complete ? 'complete' : playing ? 'running' : 'idle';
   }

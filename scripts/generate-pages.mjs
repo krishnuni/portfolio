@@ -41,7 +41,7 @@ const nav = (home) => `
 const footer = () =>
   `<footer class="site-footer"><div class="wrap footer-inner"><span>© ${new Date().getFullYear()} Vai Krishnan</span><span>Perth, Western Australia</span><a href="https://github.com/krishnuni/portfolio">Site source ${external}</a><a href="${url('third-party-notices.txt')}">Colophon &amp; credits</a><a class="back-top" href="#top">Back to top ↑</a></div></footer>`;
 const head = (title, description, path = '', image = 'media/social.png') =>
-  `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8f6ef"><meta name="color-scheme" content="light"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="author" content="Vai Krishnan"><link rel="canonical" href="${origin + path}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin + path}"><meta property="og:image" content="${origin + image}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="${url('favicon.svg')}"><link rel="preload" as="font" type="font/woff2" href="${url('fonts/Figtree-Latin.woff2')}" crossorigin><link rel="preload" as="font" type="font/ttf" href="${url('fonts/InstrumentSerif-Regular.ttf')}" crossorigin><link rel="stylesheet" href="/src/style.css"><script type="module" src="/src/main.ts"></script><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Vai Krishnan', url: origin, email: 'mailto:vaikrish8@gmail.com', sameAs: ['https://github.com/krishnuni'], affiliation: { '@type': 'CollegeOrUniversity', name: 'The University of Western Australia' }, jobTitle: 'Software engineering student' })}</script></head><body id="top"><a class="skip-link" href="#main">Skip to content</a>`;
+  `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8f6ef"><meta name="color-scheme" content="light"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="author" content="Vai Krishnan"><link rel="canonical" href="${origin + path}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin + path}"><meta property="og:image" content="${origin + image}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="${url('favicon.svg')}"><link rel="preload" as="font" type="font/woff2" href="${url('fonts/Figtree-Latin.woff2')}" crossorigin><link rel="preload" as="font" type="font/ttf" href="${url('fonts/InstrumentSerif-Regular.ttf')}" crossorigin><link rel="stylesheet" href="/src/style.css"><script type="module" src="/src/main.ts"></script><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Vai Krishnan', url: origin, email: 'mailto:vaikrish8@gmail.com', sameAs: ['https://github.com/krishnuni'], affiliation: { '@type': 'CollegeOrUniversity', name: 'The University of Western Australia' }, jobTitle: 'Software engineering student' })}</script></head><body id="top"><noscript><style>.menu-toggle,.search-study,.reading-study,.surface-controls,.cutaway-toolbar,.cutaway-control{display:none!important}#site-navigation{display:flex;gap:12px;position:static;padding:0;border:0}#site-navigation a{font-size:14px}.nav-contact svg{display:none}</style></noscript><a class="skip-link" href="#main">Skip to content</a>`;
 function layout({ title, description, path = '', body, home = false }) {
   return (
     head(title, description, path) +
@@ -63,7 +63,7 @@ function readingStudy() {
   return `<div class="reading-study" data-reading-study style="--reading-size:22px"><div class="reading-toolbar"><span class="eyebrow">Reading sample</span><div class="view-switch" role="group" aria-label="Reading study appearance"><button type="button" data-reading-theme="day" aria-pressed="true">Day</button><button type="button" data-reading-theme="night" aria-pressed="false">Night</button></div></div><blockquote class="reading-excerpt"><p>I paused the recording halfway through a sentence, turned back three pages and found the line I’d been thinking about all morning.</p><cite>An original sample for this portfolio.</cite></blockquote><label class="reading-size">Type size<input aria-label="Reading study type size" type="range" min="18" max="32" value="22"><output>22 px</output></label></div>`;
 }
 function searchStudy() {
-  return `<div class="search-study" data-search-study><div class="search-toolbar"><div><span class="eyebrow">Weighted terrain</span><h3>Compare routes</h3></div><label class="select-label">Algorithm<select data-search-algorithm aria-label="Search algorithm"><option value="astar">A* search</option><option value="dijkstra">Dijkstra</option><option value="bfs">Breadth-first</option></select></label></div><div class="search-grid" data-search-grid role="grid" aria-label="Interactive pathfinding terrain" aria-describedby="search-help"></div><div class="search-controls"><button type="button" class="button button-small" data-search-run aria-pressed="false">Run search</button><button type="button" class="quiet-button" data-search-step>Step</button><button type="button" class="quiet-button" data-search-finish>See result</button><button type="button" class="quiet-button" data-search-reset>Reset terrain</button></div><label class="search-playback">Search history<input data-search-progress type="range" min="0" max="1" value="0" aria-label="Search history position" disabled></label><div class="search-metrics"><span><strong data-search-visited>0</strong> visited</span><span><strong data-search-cost>—</strong> route cost</span><span><strong data-search-moves>—</strong> moves</span></div><p class="search-status" data-search-status role="status" aria-live="polite">Cells marked 7 cost seven to enter. A* and Dijkstra minimise cost. BFS minimises moves.</p><p id="search-help" class="study-help">Find a route from S to G. Select a cell to toggle a wall, or use the arrow keys and Enter. This example runs here. Open Search Atlas for the full laboratory.</p></div>`;
+  return `<div class="search-study" data-search-study><div class="search-toolbar"><div><span class="eyebrow">Weighted terrain</span><h3>Compare routes</h3></div><label class="select-label">Algorithm<select data-search-algorithm aria-label="Search algorithm"><option value="astar">A* search</option><option value="dijkstra">Dijkstra</option><option value="bfs">Breadth-first</option></select></label></div><div class="search-grid" data-search-grid role="grid" aria-label="Interactive pathfinding terrain" aria-describedby="search-help"></div><div class="search-controls"><button type="button" class="button button-small" data-search-run aria-pressed="false">Run search</button><button type="button" class="quiet-button" data-search-step>Step</button><button type="button" class="quiet-button" data-search-finish>See result</button><button type="button" class="quiet-button" data-search-reset>Reset terrain</button></div><label class="search-playback">Search history<input data-search-progress type="range" min="0" max="1" value="0" aria-label="Search history position" disabled></label><div class="search-metrics"><span><strong data-search-visited>0</strong> visited</span><span><strong data-search-cost>—</strong> route cost</span><span><strong data-search-moves>—</strong> moves</span></div><p class="search-status" data-search-status role="status" aria-live="polite">A* and Dijkstra minimise cost. Breadth-first search minimises moves.</p><p id="search-help" class="study-help">Move from S to G. A cell marked 7 costs seven to enter. Select a cell to toggle a wall, or use the arrow keys and Enter.</p></div>`;
 }
 
 const cv = url('documents/Vai_Krishnan_CV.pdf');
@@ -74,7 +74,7 @@ const projectHeading = (p) => `
   <h2 id="${p.id}-title">${p.id === 'hush' ? 'hush<span aria-hidden="true">.</span>' : esc(p.name)}</h2>`;
 const projectActions = (p) => `
   <div class="project-actions">
-    ${action(p.live, 'Open ' + esc(p.name), '', external)}
+    <a class="button" href="${p.live}" aria-label="Open ${esc(p.name)}"><span>Open <span class="full-name">${esc(p.name)}</span><span class="short-name">app</span></span>${external}</a>
     <a class="text-link" href="${url('work/' + p.id + '/')}">Case study ${arrow}</a>
     <a class="subtle-link" href="${p.repo}">GitHub ${external}</a>
   </div>`;
@@ -104,15 +104,17 @@ const homeBody = `
   </ol>
 </section>
 <section id="hush" class="project wrap chapter" aria-labelledby="hush-title">
-  <div class="story">
+  <div class="project-title">
     ${projectHeading(hush)}
     <p class="lead">For the written word.<br><i>And the spoken one.</i></p>
+  </div>
+  ${cutaway(hush)}
+  <div class="story">
     <p>Hush reads EPUBs and PDFs aloud using on-device neural narration. Pick a voice, read ahead, then return to the sentence you were listening to. Your books stay on your device.</p>
     ${tags(hush)}
     ${projectActions(hush)}
     ${fieldNote(hush, 'Why keep two bookmarks?', 'Turning a page shouldn’t interrupt a sentence. Hush stores separate positions for reading and listening, anchored to the source text. Media events keep the listening position in sync with the audio.')}
   </div>
-  ${cutaway(hush)}
 </section>
 <section id="gateway" class="gateway chapter" aria-labelledby="gateway-title">
   <div class="wrap">
@@ -120,7 +122,6 @@ const homeBody = `
       <p class="lead">The geometry of<br><i>gravitational transport.</i></p></div>
     <a class="gateway-viewport" href="${gateway.live}" aria-label="Explore Gateway, the live scientific computing application">
       <img src="${url('media/gateway.webp')}" alt="${esc(gateway.imageAlt)}" width="1440" height="900" loading="lazy" decoding="async">
-      
     </a>
     <p class="gateway-caption">Sun–Jupiter manifold family in Gateway. Local experiments use the planar circular restricted three-body model.</p>
     <div class="gateway-end">
@@ -134,21 +135,23 @@ const homeBody = `
   </div>
 </section>
 <section id="search-atlas" class="project wrap chapter atlas" aria-labelledby="search-atlas-title">
-  <div class="story">
+  <div class="project-title">
     ${projectHeading(atlas)}
-    <p class="lead">The shortest route can be the most expensive.</p>
-    <p>${esc(atlas.summary)}</p>
-    ${tags(atlas)}
-    ${projectActions(atlas)}
-    ${fieldNote(atlas, 'How does rewind work?', 'Search Atlas records decisions and reconstructs state from packed transitions and checkpoints. You can inspect the actual search history, and benchmark the engine independently of playback speed.')}
+    <p class="lead">A shorter path can cost more.</p>
   </div>
-  <div>
+  <div class="atlas-demo">
     ${searchStudy()}
-    <details class="atlas-capture"><summary>See the complete application <span aria-hidden="true">+</span></summary>
+    <details class="atlas-capture"><summary>Search Atlas screenshot <span aria-hidden="true">+</span></summary>
       <figure><a href="${url('media/atlas.webp')}"><img src="${url('media/atlas.webp')}" alt="${esc(atlas.imageAlt)}" width="1440" height="1015" loading="lazy" decoding="async"></a>
         <figcaption>Search Atlas in action. The smaller interactive example above runs independently on this page.</figcaption>
       </figure>
     </details>
+  </div>
+  <div class="story">
+    <p>${esc(atlas.summary)}</p>
+    ${tags(atlas)}
+    ${projectActions(atlas)}
+    ${fieldNote(atlas, 'How does rewind work?', 'Search Atlas records decisions and reconstructs state from packed transitions and checkpoints. You can inspect the actual search history, and benchmark the engine independently of playback speed.')}
   </div>
 </section>
 <section id="about" class="about wrap chapter" aria-labelledby="about-title">
@@ -156,7 +159,7 @@ const homeBody = `
     <div><h2 id="about-title">About <i>me</i></h2></div>
     <div class="about-copy">
       <p class="large-copy">I’m Vai, a final-year Software Engineering student at the University of Western Australia, based in Perth.</p>
-      <p>I usually start with something I want to use or a question I can’t leave alone. How do I pick up an audiobook at the same sentence I was reading? Where can a spacecraft go if it lets gravity do the work?</p>
+      <p>I usually start with something I want to use or a question I can’t leave alone. If I read ahead while listening to a book, how do I get back to the last sentence I heard? Where can a spacecraft go if it lets gravity do the work?</p>
       <p>That’s what draws me to reading software, algorithms and physics. I like working on both the calculations and the interface that lets someone see what they mean.</p>
       <p>I’m looking for a junior or graduate developer role after completing my degree in 2026.</p>
       <div class="about-actions">${action(resume,'View my résumé')}${action(cv,'Download CV','button-ghost',download)}</div>
@@ -195,7 +198,34 @@ const home = layout({
 await writeFile('index.html', home);
 for (const [i, p] of projects.entries()) {
   const next = projects[(i + 1) % projects.length];
-  const body = `<article class="case-study"><div class="wrap case-opening"><a class="text-link back-link" href="${url()}#work">← Selected work</a><p class="eyebrow">${p.number} / ${esc(p.category)}</p><h1>${esc(p.name)}</h1><p class="case-tagline">${esc(p.tagline)}</p><div class="case-actions">${action(p.live, 'Open the application', '', external)}${action(p.repo, 'View the source', 'button-ghost', external)}</div>${tags(p)}</div><figure class="case-cover wrap"><img src="${url('media/' + p.image)}" alt="${esc(p.imageAlt)}" width="1440" height="${p.id === 'hush' ? 1441 : p.id === 'gateway' ? 900 : 1015}"><figcaption>Actual application capture · <a href="${p.live}">Try the live application ${external}</a></figcaption></figure><div class="case-layout wrap"><aside class="case-toc"><span class="eyebrow">In this study</span><nav aria-label="Case study sections"><a href="#purpose">The application</a><a href="#contribution">What I built</a><a href="#decisions">Decisions</a><a href="#architecture">Architecture</a><a href="#evidence">Evidence &amp; boundaries</a></nav></aside><div class="case-content"><section id="purpose"><p class="eyebrow">The application</p><h2>${esc(p.tagline)}</h2><p class="large-copy">${esc(p.intro)}</p></section><section id="contribution"><h2>What I built</h2><p>${esc(p.contribution)}</p></section><section id="decisions"><h2>Three decisions</h2>${p.decisions.map((d, i) => `<article class="case-decision"><span class="eyebrow">0${i + 1}</span><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p></article>`).join('')}</section><section id="architecture"><h2>Architecture</h2>${architecture(p)}${p.id === 'hush' ? readingStudy() : ''}</section><section id="evidence"><h2>Evidence &amp; boundaries</h2><p>${esc(p.verification)}</p><a class="text-link" href="${p.evidence}">Read the verification record ${external}</a><details class="case-limits"><summary>Current limits <span aria-hidden="true">+</span></summary><p>${esc(p.limits)}</p></details></section>${p.secondaryImage ? `<figure class="case-secondary ${p.id === 'hush' ? 'is-phone' : ''}"><img src="${url('media/' + p.secondaryImage)}" alt="${esc(p.secondaryAlt)}" loading="lazy" width="${p.id === 'hush' ? 390 : 1440}" height="${p.id === 'hush' ? 844 : 1183}"><figcaption>Actual ${esc(p.name)} capture.</figcaption></figure>` : ''}<section class="case-takeaway"><span class="eyebrow">What I take from it</span><p>${esc(p.takeaway)}</p></section></div></div><a class="next-project wrap" href="${url('work/' + next.id + '/')}"><span class="eyebrow">Next project / ${next.number}</span><span>${esc(next.name)}</span>${arrow}</a></article>`;
+  const body = `
+    <article class="case-study case-${p.id}">
+      <header class="wrap case-opening">
+        <div class="case-kicker">
+          <a class="text-link back-link" href="${url()}#work">← Selected work</a>
+          <p class="eyebrow"><span>${p.number}</span> ${esc(p.category)}</p>
+        </div>
+        <div class="case-identity">
+          <div>
+            <h1>${p.id === 'hush' ? 'hush<span aria-hidden="true">.</span>' : esc(p.name)}</h1>
+            <p class="case-tagline">${esc(p.tagline)}</p>
+          </div>
+          ${vignette(p.id)}
+        </div>
+        <div class="case-tools">
+          <div class="case-actions">
+            ${action(p.live, 'Open app', '', external)}
+            <a class="text-link" href="${p.repo}">View source ${external}</a>
+          </div>
+          ${tags(p)}
+        </div>
+      </header>
+      <figure class="case-cover wrap">
+        <a href="${url('media/' + p.image)}"><img src="${url('media/' + p.image)}" alt="${esc(p.imageAlt)}"
+          width="1440" height="${p.id === 'hush' ? 1441 : p.id === 'gateway' ? 900 : 1015}"></a>
+        <figcaption>${esc(p.name)} in the browser · <a href="${p.live}">Try the live application ${external}</a></figcaption>
+      </figure>
+      <div class="case-layout wrap"><aside class="case-toc"><span class="eyebrow">In this study</span><nav aria-label="Case study sections"><a href="#purpose">The application</a><a href="#contribution">What I built</a><a href="#decisions">Decisions</a><a href="#architecture">Architecture</a><a href="#evidence">Evidence &amp; boundaries</a></nav></aside><div class="case-content"><section id="purpose"><h2>The application</h2><p class="large-copy">${esc(p.intro)}</p></section><section id="contribution"><h2>What I built</h2><p>${esc(p.contribution)}</p></section><section id="decisions"><h2>Three decisions</h2>${p.decisions.map((d, i) => `<article class="case-decision"><span class="eyebrow">0${i + 1}</span><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p></article>`).join('')}</section><section id="architecture"><h2>Architecture</h2>${architecture(p)}${p.id === 'hush' ? readingStudy() : ''}</section><section id="evidence"><h2>Evidence &amp; boundaries</h2><p>${esc(p.verification)}</p><a class="text-link" href="${p.evidence}">Read the verification record ${external}</a><details class="case-limits"><summary>Current limits <span aria-hidden="true">+</span></summary><p>${esc(p.limits)}</p></details></section>${p.secondaryImage ? `<figure class="case-secondary ${p.id === 'hush' ? 'is-phone' : ''}"><img src="${url('media/' + p.secondaryImage)}" alt="${esc(p.secondaryAlt)}" loading="lazy" width="${p.id === 'hush' ? 390 : 1440}" height="${p.id === 'hush' ? 844 : 1183}"><figcaption>Actual ${esc(p.name)} capture.</figcaption></figure>` : ''}<section class="case-takeaway"><span class="eyebrow">What I take from it</span><p>${esc(p.takeaway)}</p></section></div></div><a class="next-project wrap" href="${url('work/' + next.id + '/')}"><span class="eyebrow">Next project / ${next.number}</span><span>${esc(next.name)}</span>${arrow}</a></article>`;
   await mkdir(`work/${p.id}`, { recursive: true });
   await writeFile(
     `work/${p.id}/index.html`,
