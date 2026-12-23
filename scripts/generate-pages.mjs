@@ -29,7 +29,7 @@ const nav = (home) => `
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="wordmark" href="${url()}" aria-label="Vai Krishnan, home">${signature}</a>
-    <span class="byline">Software Engineering at UWA<span>Perth, Australia</span></span>
+    <span class="byline"><span>Software Engineering<span class="full"> at UWA</span></span><span class="place"><span class="compact">UWA · </span>Perth, Australia</span></span>
     ${home ? '<button type="button" class="motion" data-motion hidden aria-label="Pause motion"><span aria-hidden="true"></span></button>' : ''}
     <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-navigation">Menu<span aria-hidden="true"></span></button>
     <nav id="site-navigation" aria-label="Main navigation">
@@ -73,11 +73,11 @@ const resume = url('resume/');
 const [hush, gateway, atlas] = projects;
 const projectHeading = (p) => `
   <p class="eyebrow"><span>${p.number}</span> ${esc(p.category)}</p>
-  <h2 id="${p.id}-title">${p.id === 'hush' ? 'hush<span aria-hidden="true">.</span>' : esc(p.name)}</h2>`;
+  <h2 id="${p.id}-title" style="view-transition-name:study-${p.id}">${p.id === 'hush' ? 'hush<span aria-hidden="true">.</span>' : esc(p.name)}</h2>`;
 const projectActions = (p) => `
   <div class="project-actions">
     <a class="button" href="${p.live}"><span>Open <span class="full-name">${esc(p.name)}</span><span class="short-name">app<span class="sr-only"> — ${esc(p.name)}</span></span></span>${external}</a>
-    <a class="text-link" style="view-transition-name:study-${p.id}" href="${url('work/' + p.id + '/')}">Case study ${arrow}</a>
+    <a class="text-link" href="${url('work/' + p.id + '/')}">Case study ${arrow}</a>
     <a class="subtle-link" href="${p.repo}">GitHub ${external}</a>
   </div>`;
 const fieldNote = (p, question, detail) => `
@@ -214,9 +214,9 @@ for (const [i, p] of projects.entries()) {
           <a class="text-link back-link" href="${url()}#work">← Selected work</a>
           <p class="eyebrow"><span>${p.number}</span> ${esc(p.category)}</p>
         </div>
-        <div class="case-identity" style="view-transition-name:study-${p.id}">
+        <div class="case-identity">
           <div>
-            <h1>${p.id === 'hush' ? 'hush<span aria-hidden="true">.</span>' : esc(p.name)}</h1>
+            <h1 style="view-transition-name:study-${p.id}">${p.id === 'hush' ? 'hush<span aria-hidden="true">.</span>' : esc(p.name)}</h1>
             <p class="case-tagline">${esc(p.tagline)}</p>
           </div>
           ${vignette(p.id)}

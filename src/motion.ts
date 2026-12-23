@@ -61,7 +61,7 @@ function crossing(canvas: HTMLCanvasElement) {
     const [a,b]=project(l1,0);
     dot(a,b,3.8*unit,'#ff795f',lines);
     lines.fillStyle='#f6f6fc';
-    lines.font=`${15*unit}px Figtree,sans-serif`;
+    lines.font=`${Math.max(11*dpr,15*unit)}px Figtree,sans-serif`;
     lines.fillText('L1',a-9*unit,b-49*unit);
     paint(time);
   }
@@ -74,6 +74,7 @@ export function motion(button: HTMLButtonElement) {
   const print = document.querySelector<SVGSVGElement>('.print')!;
   const paths = Array.from(print.querySelectorAll<SVGPathElement>('#current path'));
   const bead = print.querySelector<SVGCircleElement>('.bead')!;
+  const behind = print.querySelector<SVGCircleElement>('.behind')!;
   const satellite = print.querySelector<SVGGElement>('.moon')!;
   const fan = document.querySelector<SVGSVGElement>('.fan')!;
   const study = document.querySelector<HTMLElement>('[data-crossing]')!;
@@ -95,11 +96,13 @@ export function motion(button: HTMLButtonElement) {
   print.addEventListener('pointerleave',()=>{ tx=ty=0; });
   const poster = (t: number) => {
     const a=.52 + t*.34;
-    bead.setAttribute('cx', String(310*Math.cos(a)));
-    bead.setAttribute('cy', String(85*Math.sin(a)));
+    const near = Math.sin(a) >= 0;
+    const marker = near ? bead : behind;
+    marker.setAttribute('cx', String(310*Math.cos(a)));
+    marker.setAttribute('cy', String(85*Math.sin(a)));
+    marker.style.visibility='visible';
+    (near ? behind : bead).style.visibility='hidden';
     satellite.setAttribute('transform',`translate(${x*27},${y*16+5*Math.sin(t*.57)})`);
-    // Depth order changes at the limb.
-    bead.style.visibility = Math.sin(a)<0 && Math.abs(Math.cos(a))<.34 ? 'hidden' : 'visible';
     if (t-previous>1/32 || !t) {
       paths.forEach((p,i) => p.setAttribute('d',strand(i/(strands-1),t,x,y)));
       previous=t;

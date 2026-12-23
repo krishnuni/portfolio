@@ -172,7 +172,10 @@ function mountSearchStudy(root: HTMLElement) {
     cells.forEach((b, id) => {
       b.className = 'search-cell';
       if (walls.has(id)) b.classList.add('is-wall');
-      else if (path.has(id)) b.classList.add('is-path');
+      else if (path.has(id)) {
+        b.classList.add('is-path');
+        b.style.setProperty('--hop',String(result!.path.indexOf(id)));
+      }
       else if (seen.has(id)) b.classList.add('is-visited');
       else if (terrain.costs[id] > 1) b.classList.add('is-weighted');
       if (id === terrain.start) b.classList.add('is-start');

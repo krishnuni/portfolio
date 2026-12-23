@@ -144,3 +144,32 @@ test('the index jumps to each feature and the case studies form a complete circu
     await expect(page).toHaveURL(new RegExp('/work/' + next + '/$'));
   }
 });
+
+test('the print moves, pauses and respects reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./');
+  const button = page.locator('[data-motion]');
+  const path = page.locator('#current path').first();
+  const still = await path.getAttribute('d');
+  await expect(button).toHaveAccessibleName('Play motion');
+  await page.waitForTimeout(200);
+  expect(await path.getAttribute('d')).toBe(still);
+  await button.click();
+  await expect(button).toHaveAccessibleName('Pause motion');
+  await expect.poll(() => path.getAttribute('d')).not.toBe(still);
+  await button.click();
+  const stopped = await path.getAttribute('d');
+  await page.waitForTimeout(200);
+  expect(await path.getAttribute('d')).toBe(stopped);
+});
+
+test('the Gateway passage renders even when automatic motion is off', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./#gateway');
+  const drawing = page.locator('[data-crossing] canvas');
+  await expect(drawing).toBeVisible();
+  await expect.poll(() => drawing.evaluate((canvas: HTMLCanvasElement) =>
+    canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height)
+      .data.some((value) => value > 0),
+  )).toBe(true);
+});

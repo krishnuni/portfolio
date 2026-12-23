@@ -23,19 +23,22 @@ test('review the public compositions', async ({ page, isMobile }, info) => {
     await capture(id);
   }
   if (!isMobile) {
-    await page.goto('work/gateway/');
+    await page.setViewportSize({width:820,height:990});
+    await page.goto('./');
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    await capture('tablet');
+    await page.goto('work/search-atlas/');
     await page.evaluate(() => document.fonts.ready.then(() => true));
     await capture('case');
     await page.setViewportSize({width:1280,height:720});
     await page.goto('./');
     await page.evaluate(() => document.fonts.ready.then(() => true));
     await capture('laptop');
-    await page.setViewportSize({width:320,height:700});
-    await capture('small');
+    await page.setViewportSize({width:1440,height:970});
   }
   await page.emulateMedia({ reducedMotion:'no-preference' });
   await page.goto('./');
   await page.mouse.move(1220,430);
-  await page.waitForTimeout(1850);
+  await page.waitForTimeout(2440);
   await capture('live');
 });

@@ -49,6 +49,7 @@ export function plate(url) {
     <g class="moon-position">
       <g class="moon" style="isolation:isolate">
         <use href="#track" transform="rotate(-21)" stroke="var(--purple)" stroke-width="2" fill="none"/>
+        <g transform="rotate(-21)"><circle class="behind" r="10" fill="var(--lime)" visibility="hidden"/></g>
         <g clip-path="url(#limb)">
           <image x="-143" y="-143" width="286" height="286" href="${url('media/luna.webp')}"/>
           <circle r="135" fill="#b9bcff" style="mix-blend-mode:multiply"/>
