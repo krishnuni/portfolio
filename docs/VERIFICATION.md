@@ -1,23 +1,26 @@
 # Verification
 
-## Executed locally
+## Design review
 
-- Six Node test groups passed: 80 generated weighted grids compared with independent relaxation, BFS/cost differences, unreachable routes, endpoint costs, invalid inputs and deterministic results.
-- Strict TypeScript and production builds passed at `/` and `/portfolio/` before final visual review. The build verifier checked six HTML documents, their local references and the CV PDF.
-- The actual browser preview is reviewed for controls, the Canvas fallback, project views and narrow layouts.
+[Run 51337326428](https://github.com/krishnuni/portfolio/actions/runs/51337326428) verified the third design pass. The TypeScript and Vite build completed, and the verifier found six HTML documents, 96 local references and a PDF header in the supplied CV. The run passed eight Node tests and 24 Chromium cases, including the temporary design comparisons.
 
-## Production browser gate
+The [desktop](screenshots/desktop.jpg) and [phone](screenshots/phone.jpg) captures show the animated opening in progress. The [Hush](screenshots/hush.jpg), [Gateway](screenshots/gateway.jpg) and [Search Atlas](screenshots/search-atlas.jpg) captures show each project with reduced motion. The review also covered an 820px tablet, the 1280 × 720 laptop layout and a 320px phone layout. See the [design notes](DESIGN.md) for the composition changes.
 
-Five browser groups run on desktop and phone-sized Chromium: page/project/CV delivery; cutaway/keyboard range; weighted search/editing; navigation/reading controls; reduced motion, overflow and selected axe A/AA checks. Use the workflow for the published commit to establish execution; configured checks are not a passing result. Reports remain workflow artifacts.
+The final test suite replaces the temporary comparisons with a check that all three project links fit inside the first 720px of the laptop viewport. Each later commit has its own [Actions result](https://github.com/krishnuni/portfolio/actions/workflows/pages.yml).
 
-## Published verification — 4 November 2026
+## Automated coverage
 
-[GitHub Actions run 41786853166](https://github.com/krishnuni/portfolio/actions/runs/41786853166) passed for application commit `c8024bbc6322b761d98571b0720063a4de8050b0`: six algorithm test groups, the strict production build, six generated HTML documents and 92 local references, and all **10 browser cases** (five groups on desktop and phone-sized Chromium). The run also completed GitHub Pages deployment.
+Follow the [local verification steps](../README.md#verify). The browser checks run on the production artifact at the configured base path.
 
-The public [portfolio](https://krishnuni.github.io/portfolio/), all three case studies, résumé page, original CV PDF, project image and local font were fetched successfully with HTTP 200 after deployment. The deployed opening and Canvas controls were inspected in the browser; the desktop capture in this repository is from that public site.
+- Six search tests include 80 generated grids compared against an independent shortest-path reference, unreachable destinations, cost accounting, invalid inputs and deterministic replay.
+- Two orbital tests check the location of L1, invalid launch points, forward/backward joins and conservation of the Jacobi integral within an absolute tolerance of 3 × 10⁻⁸ across all 33 sample tracks.
+- Desktop and phone Chromium profiles exercise the menu, project links, case study circuit, contact, PDF delivery, original surface study, library cutaway, reading controls, pathfinding, motion preferences, pause and resume, and rendering the Earth–Moon study without animation.
+- The layout matrix checks the homepage, three case studies, résumé and 404 at 320, 375, 430, 740, 741, 768, 921, 1024, 1280 and 1920 CSS pixels. Selected WCAG A and AA checks run with axe on each page.
 
-## Limits
+The workflow retains browser attachments for seven days. Pull requests skip deployment.
 
-The preview browser has WebGL disabled, so it exercises the interactive Canvas fallback. This does not certify hardware-GPU output. CI has a separate browser context. Phone profiles and narrow frames are not physical-device tests. Automated axe checks cover selected screens rather than full accessibility conformance. Clipboard permissions, mail clients, OS GPU policy and PDF viewers vary by device.
+## Scope
 
-Project numerical and narration evidence belongs to the projects' linked reports. This release does not re-certify Hush's physical audio output or Gateway's scientific model.
+Emulation does not cover physical devices or Safari. Automated accessibility checks cover selected rules and page states. They cannot establish full conformance. Clipboard permissions, mail clients, hardware acceleration and PDF viewers vary by device.
+
+Local trajectory tests only cover the [portfolio study](ARCHITECTURE.md#gateway-passage). The full applications have their own verification records. These checks do not certify physical audio output from Hush or independently validate Gateway's Rust solver.
