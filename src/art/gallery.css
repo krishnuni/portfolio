@@ -318,14 +318,14 @@
   padding-left: 0.25em;
   font-variant-numeric: tabular-nums;
 }
+.bulb-latitude > div:first-child {
+  margin-top: -10px;
+}
 .bulb-latitude button {
   font-size: 15px;
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-block: -10px;
-  position: relative;
-  z-index: 1;
 }
 .bulb-latitude button svg {
   width: 15px;

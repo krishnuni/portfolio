@@ -142,6 +142,9 @@ test('latitude changes the projected trails while preserving the selected exposu
   const sky = panel.locator('canvas');
   const pixels = () => sky.evaluate((c: HTMLCanvasElement) => c.toDataURL().length);
   await expect(slider).toHaveValue('-32');
+  const reset = (await panel.locator('[data-perth]').boundingBox())!;
+  const track = (await slider.boundingBox())!;
+  expect(reset.y + reset.height).toBeLessThanOrEqual(track.y);
   const perth = await pixels();
   await slider.press('End');
   await expect(slider).toHaveAttribute('aria-valuetext', '90 degrees north');
