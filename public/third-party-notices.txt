@@ -7,6 +7,11 @@ https://github.com/Instrument/instrument-serif
 Project screenshots are actual captures from Hush, Gateway and Search Atlas, used to document the corresponding work.
 CV: user-supplied October 2026 PDF, reproduced unchanged.
 
+Bluff Knoll elevation grid cropped from Mapzen Terrain Tiles, Skadi S35E118.
+SRTM data courtesy of the U.S. Geological Survey.
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
 Treefrog artwork by Vai Krishnan. The source illustration is reproduced with permission.
 Hush voice samples rendered from original text with Kokoro-82M v1.0 (Apache 2.0).
 https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX

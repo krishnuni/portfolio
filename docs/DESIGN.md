@@ -12,9 +12,9 @@ The background is charcoal. Warm white carries the name, vermilion carries the l
 - **Gateway** stretches the Earth–Moon passage across blue-black. Selecting a path turns it white and dims the other 32. A separate capture shows the Sun–Jupiter experiment in Gateway.
 - **Search Atlas** uses bottle green (#254C39), a darker map (#132F23), explored cells (#406B53), sage markers (#AAC6A7), a gold route (#F1D58A) and warm type (#F3F0DE). Both routes use the same terrain so the trade-off between cost and moves is visible.
 
-## Sketchbook
+## Passion projects
 
-The frog opens the sketchbook. Selecting an eye, the crown or a foot separates the corresponding facets. The next pieces use a ridge, a ring road and a long exposure. Each has a distinct way to read time and distance. Streams widen with drainage area, traffic history grows from the centre out and star trails lengthen with the exposure.
+The original frog opens the section. Selecting the eye, crown or foot overlays its polygon outlines and separates the pieces in a second view. The complete drawing stays in place. The next pieces use Bluff Knoll, a ring road and a long exposure. Each has a distinct way to read time and distance. Streams widen with drainage area, traffic history grows from the centre out and star trails lengthen with the exposure.
 
 The moving print, pages, transfer sketch, rain and traffic share a pause control. Reduced motion starts them still. Search playback, audio and the shutter wait for input.
 

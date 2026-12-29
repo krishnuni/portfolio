@@ -1,29 +1,16 @@
 import facets from './facets.json' with { type: 'json' };
 
 const regions = ['Eye', 'Crown', 'Foot'];
-// Ten traced polygons per region. Each fill averages the original pixels inside it.
+// All coordinates refer to the original 1000 × 1000 drawing.
+const windows = ['273 216 190 200', '412 123 300 310', '422 701 320 280'];
 function polygons(parts) {
-  const coords = parts.map(({ points }) =>
-    points.split(' ').map((pair) => pair.split(',').map(Number)),
-  );
-  const axis = (ps, i) => ps.map((p) => p[i]);
-  const mean = (ps, i) => axis(ps, i).reduce((a, b) => a + b, 0) / ps.length;
-  const points = coords.flat(),
-    cx = mean(points, 0),
-    cy = mean(points, 1);
-  return parts
-    .map((part, j) => {
-      const dx = (mean(coords[j], 0) - cx) * 0.57,
-        dy = (mean(coords[j], 1) - cy) * 0.57;
-      return `<polygon points="${part.points}" fill="${part.ink}" style="--dx:${dx.toFixed(1)}px;--dy:${dy.toFixed(1)}px"/>`;
-    })
-    .join('');
+  return parts.map((points) => `<polygon points="${points}"/>`).join('');
 }
 export const sketchbook = (url) => `
-<section class="sketchbook" data-sketchbook aria-labelledby="sketchbook-title">
+<section id="passion-projects" class="sketchbook" data-sketchbook aria-labelledby="sketchbook-title">
  <div class="art-heading">
-  <h3 id="sketchbook-title">Sketchbook</h3>
-  <div class="art-switch" role="group" aria-label="Choose an artwork">
+  <h3 id="sketchbook-title">Passion projects</h3>
+  <div class="art-switch" role="group" aria-label="Choose a passion project">
    ${['Lasso', 'Watershed', 'Phantom Jam', 'Bulb'].map((name, i) => `<button aria-pressed="${!i}" data-choice="${i}">${name}</button>`).join('')}
   </div>
  </div>
@@ -32,26 +19,50 @@ export const sketchbook = (url) => `
    <div class="frog-intro">
     <h4>Lasso</h4>
     <p class="art-credit">Treefrog by Vai Krishnan</p>
-    <p>I used to make graphics for Twitch streamers in Photoshop. I’d draw a shape with the polygonal lasso, average the colour inside it, then move on to the next one.</p>
-    <p>This frog was one of my favourites.</p>
+    <div class="frog-study">
+      <div class="frog-copy"><p>I used to make graphics for Twitch streamers in Photoshop. I’d draw a shape with the polygonal lasso, average the colour inside it, then move on to the next one.</p>
+      <p>This frog was one of my favourites.</p></div>
+      <canvas hidden width="920" height="540" role="img" aria-label="Enlarged detail"></canvas>
+    </div>
    </div>
    <figure>
     <img src="${url('media/treefrog.webp')}" loading="lazy" width="1000" height="1000" alt="Vai’s pink and blue polygonal treefrog reaching through a ring">
-    <svg class="overlay" viewBox="0 0 1000 1000" aria-hidden="true">${facets.map((a) => `<g>${polygons(a)}</g>`).join('')}</svg>
+    <svg class="overlay" viewBox="0 0 1000 1000" aria-hidden="true">${facets.map((a, i) => `<g data-region="${i}">${polygons(a)}</g>`).join('')}</svg>
    </figure>
    <div class="frog-parts">
-    <div role="group" aria-label="Explore the original colours">
-      ${facets.map((a, i) => `<button data-part="${i}" aria-pressed="false"><svg aria-hidden="true" viewBox="${['235 180 280 280', '345 50 420 450', '426 595 320 350'][i]}">${polygons(a)}</svg>${regions[i]}</button>`).join('')}
+    <div role="group" aria-label="Explore the original drawing">
+      ${facets.map((a, i) => `<button data-part="${i}" aria-pressed="false"><svg aria-hidden="true" viewBox="${windows[i]}"><clipPath id="part-${i}"><path d="${a.map((points) => 'M' + points + 'Z').join(' ')}"/></clipPath><image href="${url('media/treefrog.webp')}" width="1000" height="1000" clip-path="url(#part-${i})"/></svg>${regions[i]}</button>`).join('')}
     </div>
-    <p>Choose a detail to pull its shapes apart. Each colour comes from the original drawing.</p>
+    <p>Tap the eye, crown or foot to see its shapes. Tap again to put them back.</p>
    </div>
   </div>
  </section>
  <section data-art="watershed" aria-label="Watershed" hidden>
-  <h4>Watershed</h4><p class="art-credit">Follow a drop to the edge.</p>
-  <canvas width="1600" height="900" role="img" tabindex="0" aria-label="Two downhill routes. Tap the ridge or use the arrow keys to move the selected drop one cell." ></canvas>
-  <div class="art-keys"><button data-drop="0" aria-pressed="false">Drop A</button><button data-drop="1" aria-pressed="true">Drop B</button><button data-reset>Reset ridge</button><button data-animate>Pause</button></div>
-  <p>These drops start one cell apart and drain to different edges. Tap the mountain or move a drop with the arrow keys. Thicker streams drain a larger area.</p>
+  <header class="ridge-title">
+    <div><h4>Watershed</h4><p class="art-credit">Bluff Knoll · Stirling Range, WA</p></div>
+    <div class="angles" role="group" aria-label="Terrain camera">
+      <button data-turn="-1" aria-label="Rotate left"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2.5 7"/></svg></button>
+      <button data-turn="1" aria-label="Rotate right"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 5v6h-6m6 0a9 9 0 1 0-2.5 7"/></svg></button>
+      <button data-map>Top view</button>
+    </div>
+  </header>
+  <div class="relief">
+    <canvas width="1200" height="620" role="img" tabindex="0" aria-label="Bluff Knoll terrain. Use arrows to move the selected drop, Shift and arrows to rotate or tilt the view." aria-describedby="ridge-help"></canvas>
+    <svg class="north" aria-hidden="true" viewBox="0 0 64 64"><text x="32" y="13" text-anchor="middle" fill="currentColor">N</text><path d="M32 17L26 44 32 40 38 44Z" fill="currentColor"/><path d="M32 17V40L38 44Z" fill="#66a4ff"/></svg>
+  </div>
+  <div class="art-keys">
+    <button data-drop="0" aria-pressed="false">Drop A<span></span></button>
+    <button data-drop="1" aria-pressed="true">Drop B<span></span></button>
+    <button data-reset>Reset</button>
+    <button data-animate>Pause</button>
+  </div>
+  <p class="sr-only" data-result role="status"></p>
+  <p id="ridge-help">Drag to rotate. Choose a drop, then tap the mountain or use the arrow keys to move it. The distances follow each route to the edge of the map.</p>
+  <details><summary>How does the water find its way?<span aria-hidden="true">+</span></summary>
+    <p>The two drops start about 26 metres apart on the ridge. They flow into different valleys. Each step follows the steepest descent to one of eight neighbours. Wider blue lines show where more water would collect.</p>
+    <p>The model uses 36,225 elevation samples, with 40 m contour lines and the height stretched 1.85×. It fills small hollows to let water drain. The paths are simulated, and the distances are measured on the map.</p>
+    <p>Elevation from <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>. SRTM data courtesy of the U.S. Geological Survey.</p>
+  </details>
  </section>
  <section data-art="traffic" aria-label="Phantom Jam" hidden>
   <canvas role="img" width="1600" height="900" aria-label="Phantom Jam. A yellow car in a line of traffic and its highlighted trajectory. The 34 cars drive clockwise as the queue moves backwards."></canvas>

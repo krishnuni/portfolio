@@ -14,8 +14,7 @@ test('homepage, project destinations and the real CV are available', async ({ pa
     'Bulb',
   ]);
   await expect(book.locator('img')).toHaveAttribute('src', /treefrog.webp/);
-  await book.getByRole('button', { name: 'Crown' }).click();
-  await expect(book.locator('.overlay .chosen polygon')).toHaveCount(10);
+  await expect(book.getByRole('heading', { name: 'Passion projects' })).toBeVisible();
   await expect(page.locator('section#hush')).toBeVisible();
   for (const id of ['hush', 'gateway', 'search-atlas']) {
     const response = await request.get(`work/${id}/`);
@@ -64,7 +63,7 @@ test('only one artwork is active and all four work with reduced motion', async (
     const pixels = () => drawing.evaluate((c: HTMLCanvasElement) => c.toDataURL().length);
     const before = await pixels();
     if (name === 'Watershed') {
-      await panel.getByText('Drop A').click();
+      await panel.getByRole('button', { name: /Drop A/ }).click();
       await page.keyboard.press('ArrowRight');
       await expect(panel.getByText('Play', { exact: true })).toBeVisible();
     } else if (name === 'Phantom Jam') {

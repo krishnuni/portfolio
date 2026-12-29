@@ -1,28 +1,65 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Ring, loop, carSize, carCount } from '../src/lib/traffic.ts';
-import { basin, side, edge } from '../src/lib/drainage.ts';
+import { basin, cols, size, edge } from '../src/lib/drainage.ts';
+import { relief, initialView } from '../src/art/relief.ts';
+import { readFileSync } from 'node:fs';
 
-test('all 28,561 drops reach the boundary, with the original ridge draining to two different edges', () => {
-  const { down, area, length } = basin();
+const tile = readFileSync(new URL('../src/lib/bluff-knoll.bin', import.meta.url));
+const model = basin(tile);
+test('all 36,225 cells have a downhill route to the edge of the mapped area', () => {
+  const { down, area, length, level, z, outlet } = model;
+  assert.equal(size, 36225);
+  assert.throws(() => basin(tile.subarray(1)), /Incomplete/);
+  assert.equal(Math.max(...z), 1090);
   let total = 0;
-  for (let i = 0; i < down.length; i++) {
+  for (let i = 0; i < size; i++) {
     if (edge(i)) {
       assert.equal(down[i], -1);
+      assert.equal(outlet[i], i);
       total += area[i];
-      continue;
+    } else {
+      const j = down[i];
+      assert.ok(Math.abs((i % cols) - (j % cols)) <= 1 && Math.abs(j - i) <= cols + 1);
+      assert.ok(level[j] < level[i]);
+      assert.ok(length[j] < length[i]);
+      assert.ok(area[j] > area[i]);
+      assert.equal(outlet[i], outlet[j]);
     }
-    assert.ok(length[down[i]] < length[i]);
-    assert.ok(area[down[i]] > area[i]);
   }
-  assert.equal(total, side * side);
-  const outlet = (id: number) => {
-    while (down[id] !== -1) id = down[id];
-    return id;
-  };
-  assert.equal(outlet(16156), 28463);
-  assert.equal(outlet(15988), 21124);
+  assert.equal(total, size);
+  assert.equal(outlet[17441], 23);
+  assert.equal(outlet[17442], 160 * cols + 174);
+  assert.equal(Math.round(length[17441]), 4078);
+  assert.equal(Math.round(length[17442]), 3369);
 });
+
+test('picking uses the nearest terrain face and follows the rotated map', () => {
+  const renderer = relief(model);
+  const pixels = {
+    width: 762,
+    height: 512,
+    data: new Uint8ClampedArray(762 * 512 * 4),
+  } as ImageData;
+  for (const yaw of [initialView.yaw, 0, Math.PI / 2, Math.PI]) {
+    renderer.render(pixels, { yaw, tilt: Math.PI / 2 }, 1);
+    for (const i of [17441, 17442, 10070, 12511]) {
+      assert.equal(renderer.pick(renderer.x[i], renderer.y[i]), i);
+    }
+    assert.equal(renderer.pick(2, 2), -1);
+  }
+  renderer.render(pixels, { yaw: 0, tilt: 0.28 }, 1);
+  let hidden = 0;
+  for (let i = 0; i < size; i += 19) {
+    const near = renderer.pick(renderer.x[i], renderer.y[i]);
+    if (near >= 0 && !renderer.visible(i)) {
+      assert.notEqual(near, i);
+      hidden++;
+    }
+  }
+  assert.ok(hidden > 40);
+});
+
 test('a single disturbance moves against traffic while vehicles keep positive gaps', () => {
   const m = new Ring();
   m.advance(4);
