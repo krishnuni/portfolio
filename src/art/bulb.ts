@@ -1,17 +1,20 @@
-import { duration, perth } from '../lib/sky.ts';
+import { camera, duration, perth, type Facing, type Star } from '../lib/sky.ts';
 import type { Study } from './index.ts';
 import { trails } from './trails.ts';
 
 export function mount(root: HTMLElement): Study {
   const canvas = root.querySelector('canvas')!;
-  const render = trails(canvas);
+  const { render, pick } = trails(canvas);
   const shutter = root.querySelector<HTMLButtonElement>('[data-shutter]')!;
   const label = shutter.querySelector('span')!;
   const trace = root.querySelector<HTMLButtonElement>('[data-star]')!;
   const presets = root.querySelectorAll<HTMLButtonElement>('[data-time]');
   const output = root.querySelector('output')!;
   const slider = root.querySelector('input')!;
-  const bearing = root.querySelector<HTMLElement>('[data-facing]')!;
+  const views = root.querySelectorAll<HTMLButtonElement>('[data-facing]');
+  const help = root.querySelector<HTMLElement>('[data-sky-help]')!;
+  const offscreen = root.querySelector<HTMLElement>('[data-offscreen]')!;
+  const retrace = root.querySelector<HTMLButtonElement>('[data-retrace]')!;
   const degrees = root.querySelector<HTMLElement>('[data-degrees]')!;
   const explanation = root.querySelector<HTMLElement>('[data-pole]')!;
   const progress = root.querySelector<HTMLElement>('.bulb-progress')!;
@@ -19,8 +22,8 @@ export function mount(root: HTMLElement): Study {
   const header = document.querySelector('.site-header');
 
   let time = duration,
-    latitude = perth,
-    highlight = false;
+    view = camera(perth);
+  let chosen: Star | undefined;
   let playing = false,
     started = false,
     visible = false;
@@ -30,6 +33,7 @@ export function mount(root: HTMLElement): Study {
     last = -1;
 
   function describe() {
+    const { latitude, facing } = view;
     const direction = latitude > 0 ? 'north' : 'south',
       altitude = Math.abs(latitude);
     const home = latitude === perth;
@@ -41,28 +45,17 @@ export function mount(root: HTMLElement): Study {
         ? 'Equator, 0 degrees'
         : altitude + ' degrees ' + direction + (home ? ', Perth' : ''),
     );
-    bearing.textContent = home
-      ? 'South from Perth'
-      : latitude === 0
-        ? 'Equator · facing south'
-        : altitude === 90
-          ? 'Looking straight up'
-          : 'Facing ' + direction;
-    canvas.setAttribute(
-      'aria-label',
-      'Simulated star trails at ' +
-        value +
-        ', looking ' +
-        (altitude === 90 ? 'straight up' : direction) +
-        (home ? ' from Perth' : ''),
-    );
-    const where = home ? 'In Perth' : latitude === 0 ? 'At the equator' : 'At ' + value;
+    views.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.facing === facing)));
+    const angle = facing === 'up' ? 'straight up' : facing + ', 20° above the horizon';
+    canvas.setAttribute('aria-label', 'Simulated star trails at ' + value + ', looking ' + angle);
+    if (latitude === 0) {
+      explanation.textContent =
+        'At the equator both celestial poles sit on the horizon, one due north and one due south.';
+      return;
+    }
+    const where = home ? 'In Perth' : 'At ' + value;
     const position =
-      altitude === 90
-        ? 'is directly overhead'
-        : altitude === 0
-          ? 'sits on the horizon'
-          : 'sits ' + altitude + '° above the horizon';
+      altitude === 90 ? 'is directly overhead' : 'sits ' + altitude + '° above the horizon';
     explanation.textContent =
       where +
       ' the ' +
@@ -74,7 +67,12 @@ export function mount(root: HTMLElement): Study {
       ' around it.';
   }
   function draw() {
-    render(time, latitude, highlight);
+    const lost = !render(time, view, chosen);
+    if (help.hidden !== lost) {
+      if (!lost && document.activeElement === retrace) trace.focus({ preventScroll: true });
+      help.hidden = lost;
+      offscreen.hidden = !lost;
+    }
     const m = Math.floor(time);
     if (last !== m) {
       last = m;
@@ -146,8 +144,12 @@ export function mount(root: HTMLElement): Study {
   };
   canvas.onclick = toggle;
   trace.onclick = () => {
-    highlight = !highlight;
-    trace.setAttribute('aria-pressed', String(highlight));
+    chosen = chosen ? undefined : pick(view);
+    trace.setAttribute('aria-pressed', String(!!chosen));
+    draw();
+  };
+  retrace.onclick = () => {
+    chosen = pick(view);
     draw();
   };
   presets.forEach(
@@ -159,8 +161,8 @@ export function mount(root: HTMLElement): Study {
         draw();
       }),
   );
-  function move() {
-    latitude = slider.valueAsNumber;
+  function move(facing: Facing) {
+    view = camera(slider.valueAsNumber, facing);
     describe();
     // Coalesce a burst of range events into a single re-projection.
     if (!playing && !redraw)
@@ -169,10 +171,11 @@ export function mount(root: HTMLElement): Study {
         draw();
       });
   }
-  slider.oninput = move;
+  slider.oninput = () => move(view.facing);
+  views.forEach((b) => (b.onclick = () => move(b.dataset.facing as Facing)));
   root.querySelector<HTMLButtonElement>('[data-perth]')!.onclick = () => {
     slider.valueAsNumber = perth;
-    move();
+    move(view.facing);
     slider.focus({ preventScroll: true });
   };
 

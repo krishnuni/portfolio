@@ -145,7 +145,7 @@ test('latitude changes the projected trails while preserving the selected exposu
   const perth = await pixels();
   await slider.press('End');
   await expect(slider).toHaveAttribute('aria-valuetext', '90 degrees north');
-  await expect(sky).toHaveAccessibleName(/90° N, looking straight up/);
+  await expect(sky).toHaveAccessibleName(/90° N, looking south/);
   await expect.poll(pixels).not.toBe(perth);
   const north = await pixels();
   await slider.press('Home');
@@ -173,4 +173,40 @@ test('latitude changes the projected trails while preserving the selected exposu
   await slider.press('Space');
   await expect(panel.locator('[data-shutter]')).toHaveText('Resume exposure');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('crossing the equator keeps the camera fixed and allows a traced star to set', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./#passion-projects');
+  await page.getByRole('button', { name: 'Bulb', exact: true }).click();
+  const panel = page.locator('[data-art=bulb]');
+  await expect(panel).toHaveAttribute('data-ready', 'true');
+  const slider = panel.getByRole('slider', { name: /Latitude/ });
+  const sky = panel.locator('canvas');
+  const button = (name: string) => panel.getByRole('button', { name, exact: true });
+  const lost = button('Trace another star');
+  await button('Trace one star').click();
+  await expect(lost).toBeHidden();
+  for (const lat of [-1, 0, 1, 32]) {
+    await slider.fill(String(lat));
+    await expect(button('South')).toHaveAttribute('aria-pressed', 'true');
+    await expect(sky).toHaveAccessibleName(/looking south, 20° above the horizon/);
+  }
+  await expect(lost).toBeVisible();
+  await slider.fill('-32');
+  await expect(lost).toBeHidden();
+  await slider.fill('32');
+  await button('North').click();
+  await expect(sky).toHaveAccessibleName(/32° N, looking north/);
+  await lost.click();
+  await expect(lost).toBeHidden();
+  await button('Overhead').press('Space');
+  await expect(button('Overhead')).toHaveAttribute('aria-pressed', 'true');
+  await slider.press('End');
+  await expect(sky).toHaveAccessibleName(/90° N, looking straight up/);
+  await slider.press('Home');
+  await expect(sky).toHaveAccessibleName(/90° S, looking straight up/);
+  await expect(panel.locator('output')).toHaveText('4 h 30 min');
 });
