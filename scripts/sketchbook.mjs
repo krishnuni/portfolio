@@ -11,7 +11,7 @@ export const sketchbook = (url) => `
  <div class="art-heading">
   <h3 id="sketchbook-title">Passion projects</h3>
   <div class="art-switch" role="group" aria-label="Choose a passion project">
-   ${['Lasso', 'Watershed', 'Phantom Jam', 'Bulb'].map((name, i) => `<button aria-pressed="${!i}" data-choice="${i}">${name}</button>`).join('')}
+   ${['Lasso', 'Watershed', 'Phantom Jam', 'Bulb'].map((name, i) => `<button aria-pressed="${!i}" data-choice="${i}"${name === 'Bulb' ? ' data-controls-bulb' : ''}>${name}</button>`).join('')}
   </div>
  </div>
  <section data-art="lasso" aria-label="Lasso">
@@ -70,12 +70,32 @@ export const sketchbook = (url) => `
   <p>Tap a car on the ring to make it brake. Follow it in yellow on the street. Each line traces a minute of driving, from the centre out. The orange queue moves against the traffic.</p>
  </section>
  <section data-art="bulb" aria-label="Bulb" hidden>
-  <canvas role="img" width="1600" height="900" aria-label="A simulated long exposure looking south from Perth. Star trails circle the south celestial pole."></canvas>
-  <div class="bulb-caption"><h4>Bulb</h4><span>South from Perth</span><output aria-live="off">4 h 30 min</output></div>
-  <div class="art-keys"><button data-shutter>Hold shutter</button><button data-time="15">15 min</button><button data-time="270">4½ hours</button><button data-star aria-pressed="false">Trace one star</button></div>
-  <p>Hold the shutter or the space bar to build an exposure, then release to keep it. Nine seconds here is 4½ hours under the night sky.</p>
+  <div class="bulb-head">
+   <div><h4>Bulb</h4><span class="bearing" data-facing>South from Perth</span></div>
+   <div class="bulb-latitude">
+    <div><label for="latitude">Latitude <strong data-degrees>32° S</strong></label>
+     <button data-perth aria-label="Reset latitude to Perth, 32 degrees south"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4v6h6M3 10a7 7 0 1 1 2.5 5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Perth</button>
+    </div>
+    <input type="range" min="-90" max="90" step="1" value="-32" id="latitude" aria-valuetext="32 degrees south, Perth">
+    <div class="latitude-scale" aria-hidden="true"><span>90° S</span><span>Equator</span><span>90° N</span></div>
+   </div>
+   <button class="bulb-play" data-shutter aria-keyshortcuts="Space" aria-controls="night-sky">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M4 2L18 10 4 18Z"/><path d="M4 3H8V17H4ZM12 3H16V17H12Z"/></svg>
+      <span>Play exposure</span>
+   </button>
+  </div>
+  <canvas id="night-sky" role="img" width="1600" height="900" aria-label="Simulated star trails looking south from Perth"></canvas>
+  <div class="bulb-progress" aria-hidden="true"></div>
+  <div class="art-keys">
+   <output aria-label="Exposure time" aria-live="off">4 h 30 min</output>
+   <button data-time="15" aria-pressed="false">15 min</button><button data-time="270" aria-pressed="true">4½ hours</button>
+   <button data-star aria-pressed="false">Trace one star</button>
+  </div>
+  <p>Tap the sky or press <kbd>Space</kbd> to play and pause. Watch 4½ hours of star trails form in nine seconds.</p>
   <details><summary>Why do the stars draw arcs?<span aria-hidden="true">+</span></summary>
-  <p>The camera stays on its tripod as Earth turns. While the shutter is open, light from each star draws a curve. Imagine extending Earth’s axis through the South Pole into the sky. From Perth, that point sits about 32° above the southern horizon.</p>
-  <p>In this simulation the sky turns 15° an hour. Stars close to the pole trace smaller circles. Choose “Trace one star” and compare the two exposures to see the same trail grow.</p></details>
+  <p>A camera in Bulb mode keeps its shutter open for as long as you hold the button. Earth turns beneath the tripod, so each star leaves a trail. Hold the play button and release it to keep your own exposure.</p>
+  <p data-pole>In Perth the south celestial pole sits about 32° above the horizon. The stars appear to turn clockwise around it.</p>
+  <p>Move the latitude slider towards the equator and watch the centre of rotation drop to the horizon. Cross the equator and the camera turns to face the other pole. At high latitudes it tilts up to keep the pole in view.</p>
+  <p>Choose “Trace one star” to compare 15 minutes and 4½ hours at the same latitude. The stars are simulated and the sky turns 15° an hour.</p></details>
  </section>
 </section>`;

@@ -91,3 +91,86 @@ test('rotating and tilting preserve the drops, picking and resetting change the 
   await expect(page.locator('body')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('Bulb plays from the selector, page, shutter and sky without scrolling on Space', async ({
+  page,
+  isMobile,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./#passion-projects');
+  const selector = page.getByRole('button', { name: 'Bulb', exact: true });
+  await selector.click();
+  const panel = page.locator('[data-art=bulb]');
+  await expect(panel).toHaveAttribute('data-ready', 'true');
+  const sky = panel.locator('canvas');
+  const shutter = panel.locator('[data-shutter]');
+  await expect(shutter).toHaveText('Play exposure');
+  await sky.scrollIntoViewIfNeeded();
+  const y = await page.evaluate(() => scrollY);
+  await page.keyboard.down('Space');
+  await page.keyboard.down('Space');
+  await page.keyboard.up('Space');
+  await expect(shutter).toHaveText('Pause exposure');
+  await expect(panel.locator('output')).not.toHaveText('4 h 30 min');
+  await selector.evaluate((el: HTMLButtonElement) => el.blur());
+  await page.keyboard.press('Space');
+  await expect(shutter).toHaveText('Resume exposure');
+  expect(await page.evaluate(() => scrollY)).toBe(y);
+  if (isMobile) await shutter.tap();
+  else await shutter.click();
+  await expect(shutter).toHaveText('Pause exposure');
+  if (isMobile) await sky.tap();
+  else await sky.click();
+  await expect(shutter).toHaveText('Resume exposure');
+  const trace = panel.getByRole('button', { name: 'Trace one star' });
+  await trace.press('Space');
+  await expect(trace).toHaveAttribute('aria-pressed', 'true');
+  await expect(shutter).toHaveText('Resume exposure');
+  await page.getByRole('button', { name: 'Lasso', exact: true }).press('Space');
+  await expect(panel).toBeHidden();
+});
+
+test('latitude changes the projected trails while preserving the selected exposure', async ({
+  page,
+}, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./#passion-projects');
+  await page.getByRole('button', { name: 'Bulb', exact: true }).click();
+  const panel = page.locator('[data-art=bulb]');
+  await expect(panel).toHaveAttribute('data-ready', 'true');
+  const slider = panel.getByRole('slider', { name: /Latitude/ });
+  const sky = panel.locator('canvas');
+  const pixels = () => sky.evaluate((c: HTMLCanvasElement) => c.toDataURL().length);
+  await expect(slider).toHaveValue('-32');
+  const perth = await pixels();
+  await slider.press('End');
+  await expect(slider).toHaveAttribute('aria-valuetext', '90 degrees north');
+  await expect(sky).toHaveAccessibleName(/90° N, looking straight up/);
+  await expect.poll(pixels).not.toBe(perth);
+  const north = await pixels();
+  await slider.press('Home');
+  await expect(slider).toHaveValue('-90');
+  await expect.poll(pixels).not.toBe(north);
+  await slider.fill('0');
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Equator, 0 degrees');
+  await expect(panel.locator('[data-pole]')).toContainText('on the horizon');
+  await expect(panel.locator('output')).toHaveText('4 h 30 min');
+  await panel.locator('[data-perth]').click();
+  await expect(slider).toHaveValue('-32');
+  await expect.poll(pixels).toBe(perth);
+  await info.attach('Bulb', {
+    body: await panel.screenshot({ type: 'jpeg', quality: 92, scale: 'css' }),
+    contentType: 'image/jpeg',
+  });
+  await panel.locator('[data-time="15"]').click();
+  await slider.press('ArrowRight');
+  await expect(slider).toHaveValue('-31');
+  await expect(panel.locator('output')).toHaveText('0 h 15 min');
+  await slider.press('Space');
+  await expect(panel.locator('[data-shutter]')).toHaveText('Pause exposure');
+  await slider.press('End');
+  await expect(panel.locator('[data-shutter]')).toHaveText('Pause exposure');
+  await slider.press('Space');
+  await expect(panel.locator('[data-shutter]')).toHaveText('Resume exposure');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
