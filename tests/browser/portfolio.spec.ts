@@ -73,11 +73,13 @@ test('only one artwork is active and all four work with reduced motion', async (
       await panel.getByText('15 min', { exact: true }).click();
       await expect(panel.locator('output')).toHaveText('0 h 15 min');
       await panel.getByRole('button', { name: 'Trace one star' }).click();
-      await panel.getByText('Hold shutter').focus();
-      await page.keyboard.down('Space');
-      await page.waitForTimeout(220);
-      await page.keyboard.up('Space');
-      await expect(panel.getByText('Hold shutter')).toBeVisible();
+      const shutter = panel.locator('[data-shutter]');
+      await shutter.focus();
+      await page.keyboard.press('Space');
+      await expect(shutter).toHaveText('Pause exposure');
+      await expect(panel.locator('output')).not.toHaveText('0 h 15 min');
+      await page.keyboard.press('Space');
+      await expect(shutter).toHaveText('Resume exposure');
     }
     expect(await pixels()).not.toEqual(before);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
