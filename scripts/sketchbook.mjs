@@ -71,7 +71,12 @@ export const sketchbook = (url) => `
  </section>
  <section data-art="bulb" aria-label="Bulb" hidden>
   <div class="bulb-head">
-   <div><h4>Bulb</h4><span class="bearing" data-facing>South from Perth</span></div>
+   <h4>Bulb</h4>
+   <div class="bulb-camera" role="group" aria-label="Camera direction">
+    <button data-facing="south" aria-pressed="true">South</button>
+    <button data-facing="up" aria-pressed="false">Overhead</button>
+    <button data-facing="north" aria-pressed="false">North</button>
+   </div>
    <div class="bulb-latitude">
     <div><label for="latitude">Latitude <strong data-degrees>32° S</strong></label>
      <button data-perth aria-label="Reset latitude to Perth, 32 degrees south"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4v6h6M3 10a7 7 0 1 1 2.5 5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Perth</button>
@@ -91,11 +96,12 @@ export const sketchbook = (url) => `
    <button data-time="15" aria-pressed="false">15 min</button><button data-time="270" aria-pressed="true">4½ hours</button>
    <button data-star aria-pressed="false">Trace one star</button>
   </div>
-  <p>Tap the sky or press <kbd>Space</kbd> to play and pause. Watch 4½ hours of star trails form in nine seconds.</p>
+  <p data-sky-help>Tap the sky or press <kbd>Space</kbd> to play and pause. Watch 4½ hours of star trails form in nine seconds.</p>
+  <p data-offscreen hidden>The star has left the frame. <button data-retrace>Trace another star</button></p>
   <details><summary>Why do the stars draw arcs?<span aria-hidden="true">+</span></summary>
   <p>A camera in Bulb mode keeps its shutter open for as long as you hold the button. Earth turns beneath the tripod, so each star leaves a trail. Hold the play button and release it to keep your own exposure.</p>
   <p data-pole>In Perth the south celestial pole sits about 32° above the horizon. The stars appear to turn clockwise around it.</p>
-  <p>Move the latitude slider towards the equator and watch the centre of rotation drop to the horizon. Cross the equator and the camera turns to face the other pole. At high latitudes it tilts up to keep the pole in view.</p>
-  <p>Choose “Trace one star” to compare 15 minutes and 4½ hours at the same latitude. The stars are simulated and the sky turns 15° an hour.</p></details>
+  <p>Keep facing south and slide north from Perth. The south celestial pole sinks to the horizon at the equator, then slips below it. Switch to North to see the other pole rise. Both cameras look 20° above the horizon. Overhead looks straight up through a wider lens.</p>
+  <p>Choose “Trace one star” to follow the same star as you move. The stars are simulated. Earth turns about 15.04° an hour relative to them.</p></details>
  </section>
 </section>`;

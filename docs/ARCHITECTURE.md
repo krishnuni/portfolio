@@ -37,9 +37,23 @@ Lasso leaves the original Treefrog WebP untouched. The same traced polygons defi
 
 - **Watershed** loads a [225 × 161 elevation grid](CONTENT.md#bluff-knoll) on first selection. A priority flood from the boundary fills depressions with a small positive slope. Each cell drains along the steepest descent to one of its eight neighbours. Accumulated upstream cell counts determine stream width. The renderer rotates an orthographic mesh and stores the nearest face at each pixel for depth testing and pointer selection. Projected streams and labels use the same depth buffer. Only camera and viewport changes require the terrain to be rasterised again. Dragging uses a smaller buffer and releasing restores full resolution.
 - **Phantom Jam** advances 34 vehicles around a 715 m ring in 50 ms steps. Each driver reacts to the gap and closing speed ahead. All drivers compute their next speeds before positions change. A circular buffer preserves one minute of trajectories. The street view, spiral and speed readout all use the same vehicle states. The simulation runs at three times real time.
-- **Bulb** projects a seeded, synthetic star field through a rectilinear lens. The altitude of the visible celestial pole equals the absolute latitude. The camera starts facing south from Perth (32° S), turns north above the equator and tilts up beyond 32° in either hemisphere to keep the pole in frame. The simplified 15° per hour rotation gives a 67.5° turn in 4½ simulated hours, clockwise facing south and anticlockwise facing north. Each hemisphere has a fixed reference star for comparing exposures.
+- **Bulb** starts with a 4½-hour exposure looking south from Perth (32° S). The latitude slider moves the observer along one meridian with the camera fixed to the local horizon. Only the direction buttons reframe the shot.
 
-  A second canvas accumulates trails so playback only draws the latest segment. Changing latitude reprojects the full exposure at the current time. Multiple slider events between frames share one redraw.
+### Bulb projection
+
+The 12,800 seeded stars are synthetic. Changing latitude keeps the same longitude, start time and catalogue. The field includes both celestial hemispheres. A selected star keeps its identity until the visitor chooses a new one, even when it sets or leaves the frame.
+
+In [sky.ts](../src/lib/sky.ts), a star of declination δ and initial westward hour angle H has components (cos δ sin H, cos δ cos H, sin δ). Angles used by the trigonometric functions are in radians. The [US Naval Observatory’s mean sidereal rate](https://aa.usno.navy.mil/faq/GAST) advances H by 1.0027379 × 15° per mean solar hour, about 67.685° in 270 minutes. This rotation is independent of latitude. The opposite apparent directions around the poles come from looking in different directions.
+
+For latitude φ and rotated components (x, y, z), the [local horizon coordinates](https://aa.usno.navy.mil/faq/alt_az) are
+
+- West = x
+- North = z cos φ − y sin φ
+- Up = z sin φ + y cos φ
+
+The south and north cameras point 20° above the horizontal with a focal length of 864 pixels on a 1600 × 900 canvas. The original Perth crop places the optical axis at (984, 432). Overhead points straight up with north at the top, a centred crop and a 420-pixel focal length. Each rectilinear view divides the image-plane components by forward depth. Points behind the camera are discarded and the horizon clips trails as stars rise or set. At either geographic pole the chosen meridian sets the limiting orientation.
+
+[trails.ts](../src/art/trails.ts) accumulates trails in a second canvas. Playback adds just the newest segments. A new latitude or lens reprojects the full exposure at the current time, coalescing slider events into one redraw per animation frame. Each frame represents a stationary exposure taken at the chosen location. A trail is sampled at intervals of at most five simulated minutes. Colour, brightness and the foreground are artistic choices. The model omits refraction, terrain, precession and changes in Earth's rotation rate.
 
 ## Delivery
 

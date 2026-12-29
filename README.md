@@ -21,7 +21,7 @@ The case studies describe each implementation, its trade-offs and the limits of 
 - **Lasso** separates the eye, crown and foot of a treefrog I drew in Photoshop. Click the drawing or choose a detail.
 - **Watershed** follows two drops across Bluff Knoll in Western Australia. Drag to orbit the terrain, switch to a north-up map or move the drops to compare routes. [Elevation data and method](docs/CONTENT.md#bluff-knoll).
 - **Phantom Jam** shows a minute of traffic on a circular road. Brake one car and watch the queue travel backwards.
-- **Bulb** opens on a long exposure looking south from Perth. Click **Play exposure**, tap the sky or press Space to play and pause. Drag the latitude slider from pole to pole, or trace one star over 15 minutes and 4½ hours.
+- **Bulb** opens on a long exposure looking south from Perth. Click **Play exposure**, tap the sky or press Space to play and pause. Keep the camera facing south and drag north from Perth to watch the pole sink below the horizon. Switch to **North** or **Overhead** to reframe the shot, or trace one star over 15 minutes and 4½ hours.
 
 ![Phantom Jam showing the same traffic on the street and in a circular history plot](docs/screenshots/phantom-jam.jpg)
 
