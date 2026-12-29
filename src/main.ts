@@ -1,3 +1,5 @@
+import { preview } from './voices.ts';
+import { sketchbook } from './art/index.ts';
 import { motion } from './motion.ts';
 import { sampleTerrain, solve } from './lib/search.ts';
 import type { Algorithm, Terrain, SearchResult } from './lib/search.ts';
@@ -51,8 +53,13 @@ if (links.length) {
   function highlight() {
     pending = false;
     const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const current = end ? sections.length - 1 :
-      sections.reduce((last, section, i) => section.getBoundingClientRect().top <= innerHeight * .35 ? i : last, -1);
+    const current = end
+      ? sections.length - 1
+      : sections.reduce(
+          (last, section, i) =>
+            section.getBoundingClientRect().top <= innerHeight * 0.35 ? i : last,
+          -1,
+        );
     links.forEach((link, i) => {
       if (i === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -67,29 +74,8 @@ if (links.length) {
   highlight();
 }
 
-// Project architecture cutaway. Native range + named buttons cover every input.
-document.querySelectorAll<HTMLElement>('[data-cutaway]').forEach((root) => {
-  const slider = root.querySelector<HTMLInputElement>('[data-cutaway-range]')!;
-  const buttons = root.querySelectorAll<HTMLButtonElement>('[data-layer]');
-  function set(value: number) {
-    root.style.setProperty('--cut', `${100 - value}%`);
-    slider.value = String(value);
-    const reveal = root.querySelector<HTMLElement>('.cutaway-reveal')!;
-    reveal.inert = value < 100;
-    reveal.setAttribute('aria-hidden', String(value < 100));
-    buttons.forEach((b) =>
-      b.setAttribute(
-        'aria-pressed',
-        String(b.dataset.layer === (value < 50 ? 'experience' : 'structure')),
-      ),
-    );
-  }
-  buttons.forEach((b) =>
-    b.addEventListener('click', () => set(b.dataset.layer === 'experience' ? 0 : 100)),
-  );
-  slider.addEventListener('input', () => set(Number(slider.value)));
-  set(0);
-});
+document.querySelectorAll<HTMLElement>('#hush').forEach(preview);
+document.querySelectorAll<HTMLElement>('[data-sketchbook]').forEach(sketchbook);
 
 // A lightweight reading interaction; this is a portfolio excerpt, not Hush's engine.
 document.querySelectorAll<HTMLElement>('[data-reading-study]').forEach((root) => {
@@ -110,37 +96,6 @@ document.querySelectorAll<HTMLElement>('[data-reading-study]').forEach((root) =>
   );
 });
 
-// Keep the three-dimensional study off the critical path and provide an SVG fallback.
-const surfaceRoot = document.querySelector<HTMLElement>('[data-surface]');
-if (surfaceRoot) {
-  const load = async () => {
-    try {
-      const { mountSurface } = await import('./surface.ts');
-      mountSurface(surfaceRoot);
-    } catch {
-      try {
-        const { mountCanvasSurface } = await import('./surface-fallback.ts');
-        mountCanvasSurface(surfaceRoot);
-      } catch {
-        surfaceRoot.dataset.surfaceState = 'static';
-        surfaceRoot.querySelector('[data-surface-status]')!.textContent =
-          'A surface study · static view';
-        const controls = surfaceRoot.querySelector<HTMLElement>('.surface-controls');
-        if (controls) controls.hidden = true;
-      }
-    }
-  };
-  const sketch = surfaceRoot.closest('details');
-  if (sketch && !sketch.open) {
-    const onToggle = () => {
-      if (!sketch.open) return;
-      sketch.removeEventListener('toggle', onToggle);
-      void load();
-    };
-    sketch.addEventListener('toggle', onToggle);
-  } else void load();
-}
-
 function mountSearchStudy(root: HTMLElement) {
   let terrain: Terrain = sampleTerrain(),
     result: SearchResult | null = null,
@@ -157,6 +112,80 @@ function mountSearchStudy(root: HTMLElement) {
   const cost = root.querySelector<HTMLElement>('[data-search-cost]')!;
   const moves = root.querySelector<HTMLElement>('[data-search-moves]')!;
   const cells: HTMLButtonElement[] = [];
+  const edit = root.querySelector<HTMLButtonElement>('[data-edit]')!;
+  const caption = document.querySelector('[data-comparison]')!;
+  const scores = [...root.querySelectorAll<HTMLButtonElement>('[data-route]')];
+  const overlay = root.querySelector<SVGSVGElement>('.route-ink')!;
+  function compare() {
+    const [a, b] = scores.map((btn) => {
+      const r = solve(terrain, btn.dataset.route as Algorithm);
+      const [moves, cost] = btn.querySelectorAll('span');
+      moves.textContent = r.found ? r.moves + ' moves' : 'No route';
+      cost.textContent = r.found ? 'Cost ' + r.cost : '';
+      return r;
+    });
+    const more = a.moves - b.moves,
+      saved = b.cost - a.cost;
+    caption.textContent = !a.found
+      ? 'No route. Try opening a gap in the wall.'
+      : !saved
+        ? 'Both routes cost ' + a.cost + ' units.'
+        : more > 0
+          ? `A* takes ${more} extra move${more === 1 ? '' : 's'} and saves ${saved} cost unit${saved === 1 ? '' : 's'}.`
+          : `Same number of moves. A* saves ${saved} cost unit${saved === 1 ? '' : 's'}.`;
+  }
+  function plot(path: number[]) {
+    overlay.replaceChildren();
+    if (!path.length) return;
+    const pts = path.map((i) => [
+      100 * (i % terrain.width) + 50,
+      100 * Math.floor(i / terrain.width) + 50,
+    ]);
+    const svg = (tag: string, attrs: Record<string, string | number>) => {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, val] of Object.entries(attrs)) el.setAttribute(k, String(val));
+      overlay.append(el);
+    };
+    svg('polyline', {
+      points: pts.map((x) => x.join(',')).join(' '),
+      stroke: 'currentColor',
+      'stroke-width': 36,
+      fill: 'none',
+      'stroke-linejoin': 'round',
+    });
+    pts.forEach(([cx, cy], i) => {
+      if (!i || i === path.length - 1) return;
+      const bend = path[i - 1] + path[i + 1] !== 2 * path[i];
+      if (bend) {
+        svg('circle', { cx, cy, r: 25, fill: 'currentColor' });
+        svg('circle', { cx, cy, r: 9, fill: '#132f23' });
+      }
+    });
+  }
+  edit.onclick = () => {
+    const editing = edit.getAttribute('aria-pressed') !== 'true';
+    edit.setAttribute('aria-pressed', String(editing));
+    edit.textContent = editing ? 'Done editing' : 'Edit terrain';
+    root.classList.toggle('editing', editing);
+    if (editing) stop();
+    draw();
+  };
+  scores.forEach(
+    (b) =>
+      (b.onclick = () => {
+        const algorithm = b.dataset.route!;
+        if (select.value === algorithm) {
+          run.click();
+          return;
+        }
+        stop();
+        select.value = algorithm;
+        compute();
+        cursor = result!.visited.length;
+        draw();
+      }),
+  );
+  compare();
   function stop() {
     playing = false;
     clearTimeout(timer);
@@ -164,9 +193,19 @@ function mountSearchStudy(root: HTMLElement) {
   function draw() {
     const seen = new Set(result?.visited.slice(0, cursor) ?? []),
       complete = !!result && cursor === result.visited.length;
-    const label = playing ? 'Pause search' : cursor > 0 && !complete ? 'Continue search' : 'Run search';
+    const label = playing
+      ? 'Pause search'
+      : cursor > 0 && !complete
+        ? 'Continue search'
+        : 'Run search';
     if (run.textContent !== label) run.textContent = label;
     run.setAttribute('aria-pressed', String(playing));
+    scores.forEach((b) => {
+      const active = b.dataset.route === select.value;
+      b.setAttribute('aria-pressed', String(active));
+      b.lastElementChild!.textContent = active ? (complete ? 'Replay search' : label) : 'Show path';
+    });
+    plot(complete ? result!.path : []);
     const path = new Set(complete ? result?.path : []),
       walls = new Set(terrain.walls);
     cells.forEach((b, id) => {
@@ -174,9 +213,8 @@ function mountSearchStudy(root: HTMLElement) {
       if (walls.has(id)) b.classList.add('is-wall');
       else if (path.has(id)) {
         b.classList.add('is-path');
-        b.style.setProperty('--hop',String(result!.path.indexOf(id)));
-      }
-      else if (seen.has(id)) b.classList.add('is-visited');
+        b.style.setProperty('--hop', String(result!.path.indexOf(id)));
+      } else if (seen.has(id)) b.classList.add('is-visited');
       else if (terrain.costs[id] > 1) b.classList.add('is-weighted');
       if (id === terrain.start) b.classList.add('is-start');
       if (id === terrain.goal) b.classList.add('is-goal');
@@ -252,7 +290,7 @@ function mountSearchStudy(root: HTMLElement) {
       b.dataset.cell = String(id);
       b.addEventListener('click', () => {
         focused = id;
-        if (id === terrain.start || id === terrain.goal) {
+        if (!root.classList.contains('editing') || id === terrain.start || id === terrain.goal) {
           draw();
           return;
         }
@@ -262,7 +300,9 @@ function mountSearchStudy(root: HTMLElement) {
         terrain.walls = terrain.walls.includes(id)
           ? terrain.walls.filter((n) => n !== id)
           : [...terrain.walls, id];
-        status.textContent = 'Terrain edited. Run a new search.';
+        compare();
+        compute();
+        cursor = result!.visited.length;
         draw();
       });
       row.append(b);
@@ -306,7 +346,9 @@ function mountSearchStudy(root: HTMLElement) {
     terrain = sampleTerrain();
     result = null;
     cursor = 0;
-    status.textContent = 'Weighted passage restored. Cells marked 7 cost seven to enter.';
+    compare();
+    compute();
+    cursor = result!.visited.length;
     draw();
   });
   root.querySelector('[data-search-finish]')?.addEventListener('click', () => {
@@ -319,7 +361,8 @@ function mountSearchStudy(root: HTMLElement) {
     stop();
     result = null;
     cursor = 0;
-    status.textContent = 'Algorithm changed. The terrain is the same.';
+    compute();
+    cursor = result!.visited.length;
     draw();
   });
   progress.addEventListener('input', () => {

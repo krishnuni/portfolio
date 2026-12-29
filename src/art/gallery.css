@@ -1,0 +1,230 @@
+.sketchbook {
+  --accent: #e1a2d2;
+  --sheet: #1a1a1a;
+  margin-top: var(--space);
+  color: #f3f0ea;
+  background: var(--sheet);
+  padding: clamp(18px, 3.4vw, 64px);
+  border: 0;
+}
+.sketchbook[data-display='watershed'] {
+  --accent: #abdeff;
+  --sheet: #0a1834;
+}
+.sketchbook[data-display='traffic'] {
+  --accent: #c2b6ff;
+  --sheet: #161224;
+}
+.sketchbook[data-display='bulb'] {
+  --accent: #ffc38b;
+  --sheet: #0c1123;
+}
+.art-heading,
+.art-switch,
+.art-keys,
+.bulb-caption,
+.frog-parts [role='group'] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 2.6vw;
+}
+.art-heading {
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff4d;
+  padding-bottom: 18px;
+}
+.art-heading h3 {
+  font-size: 1.28rem;
+}
+.sketchbook button[aria-pressed='true'],
+.art-keys [data-shutter],
+.art-keys [data-brake] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.5em;
+}
+.sketchbook button:hover {
+  color: var(--accent);
+}
+[data-art] {
+  position: relative;
+  padding-top: 24px;
+}
+[data-art] h4 {
+  font-size: clamp(60px, 8vw, 146px);
+  letter-spacing: -0.066em;
+  font-weight: 840;
+  line-height: 1;
+}
+.sketchbook [data-art] p {
+  font-size: clamp(16px, 1.32vw, 22px);
+  letter-spacing: -0.013em;
+  line-height: 1.46;
+  max-width: 75ch;
+  margin-top: 1em;
+  color: inherit;
+}
+.sketchbook [data-art] .art-credit {
+  color: var(--accent);
+  font-weight: 550;
+  margin-top: 0.5em;
+}
+.frog-layout {
+  display: grid;
+  grid-template-columns: 41% 55%;
+  gap: 12px 4%;
+  align-items: center;
+}
+.frog-layout figure {
+  position: relative;
+  grid-area: 1 / 2 / 3 / 3;
+}
+.frog-layout .overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.overlay g {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.overlay .chosen {
+  opacity: 1;
+}
+.overlay polygon {
+  fill: transparent;
+  stroke: #fff9;
+  stroke-width: 2px;
+}
+.frog-parts button {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: center;
+  padding-bottom: 12px;
+}
+.frog-parts svg {
+  width: clamp(58px, 7.4vw, 125px);
+  overflow: visible;
+}
+.frog-parts polygon {
+  transition: transform 0.56s cubic-bezier(0.2, 0.8, 0.22, 1.23);
+}
+.frog-parts button:is(:hover, [aria-pressed='true']) polygon {
+  transform: translate(var(--dx), var(--dy));
+}
+.still .sketchbook * {
+  transition: none;
+}
+.sketchbook .frog-parts p {
+  font-size: 0.93rem;
+  color: #d3c8d2;
+}
+.art-keys {
+  margin-top: 1rem;
+  border-block: 1px solid #ffffff4d;
+  padding-block: 7px;
+}
+.art-keys [data-animate] {
+  margin-left: auto;
+}
+[data-art] canvas {
+  width: 100%;
+  touch-action: pan-y;
+}
+[data-art='traffic'] canvas {
+  cursor: pointer;
+}
+[data-art='watershed'] h4 {
+  font-size: clamp(50px, 6.1vw, 112px);
+  position: absolute;
+  top: 7%;
+  pointer-events: none;
+}
+[data-art='watershed'] p.art-credit {
+  position: absolute;
+  top: calc(7% + 6.3vw);
+  pointer-events: none;
+}
+[data-art='watershed'] canvas {
+  cursor: crosshair;
+}
+.art-keys [data-drop='0'] {
+  color: #ffe388;
+}
+.art-keys [data-drop='1'] {
+  color: #ff987f;
+}
+.bulb-caption h4 {
+  font-size: clamp(44px, 5vw, 100px);
+  color: var(--accent);
+}
+.bulb-caption output {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+[data-art='bulb'] summary {
+  color: var(--accent);
+}
+[data-shutter] {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+@media (max-width: 920px) {
+  .sketchbook {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+  .art-switch {
+    justify-content: space-between;
+    width: 100%;
+    font-size: clamp(13px, 3.65vw, 17px);
+    column-gap: 4px;
+  }
+  .art-keys {
+    gap: 4px 20px;
+    font-size: 0.93rem;
+  }
+  .frog-layout {
+    grid-template-columns: 1fr;
+  }
+  .frog-layout figure {
+    grid-area: auto;
+    margin: auto;
+    width: min(90%, 430px);
+  }
+  .frog-parts [role='group'] {
+    justify-content: space-around;
+  }
+  [data-art='watershed'] h4,
+  [data-art='watershed'] p.art-credit {
+    position: static;
+  }
+  [data-art='watershed'] canvas {
+    width: 113%;
+    max-width: none;
+    margin-left: -12%;
+    margin-block: 8px;
+  }
+  .art-heading {
+    padding-bottom: 8px;
+  }
+  .bulb-caption {
+    font-size: 0.82rem;
+  }
+}
+@media (max-width: 480px) {
+  .art-keys {
+    justify-content: space-between;
+    column-gap: 10px;
+    font-size: 0.81rem;
+  }
+  .bulb-caption span {
+    display: none;
+  }
+  .art-keys [data-animate] {
+    margin-left: 0;
+  }
+}

@@ -11,28 +11,46 @@ test('record the opening and feature spreads for visual review', async ({ page }
       await expect(section.locator('[data-crossing] canvas')).toHaveAttribute('data-ready', 'true');
     }
     await section.locator('img:visible').evaluateAll((images) =>
-      Promise.all(images.map((image) => (image as HTMLImageElement).decode())),
+      Promise.all(
+        images.map((image) => {
+          // A nonzero layout box does not imply the lazy-loading threshold was reached.
+          const img = image as HTMLImageElement;
+          img.loading = 'eager';
+          return img.decode();
+        }),
+      ),
     );
     await info.attach(id, {
       body: await page.screenshot({ type: 'jpeg', quality: 88, scale: 'css' }),
       contentType: 'image/jpeg',
     });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
   }
 });
 
 test('the demos and article text stay within the viewport', async ({ page, isMobile }) => {
   const widths = isMobile ? [320, 375, 430, 740] : [741, 768, 921, 1024, 1280, 1920];
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const path of ['./', 'work/hush/', 'work/gateway/', 'work/search-atlas/', 'resume/', '404.html']) {
+  for (const path of [
+    './',
+    'work/hush/',
+    'work/gateway/',
+    'work/search-atlas/',
+    'resume/',
+    '404.html',
+  ]) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready.then(() => true));
     for (const width of widths) {
       await page.setViewportSize({ width, height: 820 });
       const issues = await page.evaluate(() => {
         const all = Array.from(document.querySelectorAll('main *'));
-        return all.filter((el) => !el.closest('svg') && el.getBoundingClientRect().right > innerWidth + 1)
-          .slice(0, 3).map((el) => el.outerHTML.slice(0, 90));
+        return all
+          .filter((el) => !el.closest('svg') && el.getBoundingClientRect().right > innerWidth + 1)
+          .slice(0, 3)
+          .map((el) => el.outerHTML.slice(0, 90));
       });
       expect.soft(issues, path + ' at ' + width).toEqual([]);
     }

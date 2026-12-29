@@ -10,22 +10,33 @@ My software engineering portfolio features **Hush**, **Gateway** and **Search At
 
 The opening combines custom lettering with a moving print. Move the pointer across it to bend the paths, or use the motion control to hold the composition still. Each drawing in the index opens a different project.
 
-- **[Hush](https://vai.is-a.dev/work/hush/)** pairs a reading interface with on-device narration. Slide between its library and architecture, then try the reading controls in the case study.
-- **[Gateway](https://vai.is-a.dev/work/gateway/)** visualises the geometry of gravitational transport. Follow 33 computed trajectories through Earth–Moon L1, then explore the actual Sun–Jupiter experiment, numerical choices and validation record.
+- **[Hush](https://vai.is-a.dev/work/hush/)** pairs a reading interface with on-device narration. Listen to Heart and George read the same passage, then try the reading controls in the case study.
+- **[Gateway](https://vai.is-a.dev/work/gateway/)** visualises the geometry of gravitational transport. Pick one of 33 computed trajectories through Earth–Moon L1, then explore the actual Sun–Jupiter experiment, numerical choices and validation record.
 - **[Search Atlas](https://vai.is-a.dev/work/search-atlas/)** demonstrates weighted pathfinding with an editable example. Compare A*, Dijkstra and breadth-first search on the same terrain.
 
-The case studies describe each implementation, its trade-offs and the limits of its verification. The résumé includes the original October 2026 CV. An optional surface sketch under About loads its renderer only on request.
+The case studies describe each implementation, its trade-offs and the limits of its verification. The résumé includes the original October 2026 CV.
+
+## [Sketchbook](https://vai.is-a.dev/#about)
+
+- **Lasso** pulls apart the facets of a treefrog I drew with the polygonal lasso in Photoshop.
+- **Watershed** follows two raindrops from neighbouring cells on a ridge to different outlets.
+- **Phantom Jam** shows a minute of traffic on a circular road. Brake one car and watch the queue travel backwards.
+- **Bulb** simulates a long exposure looking south from Perth. Hold the shutter, then trace the same star over 15 minutes and 4½ hours.
+
+![Phantom Jam showing the same traffic on the street and in a circular history plot](docs/screenshots/phantom-jam.jpg)
 
 <details>
 <summary>Phone composition and project screenshots</summary>
 
 ![The actual portfolio at 390px viewport width](docs/screenshots/phone.jpg)
 
-![Hush library and book typography](docs/screenshots/hush.jpg)
+![Hush reader and paper fan](docs/screenshots/hush.jpg)
 
 ![Gateway with the Earth–Moon trajectory study](docs/screenshots/gateway.jpg)
 
 ![Search Atlas with a computed route](docs/screenshots/search-atlas.jpg)
+
+![Lasso with the original Treefrog drawing](docs/screenshots/lasso.jpg)
 
 </details>
 
@@ -58,27 +69,29 @@ npx playwright install --with-deps chromium
 BASE_PATH=/portfolio/ npm run test:browser
 ```
 
-In PowerShell, set `$env:BASE_PATH = '/portfolio/'` for the project-path build and browser checks. Browser tests use the actual built artifact, including its base path. They cover desktop/phone navigation, CV delivery, case studies, architecture reveal, keyboard controls, weighted search, the reading study, overflow, reduced motion and selected automated accessibility checks. [Executed results and limits](docs/VERIFICATION.md) are separate from configured tests.
+In PowerShell, set `$env:BASE_PATH = '/portfolio/'` for the project-path build and browser checks. Browser tests use the actual built artifact, including its base path. They cover desktop/phone navigation, CV delivery, case studies, voice switching, sketchbook interactions, keyboard controls, weighted search, the reading study, overflow, reduced motion and selected automated accessibility checks. [Executed results and limits](docs/VERIFICATION.md) are separate from configured tests.
 
 ## Repository map
 
-| Location                      | Responsibility                                                      |
-| ----------------------------- | ------------------------------------------------------------------- |
-| `src/content/projects.json`   | Curated project descriptions, source links, evidence and limits     |
-| `scripts/generate-pages.mjs`  | Complete static HTML for the homepage, case studies, résumé and 404 |
-| `scripts/illustrations.mjs`  | Glyph outlines, lunar print and project line drawings                    |
+| Location                      | Responsibility                                                       |
+| ----------------------------- | -------------------------------------------------------------------- |
+| `src/content/projects.json`   | Curated project descriptions, source links, evidence and limits      |
+| `scripts/generate-pages.mjs`  | Complete static HTML for the homepage, case studies, résumé and 404  |
+| `scripts/illustrations.mjs`   | Glyph outlines, lunar print and project line drawings                |
 | `src/lib/ribbon.ts`           | Static and time-varying curves for the poster                        |
-| `src/lib/transfer.ts`         | L1 equilibrium and the trajectory study                           |
+| `src/lib/transfer.ts`         | L1 equilibrium and the trajectory study                              |
 | `src/motion.ts`               | Spring response, visibility, motion preferences and Canvas rendering |
-| `src/main.ts`                 | Navigation, cutaway, reading study and search playback              |
-| `src/lib/search.ts`           | Original small search implementation for this portfolio             |
-| `src/surface.ts`              | Deferred Three.js renderer                                          |
-| `src/surface-fallback.ts`     | Interactive Canvas renderer when WebGL is unavailable               |
-| `src/lib/surface-math.ts`     | Shared analytic design geometry                                     |
-| `src/style.css`               | Responsive layout, material, typography and motion system           |
-| `public/`                     | Local fonts, actual project images, original SVG and CV             |
-| `tests/`                      | Independent algorithm comparisons and production browser flows      |
-| `.github/workflows/pages.yml` | Verification, static build and Pages deployment                     |
+| `src/main.ts`                 | Navigation, reading study and search playback                        |
+| `src/lib/search.ts`           | Original small search implementation for this portfolio              |
+| `src/voices.ts`               | Two local speech samples and sentence-aligned voice switching        |
+| `scripts/sketchbook.mjs`      | Initial artwork, accessible controls and captions                    |
+| `src/art/`                    | Sketchbook selection, animation lifecycles and Canvas rendering      |
+| `src/lib/drainage.ts`         | Terrain, flow direction and catchment area                           |
+| `src/lib/traffic.ts`          | Fixed-step traffic simulation and trajectory history                 |
+| `src/style.css`               | Responsive layout, material, typography and motion system            |
+| `public/`                     | Local fonts, actual project images, original SVG and CV              |
+| `tests/`                      | Independent algorithm comparisons and production browser flows       |
+| `.github/workflows/pages.yml` | Verification, static build and Pages deployment                      |
 
 The case studies use screenshots and documentation from the application repositories. Each portfolio demonstration runs independently.
 
@@ -92,4 +105,4 @@ Edit the manifest and build script, then run the checks. Generated HTML, depende
 
 ## Credits and rights
 
-Portfolio-specific source and writing are copyright Vai Krishnan. No open-source licence has been selected for this code. The lunar illustration was generated with OpenAI image generation. It is decorative. The project screenshots and CV retain their original authorship. Three.js uses the MIT licence. [Figtree](public/fonts/OFL-Figtree.txt) and [Instrument Serif](public/fonts/OFL-InstrumentSerif.txt) use the SIL Open Font License. See [credits](public/third-party-notices.txt).
+Portfolio-specific source and writing are copyright Vai Krishnan. No open-source licence has been selected for this code. The lunar illustration was generated with OpenAI image generation. It is decorative. The project screenshots and CV retain their original authorship. The treefrog is my original illustration. I use two short Kokoro speech samples for the Hush comparison. [Figtree](public/fonts/OFL-Figtree.txt) and [Instrument Serif](public/fonts/OFL-InstrumentSerif.txt) use the SIL Open Font License. See [credits](public/third-party-notices.txt).

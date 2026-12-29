@@ -23,13 +23,21 @@ The portfolio starts computing when the study is within 480 CSS pixels of the vi
 
 These are example crossing trajectories. They do not reproduce the corrected periodic orbit, continuation or invariant-manifold calculations of the full application. The local tests check initial conditions and Jacobi drift. The Sun–Jupiter image below the sketch is a separate capture of Gateway itself.
 
-## Other controls
+Selecting a trajectory searches the projected samples for the nearest point. Dragging stays on that path. A path selector and position slider give the same control from the keyboard. On phones the overview and magnified passage reuse the same path geometry. The browser strokes both at their own resolution.
 
-Hush pairs an application capture with a build-time architecture list. The partially covered list is inert. The dedicated case study also contains the complete list. Its reading sample controls only that sample.
+## Reading and search
 
-The terrain in Search Atlas uses a small independent solver. Each cardinal move costs the positive weight of its destination. A* and Dijkstra use a binary heap. BFS uses a FIFO queue. Manhattan distance is admissible because each edge costs at least one. The controller invalidates replay history when the scenario or algorithm changes. Route cost and movement count appear at the final frame. The full worker and checkpoint implementation belongs to the linked application.
+Hush pairs a reader capture with two short MP3s. They use the same text, quantised Kokoro model and Heart and George voices available to the reader. Only the rendered audio is served here. Switching voices seeks to the start of the current sentence using the measured pause in each recording. Returning to Reader, scrolling away or hiding the tab pauses playback.
 
-The optional surface study lives in a disclosure below experience. Opening the disclosure imports Three.js. A Canvas projection uses the same height function when WebGL is unavailable. A static SVG remains available without either renderer.
+The terrain in Search Atlas uses a small independent solver. Each cardinal move costs the positive weight of its destination. A* and Dijkstra use a binary heap. BFS uses a FIFO queue. Manhattan distance is admissible because each edge costs at least one. The controller invalidates replay history when the scenario or algorithm changes. The A* and BFS comparison updates on every edit. Terrain editing requires an explicit toggle to preserve vertical scrolling on touchscreens. The full worker and checkpoint implementation belongs to the linked application.
+
+## Sketchbook
+
+Lasso renders the original Treefrog WebP and SVG polygons traced over the eye, crown and foot. The other three pieces load on first selection. An intersection observer and page visibility listener stop work when a piece leaves view. Reduced motion starts the animated pieces paused. Bulb advances only while the shutter is held or when a preset is selected.
+
+- **Watershed** uses a seeded 169 × 169 height field. A priority flood from the boundary fills depressions with a small positive slope. Each cell drains along the steepest descent to one of its eight neighbours. Accumulated upstream cell counts determine stream width. Two markers follow the resulting links independently.
+- **Phantom Jam** advances 34 vehicles around a 715 m ring in 50 ms steps. Each driver reacts to the gap and closing speed ahead. All drivers compute their next speeds before positions change. A circular buffer preserves one minute of trajectories. The street view, spiral and speed readout all use the same vehicle states. The simulation runs at three times real time.
+- **Bulb** rotates a seeded star field about a pole 32° above the southern horizon and projects the stars through a rectilinear lens. A simplified 15° per hour rotation gives a 67.5° turn in 4½ simulated hours. The field illustrates exposure geometry. It uses synthetic stars.
 
 ## Delivery
 

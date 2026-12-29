@@ -49,13 +49,13 @@ export function plate(url) {
     <g class="moon-position">
       <g class="moon" style="isolation:isolate">
         <use href="#track" transform="rotate(-21)" stroke="var(--purple)" stroke-width="2" fill="none"/>
-        <g transform="rotate(-21)"><circle class="behind" r="10" fill="var(--lime)" visibility="hidden"/></g>
+        <g transform="rotate(-21)"><circle class="behind" r="10" fill="#f3f0de" visibility="hidden"/></g>
         <g clip-path="url(#limb)">
           <image x="-143" y="-143" width="286" height="286" href="${url('media/luna.webp')}"/>
           <circle r="135" fill="#b9bcff" style="mix-blend-mode:multiply"/>
         </g>
         <path d="M-310 0a310 85 0 1 0 620 0" transform="rotate(-21)" stroke="var(--purple)" stroke-width="2.8" fill="none"/>
-        <g transform="rotate(-21)"><circle class="bead" r="10" fill="var(--lime)" cx="269" cy="42"/></g>
+        <g transform="rotate(-21)"><circle class="bead" r="10" fill="#f3f0de" cx="269" cy="42"/></g>
       </g>
     </g>
     <g fill="currentColor">
@@ -63,7 +63,7 @@ export function plate(url) {
       <g class="family">${letters('Krishnan',[0,95,147,173,246,324,399,476])}</g>
     </g>
     <g class="sparks">
-      ${flare(628,62,13,'var(--lime)')}${flare(135,469,18,'var(--purple)')}${flare(1320,325,12,'currentColor')}
+      ${flare(628,62,13,'var(--purple)')}${flare(135,469,18,'var(--purple)')}${flare(1320,325,12,'currentColor')}
     </g>
   </svg></h1>`;
 }
@@ -83,7 +83,9 @@ function trajectories() {
   return Array.from({length:9},(_,i)=>`<ellipse cx="48" cy="48" rx="45" ry="15" transform="rotate(${-80+i*13} 48 48)" />`).join('');
 }
 function terrain() {
-  return `<path fill="currentColor" stroke="none" d="M4 4H28V28H4ZM36 4H60V28H36ZM68 4H92V28H68ZM68 36H92V60H68ZM36 36H60V60H36ZM36 68H60V92H36ZM4 68H28V92H4Z"/>`;
+  const cells=Array.from({length:25},(_,i)=>`<rect x="${i%5*19}" y="${Math.floor(i/5)*19}" width="16" height="16"/>`).join('');
+  return `<g fill="#50765c" stroke="none">${cells}</g>
+    <path d="M8 65H27V27H84V65" stroke="#f1d58a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`;
 }
 export function vignette(id) {
   return `<svg class="vignette" viewBox="0 0 96 96" aria-hidden="true" stroke="currentColor"

@@ -6,14 +6,18 @@ The first browser proofs compared a single line below the Moon with a staggered 
 
 ## Colour and movement
 
-The background is charcoal. Warm white carries the name, vermilion carries the line drawing, and a lime bead passes around the Moon. The opening shows a decorative orbit. There is no claim of physical accuracy here.
+The background is charcoal. Warm white carries the name, vermilion carries the line drawing, and a pale bead passes around the Moon. The opening shows a decorative orbit. There is no claim of physical accuracy here.
 
-- **Hush** uses peach on dark plum. Its type follows the reading application. Twenty leaves pivot around the same spine. Its library and architecture views share a position so the reader can compare them without losing their place.
-- **Gateway** uses pale periwinkle on blue-black. A set of numerically integrated Earth–Moon trajectories crosses the full width. A separate capture shows the actual Sun–Jupiter experiment in Gateway.
-- **Search Atlas** uses lime, violet and orange. Its sharp grid steps through a real weighted search. Editing a wall invalidates the result. The next step or run uses the modified grid.
+- **Hush** uses peach on dark plum. The upright wordmark and paper fan sit beside a reader capture. The voice comparison takes the same space, with the passage visible while either narrator speaks.
+- **Gateway** stretches the Earth–Moon passage across blue-black. Selecting a path turns it white and dims the other 32. A separate capture shows the Sun–Jupiter experiment in Gateway.
+- **Search Atlas** uses bottle green (#254C39), a darker map (#132F23), explored cells (#406B53), sage markers (#AAC6A7), a gold route (#F1D58A) and warm type (#F3F0DE). Both routes use the same terrain so the trade-off between cost and moves is visible.
 
-The moving print, pages and transfer sketch share a pause control. Reduced motion starts them still. The search study moves when the reader asks it to run. The original surface experiment remains in About, with its own controls.
+## Sketchbook
+
+The frog opens the sketchbook. Selecting an eye, the crown or a foot separates the corresponding facets. The next pieces use a ridge, a ring road and a long exposure. Each has a distinct way to read time and distance. Streams widen with drainage area, traffic history grows from the centre out and star trails lengthen with the exposure.
+
+The moving print, pages, transfer sketch, rain and traffic share a pause control. Reduced motion starts them still. Search playback, audio and the shutter wait for input.
 
 ## Review
 
-Inspect desktop, tablet and phone layouts at the top and at each anchor. Check the motion control and keyboard focus, move through the search grid, and test the architecture reveal at both ends. Compare the steady composition against moving frames. A visitor should be able to read the name, introductions, controls and project text at every phase.
+Inspect desktop, tablet and phone layouts at the top and at each anchor. Check keyboard focus, compare both voices, select a trajectory, edit a wall and move both drops. Compare the steady composition against moving frames. The name, controls and project text should stay legible at every phase.

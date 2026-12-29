@@ -4,15 +4,20 @@
     "number": "01",
     "name": "Hush",
     "category": "Product engineering",
-    "tagline": "For the written word. And the spoken one.",
-    "summary": "An EPUB and PDF reading application with on-device neural narration, a choice of voices, and a place that stays saved.",
+    "tagline": "Natural-sounding narration for EPUBs and PDFs",
+    "summary": "Read offline or listen with one of 28 English neural voices.",
     "image": "hush-library.webp",
     "imageAlt": "Hush's actual library interface with the current read and three original sample books",
     "live": "https://krishnuni.github.io/hush/",
     "repo": "https://github.com/krishnuni/hush",
     "evidence": "https://github.com/krishnuni/hush/blob/main/docs/STATUS.md",
-    "stack": ["TypeScript", "React", "WebAssembly", "IndexedDB"],
-    "intro": "I wanted a reading application where the interface gave the book room. Hush combines a publication-inspired library with a quiet reader, persistent places, and narration that runs on the device.",
+    "stack": [
+      "TypeScript",
+      "React",
+      "WebAssembly",
+      "IndexedDB"
+    ],
+    "intro": "I like to read ahead while a book is playing. Hush keeps my place on the page and my place in the audio separately. It reads EPUBs and PDFs aloud with a choice of 28 English voices, all running on the device.",
     "contribution": "The application brings together EPUB and PDF rendering, import validation, source-aligned reading positions, typography controls, local persistence, a browser inference worker and a narration controller. Established document engines handle the underlying publication formats.",
     "decisions": [
       {
@@ -53,7 +58,12 @@
     "live": "https://krishnuni.github.io/gateway/",
     "repo": "https://github.com/krishnuni/gateway",
     "evidence": "https://github.com/krishnuni/gateway/blob/main/docs/VALIDATION.md",
-    "stack": ["Rust", "WebAssembly", "Three.js", "Numerical methods"],
+    "stack": [
+      "Rust",
+      "WebAssembly",
+      "Three.js",
+      "Numerical methods"
+    ],
     "intro": "Gateway grew from an interest in the structures that organise motion in a gravitational system. The visualisation is a way into the computation: choose a system, change a parameter and inspect the resulting geometry.",
     "contribution": "The original Rust engine contains adaptive integration, periodic-orbit shooting, continuation, variational dynamics and stable/unstable manifold seeds. It compiles to WebAssembly, runs behind a cancellable worker and supplies owned samples to a separate rendering layer.",
     "decisions": [
@@ -95,7 +105,12 @@
     "live": "https://krishnuni.github.io/search-atlas/",
     "repo": "https://github.com/krishnuni/search-atlas",
     "evidence": "https://github.com/krishnuni/search-atlas/blob/main/docs/VERIFICATION.md",
-    "stack": ["TypeScript", "PixiJS", "Web Workers", "Search algorithms"],
+    "stack": [
+      "TypeScript",
+      "PixiJS",
+      "Web Workers",
+      "Search algorithms"
+    ],
     "intro": "A route is only the final answer. Search Atlas makes the decisions leading to that answer visible: frontier order, parent links, terrain costs and the trade-off between different search policies.",
     "contribution": "The application connects four original search implementations to an editable PixiJS grid, a worker boundary and a recorded playback history. It includes weighted terrain, deterministic scenarios, comparisons, rewind, checkpoints and scenario import/export.",
     "decisions": [
