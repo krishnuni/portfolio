@@ -1,4 +1,5 @@
 import './gallery.css';
+import { lasso } from './lasso.ts';
 
 export type Study = { visible: (active: boolean) => void; motion?: (enabled: boolean) => void };
 const loaders = [
@@ -10,18 +11,7 @@ const loaders = [
 export function sketchbook(root: HTMLElement) {
   const pages = [...root.querySelectorAll<HTMLElement>('[data-art]')];
   const switches = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
-  const parts = [...root.querySelectorAll<HTMLButtonElement>('[data-part]')];
-  const overlays = root.querySelectorAll('.overlay g');
-  parts.forEach(
-    (btn, i) =>
-      (btn.onclick = () => {
-        const opening = btn.getAttribute('aria-pressed') === 'false';
-        parts.forEach((other, j) => {
-          other.setAttribute('aria-pressed', String(opening && i === j));
-          overlays[j].classList.toggle('chosen', opening && i === j);
-        });
-      }),
-  );
+  lasso(root.querySelector<HTMLElement>('[data-art=lasso]')!);
   const studies = new Map<number, Study>();
   const loading = new Set<number>();
   let active = 0,
@@ -42,7 +32,7 @@ export function sketchbook(root: HTMLElement) {
     const panel = pages[i];
     try {
       const module = await loaders[i - 1]();
-      const study: Study = module.mount(panel);
+      const study: Study = await module.mount(panel);
       studies.set(i, study);
       study.motion?.(!document.documentElement.classList.contains('still'));
       panel.dataset.ready = 'true';

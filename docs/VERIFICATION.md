@@ -12,7 +12,8 @@ Follow the [local verification steps](../README.md#verify). The browser checks r
 
 - Six search tests include 80 generated grids compared against an independent shortest-path reference, unreachable destinations, cost accounting, invalid inputs and deterministic replay.
 - Two orbital tests check the location of L1, invalid launch points, forward/backward joins and conservation of the Jacobi integral within an absolute tolerance of 3 × 10⁻⁸ across all 33 sample tracks.
-- Two simulation tests check that every drainage route terminates, that the two starting cells drain to the expected outlets and that the traffic disturbance moves backwards while cars maintain positive gaps.
+- The simulation tests check that every drainage route terminates, that the two starting cells drain to the expected outlets and that the traffic disturbance moves backwards while cars maintain positive gaps.
+- The terrain picking test checks four headings and a low angle with occluded slopes. Browser tests select all three regions directly on the frog, check both toes, and exercise camera drags, the overhead view and route resets.
 - Desktop and phone Chromium profiles exercise the menu, project links, case study circuit, contact, PDF delivery, all four artworks, narrator switching, reading controls, pathfinding, motion preferences, pause and resume, and rendering the Earth–Moon study without animation.
 - The layout matrix checks the homepage, three case studies, résumé and 404 at 320, 375, 430, 740, 741, 768, 921, 1024, 1280 and 1920 CSS pixels. Selected WCAG A and AA checks run with axe on each page.
 

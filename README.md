@@ -16,10 +16,10 @@ The opening combines custom lettering with a moving print. Move the pointer acro
 
 The case studies describe each implementation, its trade-offs and the limits of its verification. The résumé includes the original October 2026 CV.
 
-## [Sketchbook](https://vai.is-a.dev/#about)
+## [Passion projects](https://vai.is-a.dev/#passion-projects)
 
-- **Lasso** pulls apart the facets of a treefrog I drew with the polygonal lasso in Photoshop.
-- **Watershed** follows two raindrops from neighbouring cells on a ridge to different outlets.
+- **Lasso** separates the eye, crown and foot of a treefrog I drew in Photoshop. Click the drawing or choose a detail.
+- **Watershed** follows two drops across Bluff Knoll in Western Australia. Drag to orbit the terrain, switch to a north-up map or move the drops to compare routes. [Elevation data and method](docs/CONTENT.md#bluff-knoll).
 - **Phantom Jam** shows a minute of traffic on a circular road. Brake one car and watch the queue travel backwards.
 - **Bulb** simulates a long exposure looking south from Perth. Hold the shutter, then trace the same star over 15 minutes and 4½ hours.
 
@@ -69,7 +69,7 @@ npx playwright install --with-deps chromium
 BASE_PATH=/portfolio/ npm run test:browser
 ```
 
-In PowerShell, set `$env:BASE_PATH = '/portfolio/'` for the project-path build and browser checks. Browser tests use the actual built artifact, including its base path. They cover desktop/phone navigation, CV delivery, case studies, voice switching, sketchbook interactions, keyboard controls, weighted search, the reading study, overflow, reduced motion and selected automated accessibility checks. [Executed results and limits](docs/VERIFICATION.md) are separate from configured tests.
+In PowerShell, set `$env:BASE_PATH = '/portfolio/'` for the project-path build and browser checks. Browser tests use the actual built artifact, including its base path. They cover desktop/phone navigation, CV delivery, case studies, voice switching, the four passion projects, keyboard controls, weighted search, the reading study, overflow, reduced motion and selected automated accessibility checks. [Executed results and limits](docs/VERIFICATION.md) are separate from configured tests.
 
 ## Repository map
 
@@ -85,7 +85,7 @@ In PowerShell, set `$env:BASE_PATH = '/portfolio/'` for the project-path build a
 | `src/lib/search.ts`           | Original small search implementation for this portfolio              |
 | `src/voices.ts`               | Two local speech samples and sentence-aligned voice switching        |
 | `scripts/sketchbook.mjs`      | Initial artwork, accessible controls and captions                    |
-| `src/art/`                    | Sketchbook selection, animation lifecycles and Canvas rendering      |
+| `src/art/`                    | Project selection, animation lifecycles and Canvas rendering         |
 | `src/lib/drainage.ts`         | Terrain, flow direction and catchment area                           |
 | `src/lib/traffic.ts`          | Fixed-step traffic simulation and trajectory history                 |
 | `src/style.css`               | Responsive layout, material, typography and motion system            |
