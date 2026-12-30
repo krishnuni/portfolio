@@ -17,6 +17,7 @@ export default defineConfig({
         hush: resolve('work/hush/index.html'),
         gateway: resolve('work/gateway/index.html'),
         atlas: resolve('work/search-atlas/index.html'),
+        fold: resolve('work/fold/index.html'),
         resume: resolve('resume/index.html'),
         notFound: resolve('404.html'),
       },

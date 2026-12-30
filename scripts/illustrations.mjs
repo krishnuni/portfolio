@@ -87,7 +87,15 @@ function terrain() {
   return `<g fill="#50765c" stroke="none">${cells}</g>
     <path d="M8 65H27V27H84V65" stroke="#f1d58a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`;
 }
+// A wall and its return turning about the long score on the floor.
+function hinge() {
+  return Array.from({length:9}, (_,i) => {
+    const a = i * Math.PI / 16;
+    const x = 12 + 40 * Math.cos(a), y = 81 - 40 * Math.sin(a);
+    return `<path d="M12 81 52 56 L${x+40} ${y-25} L${x} ${y} Z"/>`;
+  }).join('');
+}
 export function vignette(id) {
   return `<svg class="vignette" viewBox="0 0 96 96" aria-hidden="true" stroke="currentColor"
-    fill="none" stroke-width="2.25">${({ hush: pages, gateway: trajectories, 'search-atlas': terrain })[id]()}</svg>`;
+    fill="none" stroke-width="2.25">${({ hush: pages, gateway: trajectories, 'search-atlas': terrain, fold: hinge })[id]()}</svg>`;
 }
