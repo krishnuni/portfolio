@@ -7,6 +7,8 @@ const pose = replay(pattern);
 const count = turns.length;
 const lock = turns.findIndex((t) => t.sign === 1);
 const end = count + 1;
+// At an exact stop, label and highlight the crease that just moved.
+const activeStep = (t: number) => Math.ceil(t) - 1;
 const smooth = (t: number) => {
   t = Math.max(0, Math.min(t, 1));
   return t * t * (3 - 2 * t);
@@ -98,7 +100,7 @@ function render(ctx: CanvasRenderingContext2D, camera: HTMLImageElement, t: numb
   function draw(i: number) {
     const n = normals[i];
     const light = dot(n, sun) * Math.sign(dot(n, eye));
-    const active = i === turns[stage]?.face;
+    const active = i === turns[activeStep(t)]?.face;
     const shade = Math.min(1, 0.79 + 0.27 * light);
     const tone = active ? [255, 110, 55] : [255, 245, 222];
     polygon(panels[i]);
@@ -167,11 +169,12 @@ export function mount(root: HTMLElement) {
     previous = 0;
 
   function draw() {
-    const step = Math.floor(position);
+    const visible = reduced.matches ? Math.floor(position) : position;
+    const step = activeStep(visible);
     const label =
-      position === 0
+      visible === 0
         ? 'Flat pattern'
-        : position === end
+        : visible === end
           ? 'Camera seated'
           : step === count
             ? 'Load camera'
@@ -180,7 +183,7 @@ export function mount(root: HTMLElement) {
     slider.value = String(position);
     slider.setAttribute('aria-valuetext', label);
     slider.style.setProperty('--progress', (position / end) * 100 + '%');
-    render(ctx!, camera, reduced.matches ? Math.floor(position) : position);
+    render(ctx!, camera, visible);
   }
   function resize() {
     const width = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2));

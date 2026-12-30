@@ -262,6 +262,7 @@ test('Fold can be stepped, played, paused and opened in the studio', async ({ pa
   await expect(bar).toHaveValue('0');
   await bar.press('ArrowRight');
   await expect(bar).toHaveValue('1');
+  await expect(bar).toHaveAttribute('aria-valuetext', 'Bend returns · 1 / 18');
   await button('Play folds').click();
   await expect.poll(async () => Number(await bar.inputValue())).toBeGreaterThan(1);
   await button('Pause').click();
