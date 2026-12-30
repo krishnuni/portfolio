@@ -4,7 +4,7 @@ My software engineering portfolio features **Hush**, **Gateway**, **Search Atlas
 
 **[Visit the portfolio](https://vai.is-a.dev/)** · [Design](docs/DESIGN.md) · [Architecture](docs/ARCHITECTURE.md) · [Verification](docs/VERIFICATION.md)
 
-![Earlier three-project opening in a desktop browser](docs/screenshots/desktop.jpg)
+![Desktop opening with all four selected projects](docs/screenshots/desktop.jpg)
 
 ## The experience
 
@@ -29,7 +29,7 @@ The case studies describe each implementation, its trade-offs and the limits of 
 <details>
 <summary>Phone composition and project screenshots</summary>
 
-![Earlier three-project opening at 390px viewport width](docs/screenshots/phone.jpg)
+![The opening at 390px viewport width](docs/screenshots/phone.jpg)
 
 ![Hush reader and paper fan](docs/screenshots/hush.jpg)
 
@@ -37,7 +37,9 @@ The case studies describe each implementation, its trade-offs and the limits of 
 
 ![Search Atlas with a computed route](docs/screenshots/search-atlas.jpg)
 
-![Fold studio camera and paper rails during assembly](public/media/fold.webp)
+![Fold camera insert and assembly controls](docs/screenshots/fold.jpg)
+
+[Fold on a phone viewport](docs/screenshots/fold-phone.jpg)
 
 ![Lasso with the original Treefrog drawing](docs/screenshots/lasso.jpg)
 
