@@ -1,6 +1,6 @@
 # Implementation
 
-The generator reads the project manifest and produces six HTML documents. Vite processes the stylesheet and TypeScript entry and copies the public fonts, project images and CV. Canonical URLs and the asset base are separate so the same source runs at a domain root or under a project path.
+The generator reads the project manifest and produces seven HTML documents. Vite processes the stylesheet and TypeScript entry and copies the public fonts, project images and CV. Canonical URLs and the asset base are separate so the same source runs at a domain root or under a project path.
 
 ## Lettering and motion
 
@@ -30,6 +30,16 @@ Selecting a trajectory searches the projected samples for the nearest point. Dra
 Hush pairs a reader capture with two short MP3s. They use the same text, quantised Kokoro model and Heart and George voices available to the reader. Only the rendered audio is served here. Switching voices seeks to the start of the current sentence using the measured pause in each recording. Returning to Reader, scrolling away or hiding the tab pauses playback.
 
 The terrain in Search Atlas uses a small independent solver. Each cardinal move costs the positive weight of its destination. A* and Dijkstra use a binary heap. BFS uses a FIFO queue. Manhattan distance is admissible because each edge costs at least one. The controller invalidates replay history when the scenario or algorithm changes. The A* and BFS comparison updates on every edit. Terrain editing requires an explicit toggle to preserve vertical scrolling on touchscreens. The full worker and checkpoint implementation belongs to the linked application.
+
+## Fold assembly
+
+The homepage replays one solution from [Fold](https://github.com/krishnuni/Fold). The full studio handles design, export and collision checks. The portfolio loads a small Canvas renderer when the spread comes within 500 CSS pixels of the viewport. The static camera render and ordinary links also work without JavaScript.
+
+To refresh `src/content/fold.json`, install the dependencies of the [matching studio checkout](CONTENT.md#fold) next to this repository, then run `node scripts/export-fold.mjs ../Fold` with Node 24. The script solves the camera example, obtains the guide order and identifies which panels move at each hinge. It compares every vertex against the studio at four angles per fold before saving the pattern.
+
+Coordinates are in millimetres with Z up. The first two vertices of each turning panel define its crease. `src/lib/fold.ts` caches each completed quarter-turn and uses Rodrigues’ formula to rotate the moving panels around the current crease. Seeking only recomputes the active turn. `src/fold.ts` projects the panels, paints the rails around the camera image and tracks the final loading step separately. The fitted four-rib cradle is a different example linked from the spread.
+
+Playback starts on request, stops off screen and pauses when the tab is hidden. Reduced motion shows completed steps. The arrow keys step one crease at a time.
 
 ## Passion projects
 

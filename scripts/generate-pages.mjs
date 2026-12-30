@@ -43,7 +43,7 @@ const nav = (home) => `
 const footer = () =>
   `<footer class="site-footer"><div class="wrap footer-inner"><span>© ${new Date().getFullYear()} Vai Krishnan</span><span>Perth, Western Australia</span><a href="https://github.com/krishnuni/portfolio">Site source ${external}</a><a href="${url('third-party-notices.txt')}">Colophon &amp; credits</a><a class="back-top" href="#top">Back to top ↑</a></div></footer>`;
 const head = (title, description, path = '', image = 'media/social.jpg') =>
-  `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141416"><meta name="color-scheme" content="light"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="author" content="Vai Krishnan"><link rel="canonical" href="${origin + path}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin + path}"><meta property="og:image" content="${origin + image}"><meta property="og:image:alt" content="Vai Krishnan’s software engineering portfolio featuring Hush, Gateway and Search Atlas"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="${url('favicon.svg')}"><link rel="preload" as="font" type="font/woff2" href="${url('fonts/Figtree-Latin.woff2')}" crossorigin><link rel="stylesheet" href="/src/style.css"><script type="module" src="/src/main.ts"></script><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Vai Krishnan', url: origin, email: 'mailto:vaikrish8@gmail.com', sameAs: ['https://github.com/krishnuni'], affiliation: { '@type': 'CollegeOrUniversity', name: 'The University of Western Australia' }, jobTitle: 'Software engineering student' })}</script></head><body id="top"><noscript><style>.menu-toggle,.byline,.search-study,.reading-study,.art-switch,.frog-parts,.voice-tools,.voice-select,.sample-launch{display:none!important}#site-navigation{display:flex;gap:12px;position:static;padding:0;border:0}#site-navigation a{font-size:14px}.nav-contact svg{display:none}@media(max-width:365px){.signature{width:42px}#site-navigation{gap:9px}#site-navigation a{font-size:13px}}</style></noscript><a class="skip-link" href="#main">Skip to content</a>`;
+  `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141416"><meta name="color-scheme" content="light"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="author" content="Vai Krishnan"><link rel="canonical" href="${origin + path}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin + path}"><meta property="og:image" content="${origin + image}"><meta property="og:image:alt" content="Vai Krishnan’s software engineering portfolio featuring Hush, Gateway, Search Atlas and Fold"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="${url('favicon.svg')}"><link rel="preload" as="font" type="font/woff2" href="${url('fonts/Figtree-Latin.woff2')}" crossorigin><link rel="stylesheet" href="/src/style.css"><script type="module" src="/src/main.ts"></script><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Vai Krishnan', url: origin, email: 'mailto:vaikrish8@gmail.com', sameAs: ['https://github.com/krishnuni'], affiliation: { '@type': 'CollegeOrUniversity', name: 'The University of Western Australia' }, jobTitle: 'Software engineering student' })}</script></head><body id="top"><noscript><style>.menu-toggle,.byline,.search-study,.reading-study,.art-switch,.frog-parts,.voice-tools,.voice-select,.sample-launch{display:none!important}#site-navigation{display:flex;gap:12px;position:static;padding:0;border:0}#site-navigation a{font-size:14px}.nav-contact svg{display:none}@media(max-width:365px){.signature{width:42px}#site-navigation{gap:9px}#site-navigation a{font-size:13px}}</style></noscript><a class="skip-link" href="#main">Skip to content</a>`;
 function layout({ title, description, path = '', body, home = false }) {
   return (
     head(title, description, path) +
@@ -69,10 +69,14 @@ function searchStudy() {
 
 const cv = url('documents/Vai_Krishnan_CV.pdf');
 const resume = url('resume/');
-const [hush, gateway, atlas] = projects;
+const [hush, gateway, atlas, fold] = projects;
+const foldWord = '<span class="sr-only">Fold</span><img class="fold-mark" src="' +
+  url('media/fold.svg') + '" width="296" height="120" alt="">';
+const heading = (p) => p.id === 'hush' ? 'hush<span aria-hidden="true">.</span>' :
+  p.id === 'fold' ? foldWord : esc(p.name);
 const projectHeading = (p) => `
   <p class="eyebrow"><span>${p.number}</span> ${esc(p.category)}</p>
-  <h2 id="${p.id}-title" style="view-transition-name:study-${p.id}">${p.id === 'hush' ? 'hush<span aria-hidden="true">.</span>' : esc(p.name)}</h2>`;
+  <h2 id="${p.id}-title" style="view-transition-name:study-${p.id}">${heading(p)}</h2>`;
 const projectActions = (p) => `
   <div class="project-actions">
     <a class="button" href="${p.live}"><span>Open <span class="full-name">${esc(p.name)}</span><span class="short-name">app<span class="sr-only"> — ${esc(p.name)}</span></span></span>${external}</a>
@@ -91,14 +95,14 @@ const homeBody = `
 <section class="hero" aria-labelledby="hero-title">
   ${plate(url)}
   <div class="intro wrap">
-    <p>I build software that reads books aloud, traces orbits and shows how algorithms find their way.</p>
+    <p>I build software that reads aloud, traces orbits, finds paths and folds paper.</p>
     <a class="availability" href="#contact">Open to junior and graduate roles ${arrow}</a>
   </div>
 </section>
 <section class="work-index wrap" id="work" aria-labelledby="work-title">
   <h2 id="work-title">Selected work ${arrow}</h2>
   <ol class="project-index">
-    ${projects.map(p => `<li><a href="#${p.id}">${vignette(p.id)}<span class="index-copy"><strong>${esc(p.name)}</strong><small>${({hush:"Read or listen to a book",gateway:"Explore orbital paths","search-atlas":"Compare search algorithms"})[p.id]}</small></span>${arrow}</a></li>`).join('')}
+    ${projects.map(p => `<li><a href="#${p.id}">${vignette(p.id)}<span class="index-copy"><strong>${esc(p.name)}</strong><small>${({hush:"Read or listen to a book",gateway:"Explore orbital paths","search-atlas":"Compare search algorithms",fold:"Design a paper insert"})[p.id]}</small></span>${arrow}</a></li>`).join('')}
   </ol>
 </section>
 <section id="hush" class="hush chapter" aria-labelledby="hush-title">
@@ -190,6 +194,33 @@ const homeBody = `
   </div>
  </div>
 </section>
+<section id="fold" class="fold chapter" aria-labelledby="fold-title">
+  <div class="wrap project">
+    <div class="project-title">
+      ${projectHeading(fold)}
+      <p class="lead">${esc(fold.tagline)}</p>
+    </div>
+    <figure class="fold-demo" data-fold="${url('media/fold-camera.webp')}" aria-label="Studio camera assembly">
+      <img src="${url('media/fold.webp')}" alt="${esc(fold.imageAlt)}" loading="lazy" width="1100" height="730">
+      <canvas width="1000" height="700" role="img" aria-label="A flat pattern folds into four hollow rails, locks underneath and receives the camera"></canvas>
+      <div class="fold-controls">
+        <button type="button" data-fold-play>Play folds</button>
+        <span data-fold-status>Camera seated</span>
+        <div class="fold-track">
+          <button type="button" data-fold-start>Flat</button>
+          <input type="range" min="0" max="19" value="19" step="0.01" aria-label="Camera assembly progress">
+          <button type="button" data-fold-end>Assembled</button>
+        </div>
+      </div>
+    </figure>
+    <div class="story">
+      <p>${esc(fold.summary)}</p>
+      ${tags(fold)}
+      ${projectActions(fold)}
+      ${fieldNote(fold, 'How does the cradle fit?', 'Two objects can share an outline and need different supports. Fold takes sections through the underside of the mesh and uses them to shape four slotted ribs. <a class="text-link" href="' + fold.live + '?example=cradle">Try the fitted cradle ' + external + '</a>')}
+    </div>
+  </div>
+</section>
 <section id="about" class="about wrap chapter" aria-labelledby="about-title">
   <div class="about-top">
     <div><h2 id="about-title">About me</h2><div class="emblem" aria-hidden="true">${signature}</div></div>
@@ -224,7 +255,7 @@ const homeBody = `
 const home = layout({
   title: 'Vai Krishnan — Software Engineering',
   description:
-    'Software engineering at UWA, based in Perth. Explore Hush, Gateway and Search Atlas: reading applications, numerical computing and search visualisation.',
+    'Software engineering at UWA, based in Perth. Explore Hush, Gateway, Search Atlas and Fold.',
   body: homeBody,
   home: true,
 });
@@ -240,7 +271,7 @@ for (const [i, p] of projects.entries()) {
         </div>
         <div class="case-identity">
           <div>
-            <h1 style="view-transition-name:study-${p.id}">${p.id === 'hush' ? 'hush<span aria-hidden="true">.</span>' : esc(p.name)}</h1>
+            <h1 style="view-transition-name:study-${p.id}">${heading(p)}</h1>
             <p class="case-tagline">${esc(p.tagline)}</p>
           </div>
           ${vignette(p.id)}
@@ -255,10 +286,10 @@ for (const [i, p] of projects.entries()) {
       </header>
       <figure class="case-cover wrap">
         <a href="${url('media/' + p.image)}"><img src="${url('media/' + p.image)}" alt="${esc(p.imageAlt)}"
-          width="1440" height="${p.id === 'hush' ? 1441 : p.id === 'gateway' ? 900 : 1015}"></a>
-        <figcaption>${esc(p.name)} in the browser · <a href="${p.live}">Try the live application ${external}</a></figcaption>
+          width="${p.id === 'fold' ? 1100 : 1440}" height="${p.id === 'hush' ? 1441 : p.id === 'gateway' ? 900 : p.id === 'fold' ? 730 : 1015}"></a>
+        <figcaption>${p.id === 'fold' ? 'Studio camera · 18 folds · 0.8 mm board' : esc(p.name)+' in the browser'} · <a href="${p.live}">Try the live application ${external}</a></figcaption>
       </figure>
-      <div class="case-layout wrap"><aside class="case-toc"><span class="eyebrow">In this study</span><nav aria-label="Case study sections"><a href="#purpose">The application</a><a href="#contribution">What I built</a><a href="#decisions">Decisions</a><a href="#architecture">Architecture</a><a href="#evidence">Evidence &amp; boundaries</a></nav></aside><div class="case-content"><section id="purpose"><h2>The application</h2><p class="large-copy">${esc(p.intro)}</p></section><section id="contribution"><h2>What I built</h2><p>${esc(p.contribution)}</p></section><section id="decisions"><h2>Three decisions</h2>${p.decisions.map((d, i) => `<article class="case-decision"><span class="eyebrow">0${i + 1}</span><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p></article>`).join('')}</section><section id="architecture"><h2>Architecture</h2>${architecture(p)}${p.id === 'hush' ? readingStudy() : ''}</section><section id="evidence"><h2>Evidence &amp; boundaries</h2><p>${esc(p.verification)}</p><a class="text-link" href="${p.evidence}">Read the verification record ${external}</a><details class="case-limits"><summary>Current limits <span aria-hidden="true">+</span></summary><p>${esc(p.limits)}</p></details></section>${p.secondaryImage ? `<figure class="case-secondary ${p.id === 'hush' ? 'is-phone' : ''}"><img src="${url('media/' + p.secondaryImage)}" alt="${esc(p.secondaryAlt)}" loading="lazy" width="${p.id === 'hush' ? 390 : 1440}" height="${p.id === 'hush' ? 844 : 1183}"><figcaption>Actual ${esc(p.name)} capture.</figcaption></figure>` : ''}<section class="case-takeaway"><span class="eyebrow">What I take from it</span><p>${esc(p.takeaway)}</p></section></div></div><a class="next-project wrap" href="${url('work/' + next.id + '/')}"><span class="eyebrow">Next project / ${next.number}</span><span>${esc(next.name)}</span>${arrow}</a></article>`;
+      <div class="case-layout wrap"><aside class="case-toc"><span class="eyebrow">In this study</span><nav aria-label="Case study sections"><a href="#purpose">The application</a><a href="#contribution">What I built</a><a href="#decisions">Decisions</a><a href="#architecture">Architecture</a><a href="#evidence">Evidence &amp; boundaries</a></nav></aside><div class="case-content"><section id="purpose"><h2>The application</h2><p class="large-copy">${esc(p.intro)}</p></section><section id="contribution"><h2>What I built</h2><p>${esc(p.contribution)}</p>${p.id==='fold'?`<p class="fold-trial"><a class="text-link" href="${p.live}Fold-cradle-guide.html">Play the cradle assembly ${external}</a> <a class="text-link" href="${p.repo}/blob/main/examples/Fold-cradle.pdf">View the A4 pattern ${external}</a></p>`:''}</section><section id="decisions"><h2>Three decisions</h2>${p.decisions.map((d, i) => `<article class="case-decision"><span class="eyebrow">0${i + 1}</span><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p></article>`).join('')}</section><section id="architecture"><h2>Architecture</h2>${architecture(p)}${p.id === 'hush' ? readingStudy() : ''}</section><section id="evidence"><h2>Evidence &amp; boundaries</h2><p>${esc(p.verification)}</p><a class="text-link" href="${p.evidence}">Read the verification record ${external}</a><details class="case-limits"><summary>Current limits <span aria-hidden="true">+</span></summary><p>${esc(p.limits)}</p></details></section>${p.secondaryImage ? `<figure class="case-secondary ${p.id === 'hush' ? 'is-phone' : ''}"><img src="${url('media/' + p.secondaryImage)}" alt="${esc(p.secondaryAlt)}" loading="lazy" width="${p.id === 'hush' ? 390 : 1440}" height="${p.id === 'hush' ? 844 : 1183}"><figcaption>Actual ${esc(p.name)} capture.</figcaption></figure>` : ''}<section class="case-takeaway"><span class="eyebrow">What I take from it</span><p>${esc(p.takeaway)}</p></section></div></div><a class="next-project wrap" href="${url('work/' + next.id + '/')}"><span class="eyebrow">Next project / ${next.number}</span><span>${esc(next.name)}</span>${arrow}</a></article>`;
   await mkdir(`work/${p.id}`, { recursive: true });
   await writeFile(
     `work/${p.id}/index.html`,
@@ -278,7 +309,7 @@ await writeFile(
     description:
       'Education and experience: UWA Software Engineering, Rhombuz.io internship, and selected software projects. Read or download Vai Krishnan’s CV.',
     path: 'resume/',
-    body: `<section class="wrap resume-section section-space"><p class="eyebrow">Résumé / Curriculum vitae</p><div class="resume-heading"><div><h1>Vai Krishnan</h1><p>Final-year Software Engineering at UWA.<br>Australian citizen · Perth, Western Australia.</p></div><div>${action(url('documents/Vai_Krishnan_CV.pdf'), 'Download the PDF', '', download)}<a class="text-link" href="mailto:vaikrish8@gmail.com">Get in touch ${external}</a></div></div><div class="resume-context"><p>This is my October 2026 CV. The portfolio case studies cover Hush, Gateway and Search Atlas in more detail.</p><a class="text-link" href="${url()}#work">Explore the projects ${arrow}</a></div><object class="cv-document" type="application/pdf" data="${url('documents/Vai_Krishnan_CV.pdf')}" aria-label="Vai Krishnan curriculum vitae"><p>Your browser can open the CV directly. <a href="${url('documents/Vai_Krishnan_CV.pdf')}">Open the PDF</a>.</p></object><p class="study-help">If the document preview is unavailable on your device, use Download the PDF above.</p></section>`,
+    body: `<section class="wrap resume-section section-space"><p class="eyebrow">Résumé / Curriculum vitae</p><div class="resume-heading"><div><h1>Vai Krishnan</h1><p>Final-year Software Engineering at UWA.<br>Australian citizen · Perth, Western Australia.</p></div><div>${action(url('documents/Vai_Krishnan_CV.pdf'), 'Download the PDF', '', download)}<a class="text-link" href="mailto:vaikrish8@gmail.com">Get in touch ${external}</a></div></div><div class="resume-context"><p>This is my October 2026 CV. The portfolio case studies cover Hush, Gateway, Search Atlas and Fold in more detail.</p><a class="text-link" href="${url()}#work">Explore the projects ${arrow}</a></div><object class="cv-document" type="application/pdf" data="${url('documents/Vai_Krishnan_CV.pdf')}" aria-label="Vai Krishnan curriculum vitae"><p>Your browser can open the CV directly. <a href="${url('documents/Vai_Krishnan_CV.pdf')}">Open the PDF</a>.</p></object><p class="study-help">If the document preview is unavailable on your device, use Download the PDF above.</p></section>`,
   }),
 );
 await writeFile(
@@ -286,10 +317,10 @@ await writeFile(
   layout({
     title: 'Page not found — Vai Krishnan',
     description: 'Return to Vai Krishnan’s selected software engineering work.',
-    body: `<section class="wrap section-space not-found"><p class="eyebrow">Error 404</p><h1>Page not found</h1><p>The page may have moved. You can find all three projects on the homepage.</p>${action(url(), 'Back to the portfolio')}</section>`,
+    body: `<section class="wrap section-space not-found"><p class="eyebrow">Error 404</p><h1>Page not found</h1><p>The page may have moved. You can find all the projects on the homepage.</p>${action(url(), 'Back to the portfolio')}</section>`,
   }),
 );
-const paths = ['', 'work/hush/', 'work/gateway/', 'work/search-atlas/', 'resume/'];
+const paths = ['', ...projects.map(p => 'work/' + p.id + '/'), 'resume/'];
 await writeFile(
   'public/sitemap.xml',
   '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

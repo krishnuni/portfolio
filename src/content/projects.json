@@ -139,5 +139,52 @@
     "takeaway": "A visualisation earns its place when it reveals an algorithm's behaviour accurately enough to question it.",
     "secondaryImage": "atlas-comparison.webp",
     "secondaryAlt": "Actual weighted comparison between search algorithms in Search Atlas"
+  },
+  {
+    "id": "fold",
+    "number": "04",
+    "name": "Fold",
+    "category": "Computational design",
+    "tagline": "From a 3D model to a flat cutting pattern.",
+    "summary": "Import an STL or OBJ, fit supports to its underside and play each fold. Export the cutting pattern as a full-scale SVG or printable PDF.",
+    "image": "fold.webp",
+    "imageAlt": "Fold’s studio camera between four folding paper rails, with fine orange lines tracing their movement",
+    "live": "https://krishnuni.github.io/Fold/",
+    "repo": "https://github.com/krishnuni/Fold",
+    "evidence": "https://github.com/krishnuni/Fold/blob/main/docs/VERIFICATION.md",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Three.js",
+      "Web Workers"
+    ],
+    "intro": "How would you cut a sheet of board to hold a camera? The width and depth tell you how much room to leave. They tell you very little about where the camera can rest. I wanted to start with the object itself and work backwards to the sheet.",
+    "contribution": "Fold reads the triangles of an STL or OBJ in the browser. A worker tries different arrangements of hollow rails and ranks them by material use, fit, coverage and assembly effort. The selected panels and crease axes drive the folding guide, the cutting SVG and the full-scale PDF.",
+    "decisions": [
+      {
+        "title": "Keep the loading path clear.",
+        "text": "Tracing every recess would produce tiny flaps and could catch the object as it drops into the tray. Fold fits a convex perimeter around the projected mesh, then adjusts the wall angles to reduce wasted space. That leaves some gaps around concave objects."
+      },
+      {
+        "title": "Check both faces of the board.",
+        "text": "A rib can clear a slope along its centreline and still collide at its edge. Fold clips the mesh across the full thickness of each rib and fits a cut profile below that surface. It compares up to 81 arrangements of four interlocking ribs."
+      },
+      {
+        "title": "Size the slot for the moving tab.",
+        "text": "A tab can line up perfectly in the finished tray and hit the floor halfway through a fold. The furthest corner travels in an arc. Its reach as it crosses the floor determines how far the slot needs to extend."
+      }
+    ],
+    "architecture": [
+      "Mesh import and orientation",
+      "Perimeter and underside sections",
+      "Panel layout and joint clearances",
+      "Candidate ranking and fold checks",
+      "3D guide, SVG and PDF"
+    ],
+    "verification": "The release passed 35 automated tests. A separate sweep checked 184 patterns across 46 configurations. Two more orientations of the angle bracket failed the balance check. Reopening the two example guides reproduced their PDF and SVG files byte for byte.",
+    "limits": "The tray is open at the top. Balance uses the footprint centroid as an estimate, and sampled collision checks can miss contact between steps. The insert has yet to be cut and tested for fit, retention or impact resistance.",
+    "takeaway": "The hardest part was the few millimetres a tab travels before it reaches its slot. A drawing of the finished tray hides that entire problem.",
+    "secondaryImage": null,
+    "secondaryAlt": null
   }
 ]

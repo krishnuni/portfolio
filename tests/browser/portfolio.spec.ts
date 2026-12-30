@@ -16,7 +16,7 @@ test('homepage, project destinations and the real CV are available', async ({ pa
   await expect(book.locator('img')).toHaveAttribute('src', /treefrog.webp/);
   await expect(book.getByRole('heading', { name: 'Passion projects' })).toBeVisible();
   await expect(page.locator('section#hush')).toBeVisible();
-  for (const id of ['hush', 'gateway', 'search-atlas']) {
+  for (const id of ['hush', 'gateway', 'search-atlas', 'fold']) {
     const response = await request.get(`work/${id}/`);
     expect(response.status()).toBe(200);
     expect(await response.text()).toContain('What I built');
@@ -157,6 +157,7 @@ test('reduced-motion presentation and selected pages pass automated accessibilit
     'work/hush/',
     'work/gateway/',
     'work/search-atlas/',
+    'work/fold/',
     'resume/',
     '404.html',
   ]) {
@@ -186,19 +187,23 @@ test('the index jumps to each feature and the case studies form a complete circu
   isMobile,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const id of ['hush', 'gateway', 'search-atlas']) {
+  const circuit = [
+    ['hush', 'Hush', 'gateway'],
+    ['gateway', 'Gateway', 'search-atlas'],
+    ['search-atlas', 'Search Atlas', 'fold'],
+    ['fold', 'Fold', 'hush'],
+  ];
+  for (const [id, name, next] of circuit) {
     await page.goto('./#work');
     await page.locator(`.project-index a[href="#${id}"]`).click();
     await expect(page).toHaveURL(new RegExp('#' + id + '$'));
     const project = page.locator('#' + id);
-    const name = id === 'hush' ? 'Hush' : id === 'gateway' ? 'Gateway' : 'Search Atlas';
     await expect(project.locator('.project-actions .button')).toHaveAccessibleName(
       isMobile ? 'Open app — ' + name : 'Open ' + name,
     );
     await project.getByRole('link', { name: 'Case study', exact: true }).click();
     await expect(page).toHaveURL(new RegExp('/work/' + id + '/$'));
     await page.locator('.next-project').click();
-    const next = id === 'hush' ? 'gateway' : id === 'gateway' ? 'search-atlas' : 'hush';
     await expect(page).toHaveURL(new RegExp('/work/' + next + '/$'));
   }
 });
@@ -243,4 +248,36 @@ test('the Gateway passage renders even when automatic motion is off', async ({ p
       ),
     )
     .toBe(true);
+});
+
+test('Fold can be stepped, played, paused and opened in the studio', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./#fold');
+  const root = page.locator('#fold');
+  const bar = root.getByRole('slider', { name: 'Camera assembly progress' });
+  const button = (name: string) => root.getByRole('button', { name, exact: true });
+  await expect(bar).toBeVisible();
+  await expect(bar).toHaveValue('19');
+  await button('Flat').click();
+  await expect(bar).toHaveValue('0');
+  await bar.press('ArrowRight');
+  await expect(bar).toHaveValue('1');
+  await button('Play folds').click();
+  await expect.poll(async () => Number(await bar.inputValue())).toBeGreaterThan(1);
+  await button('Pause').click();
+  await expect(button('Play folds')).toBeVisible();
+  await button('Assembled').click();
+  await expect(bar).toHaveValue('19');
+  await expect(bar).toHaveAttribute('aria-valuetext', 'Camera seated');
+  const studio = 'https://krishnuni.github.io/Fold/';
+  await expect(root.locator('.project-actions .button')).toHaveAttribute('href', studio);
+  await expect(root.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
+    'href',
+    'https://github.com/krishnuni/Fold',
+  );
+  await root.locator('summary').click();
+  await expect(root.getByRole('link', { name: /Try the fitted cradle/ })).toHaveAttribute(
+    'href',
+    studio + '?example=cradle',
+  );
 });

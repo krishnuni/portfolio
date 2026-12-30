@@ -1,16 +1,21 @@
 # Content provenance
 
-This release describes three working applications using their current repository documentation:
+This release describes four working applications. Each case study draws on the corresponding project documentation.
 
 - [Hush](https://github.com/krishnuni/hush/blob/main/README.md), including its [3 November 2026 verification record](https://github.com/krishnuni/hush/blob/main/docs/STATUS.md).
 - [Gateway](https://github.com/krishnuni/gateway/blob/main/README.md), including its [22 October validation record](https://github.com/krishnuni/gateway/blob/main/docs/VALIDATION.md).
 - [Search Atlas](https://github.com/krishnuni/search-atlas/blob/main/README.md), including its [22 October verification record](https://github.com/krishnuni/search-atlas/blob/main/docs/VERIFICATION.md).
+- [Fold](https://github.com/krishnuni/Fold/tree/9a293205b2e9d6625c39f07cb68b12ee9cb1675c) and its [verification record](https://github.com/krishnuni/Fold/blob/9a293205b2e9d6625c39f07cb68b12ee9cb1675c/docs/VERIFICATION.md).
 
 Images are actual project captures: Hush's `docs/images/library-desktop.png` and `reader-mobile.png`; Gateway's `docs/screenshots/manifolds.png`; Search Atlas's `docs/screenshots/laboratory.png` and `comparison.png`. They are encoded as WebP for delivery, not replaced by planning artwork.
 
 Education, internship, employment, availability and contact use the supplied **Vai Krishnan CV 1.pdf**, dated October 2026. The downloadable document is unchanged. Expected graduation is 2026; completion is not claimed. No LinkedIn address, employment metrics or testimonials were invented.
 
 Project test counts belong to their linked, dated reports and are not a fresh audit of those apps. Keep the CV, time-sensitive profile and curated manifest in step when updating the portfolio.
+
+## Fold
+
+The [studio revision used for the example](https://github.com/krishnuni/Fold/tree/9a293205b2e9d6625c39f07cb68b12ee9cb1675c) supplies the wordmark, the camera mesh and the pattern. The static fallback is a WebP of `docs/camera.png`. The transparent camera is an orthographic render of that object at the [replay](ARCHITECTURE.md#fold-assembly) viewing angles of 0.58 radians azimuth and 0.93 radians elevation. The rails are separate polygons animated from the solved blank. The motion conveys the assembly order. It makes no prediction of physical fit or strength.
 
 ## Bluff Knoll
 

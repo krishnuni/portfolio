@@ -4,9 +4,10 @@ test('record the opening and feature spreads for visual review', async ({ page }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
   await page.evaluate(() => document.fonts.ready.then(() => true));
-  for (const id of ['top', 'hush', 'gateway', 'search-atlas', 'about']) {
+  for (const id of ['top', 'hush', 'gateway', 'search-atlas', 'fold', 'about']) {
     const section = page.locator('#' + id);
     if (id !== 'top') await section.evaluate((el) => el.scrollIntoView());
+    if (id === 'fold') await expect(section.locator('[data-fold]')).toHaveClass(/fold-ready/);
     if (id === 'gateway') {
       await expect(section.locator('[data-crossing] canvas')).toHaveAttribute('data-ready', 'true');
     }
@@ -38,6 +39,7 @@ test('the demos and article text stay within the viewport', async ({ page, isMob
     'work/hush/',
     'work/gateway/',
     'work/search-atlas/',
+    'work/fold/',
     'resume/',
     '404.html',
   ]) {
@@ -57,11 +59,11 @@ test('the demos and article text stay within the viewport', async ({ page, isMob
   }
 });
 
-test('the compact laptop opening includes all three project destinations', async ({ page }) => {
+test('the compact laptop opening includes all four project destinations', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto('./');
   await page.evaluate(() => document.fonts.ready.then(() => true));
   const links = page.locator('.project-index a');
-  await expect(links).toHaveCount(3);
+  await expect(links).toHaveCount(4);
   for (const link of await links.all()) await expect(link).toBeInViewport({ ratio: 1 });
 });

@@ -392,3 +392,19 @@ document.querySelectorAll<HTMLElement>('[data-search-study]').forEach(mountSearc
 
 const play = document.querySelector<HTMLButtonElement>('[data-motion]');
 if (play && 'IntersectionObserver' in window && 'ResizeObserver' in window) motion(play);
+
+// Leave the static rendering in place until the compact interactive study is in view.
+const fold = document.querySelector<HTMLElement>('[data-fold]');
+if (fold && 'IntersectionObserver' in window && 'ResizeObserver' in window) {
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      void import('./fold.ts')
+        .then(({ mount }) => mount(fold))
+        .catch(() => fold.classList.remove('fold-ready'));
+    },
+    { rootMargin: '500px' },
+  );
+  observer.observe(fold);
+}
