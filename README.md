@@ -4,7 +4,7 @@ My software engineering portfolio features **Hush**, **Gateway**, **Search Atlas
 
 **[Visit the portfolio](https://vai.is-a.dev/)** · [Design](docs/DESIGN.md) · [Architecture](docs/ARCHITECTURE.md) · [Verification](docs/VERIFICATION.md)
 
-![Desktop opening before the addition of Needle](docs/screenshots/desktop.jpg)
+![Desktop opening with all five selected projects](docs/screenshots/desktop.jpg)
 
 ## The experience
 
@@ -41,6 +41,10 @@ The case studies describe each implementation, its trade-offs and the limits of 
 ![Fold camera insert and assembly controls](docs/screenshots/fold.jpg)
 
 [Fold on a phone viewport](docs/screenshots/fold-phone.jpg)
+
+![Needle showing the sample record and listening ranks](docs/screenshots/needle.jpg)
+
+[Needle on a phone viewport](docs/screenshots/needle-phone.jpg)
 
 ![Lasso with the original Treefrog drawing](docs/screenshots/lasso.jpg)
 

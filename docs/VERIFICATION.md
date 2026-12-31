@@ -4,7 +4,7 @@
 
 Each push to main has its own [GitHub Actions result](https://github.com/krishnuni/portfolio/actions/workflows/pages.yml). The build checks all eight HTML documents, local references and the PDF header of the downloadable CV before browser verification.
 
-The [desktop](screenshots/desktop.jpg) and [phone](screenshots/phone.jpg) captures show the opening before Needle was added. Current index and project screenshots are attached to each browser verification run. The [Fold desktop](screenshots/fold.jpg) and [phone](screenshots/fold-phone.jpg) captures show the assembly player in its initial state. Compare [Hush](screenshots/hush.jpg), [Gateway](screenshots/gateway.jpg), [Search Atlas](screenshots/search-atlas.jpg), [Lasso](screenshots/lasso.jpg) and [Phantom Jam](screenshots/phantom-jam.jpg) with the [design notes](DESIGN.md).
+The [desktop](screenshots/desktop.jpg) and [phone](screenshots/phone.jpg) captures show the opening. The [Needle desktop](screenshots/needle.jpg) and [phone](screenshots/needle-phone.jpg) views show the sample record sorted by play count. The [Fold desktop](screenshots/fold.jpg) and [phone](screenshots/fold-phone.jpg) captures show the assembly player in its initial state. Compare [Hush](screenshots/hush.jpg), [Gateway](screenshots/gateway.jpg), [Search Atlas](screenshots/search-atlas.jpg), [Lasso](screenshots/lasso.jpg) and [Phantom Jam](screenshots/phantom-jam.jpg) with the [design notes](DESIGN.md).
 
 ## Automated coverage
 
