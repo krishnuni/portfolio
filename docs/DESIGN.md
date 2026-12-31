@@ -12,6 +12,7 @@ The background is charcoal. Warm white carries the name, vermilion carries the l
 - **Gateway** stretches the Earth–Moon passage across blue-black. Selecting a path turns it white and dims the other 32. A separate capture shows the Sun–Jupiter experiment in Gateway.
 - **Search Atlas** uses bottle green (#254C39), a darker map (#132F23), explored cells (#406B53), sage markers (#AAC6A7), a gold route (#F1D58A) and warm type (#F3F0DE). Both routes use the same terrain so the trade-off between cost and moves is visible.
 - **Fold** pairs warm board and a vermilion camera on charcoal. The fine lines trace the edges of the two short walls as they rise. The view turns over to reveal the locking tabs, then returns upright to seat the camera.
+- **Needle** prints four track names on a record sleeve. Lime marks the play count side and lilac marks the weighted side. The same names change position when the ranking changes.
 
 ## Passion projects
 

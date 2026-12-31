@@ -1,6 +1,6 @@
 # Implementation
 
-The generator reads the project manifest and produces seven HTML documents. Vite processes the stylesheet and TypeScript entry and copies the public fonts, project images and CV. Canonical URLs and the asset base are separate so the same source runs at a domain root or under a project path.
+The generator reads the project manifest and produces eight HTML documents. Vite processes the stylesheet and TypeScript entry and copies the public fonts, project images and CV. Canonical URLs and the asset base are separate so the same source runs at a domain root or under a project path.
 
 ## Lettering and motion
 
@@ -68,3 +68,9 @@ The south and north cameras point 20° above the horizontal with a focal length 
 ## Delivery
 
 The build checks landmarks, local references and the PDF header. Browser tests exercise production files through Vite preview. The site uses local assets and has no analytics service or contact backend.
+
+## Needle rankings
+
+The homepage and case study both render the same sample record. The generator calculates the first side with the TypeScript module used by the browser. The count side remains readable without JavaScript.
+
+Each sample track has a list of play counts grouped by age in days. The second side sums `count × 2^(-age / 21)` over each group and ranks by the unrounded result. The browser only rounds for display. The full app measures age in seconds relative to the newest saved event. All times in this example fall on whole days.

@@ -1,11 +1,12 @@
 # Content provenance
 
-This release describes four working applications. Each case study draws on the corresponding project documentation.
+This release describes five working applications. Each case study draws on the corresponding project documentation.
 
 - [Hush](https://github.com/krishnuni/hush/blob/main/README.md), including its [3 November 2026 verification record](https://github.com/krishnuni/hush/blob/main/docs/STATUS.md).
 - [Gateway](https://github.com/krishnuni/gateway/blob/main/README.md), including its [22 October validation record](https://github.com/krishnuni/gateway/blob/main/docs/VALIDATION.md).
 - [Search Atlas](https://github.com/krishnuni/search-atlas/blob/main/README.md), including its [22 October verification record](https://github.com/krishnuni/search-atlas/blob/main/docs/VERIFICATION.md).
 - [Fold](https://github.com/krishnuni/Fold/tree/9a293205b2e9d6625c39f07cb68b12ee9cb1675c) and its [verification record](https://github.com/krishnuni/Fold/blob/9a293205b2e9d6625c39f07cb68b12ee9cb1675c/docs/VERIFICATION.md).
+- [Needle](https://github.com/krishnuni/Needle) and its [ranking and sync logic](https://github.com/krishnuni/Needle/blob/611c8c612f1cc9c5e09b3b58c207d3c56e6800cc/core.mjs). The four tracks on the interactive sleeve are fictional. The demonstration uses no listener account, API key or personal archive.
 
 Images are actual project captures: Hush's `docs/images/library-desktop.png` and `reader-mobile.png`; Gateway's `docs/screenshots/manifolds.png`; Search Atlas's `docs/screenshots/laboratory.png` and `comparison.png`. They are encoded as WebP for delivery, not replaced by planning artwork.
 

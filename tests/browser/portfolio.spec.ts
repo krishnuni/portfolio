@@ -16,7 +16,7 @@ test('homepage, project destinations and the real CV are available', async ({ pa
   await expect(book.locator('img')).toHaveAttribute('src', /treefrog.webp/);
   await expect(book.getByRole('heading', { name: 'Passion projects' })).toBeVisible();
   await expect(page.locator('section#hush')).toBeVisible();
-  for (const id of ['hush', 'gateway', 'search-atlas', 'fold']) {
+  for (const id of ['hush', 'gateway', 'search-atlas', 'fold', 'needle']) {
     const response = await request.get(`work/${id}/`);
     expect(response.status()).toBe(200);
     expect(await response.text()).toContain('What I built');
@@ -158,6 +158,7 @@ test('reduced-motion presentation and selected pages pass automated accessibilit
     'work/gateway/',
     'work/search-atlas/',
     'work/fold/',
+    'work/needle/',
     'resume/',
     '404.html',
   ]) {
@@ -191,7 +192,8 @@ test('the index jumps to each feature and the case studies form a complete circu
     ['hush', 'Hush', 'gateway'],
     ['gateway', 'Gateway', 'search-atlas'],
     ['search-atlas', 'Search Atlas', 'fold'],
-    ['fold', 'Fold', 'hush'],
+    ['fold', 'Fold', 'needle'],
+    ['needle', 'Needle', 'hush'],
   ];
   for (const [id, name, next] of circuit) {
     await page.goto('./#work');
@@ -281,4 +283,31 @@ test('Fold can be stepped, played, paused and opened in the studio', async ({ pa
     'href',
     studio + '?example=cradle',
   );
+});
+
+test('Needle ranks the same sample by plays and recent weight on both pages', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const path of ['./#needle', 'work/needle/']) {
+    await page.goto(path);
+    const study = page.locator('[data-needle]');
+    const first = study.locator('li').first();
+    await expect(study.locator('li')).toHaveCount(4);
+    await expect(first.locator('strong')).toHaveText('Static Bloom');
+    await expect(first.locator('span')).toHaveText('28');
+    const recent = study.getByRole('button', { name: 'Recent weight', exact: true });
+    await recent.press('Enter');
+    await expect(recent).toHaveAttribute('aria-pressed', 'true');
+    await expect(first.locator('strong')).toHaveText('Sea Glass');
+    await expect(first.locator('span')).toHaveText('11.14');
+    await expect(study.locator('figcaption')).toContainText('three weeks');
+    await study.getByRole('button', { name: 'Most played', exact: true }).click();
+    await expect(first.locator('strong')).toHaveText('Static Bloom');
+    const project = page.locator('#needle, .case-needle');
+    await expect(project.locator('a.button')).toHaveAttribute(
+      'href',
+      'https://krishnuni.github.io/Needle/',
+    );
+    await expect(project.locator('a[href="https://github.com/krishnuni/Needle"]')).toHaveCount(1);
+    await expect(page.locator('body')).not.toContainText('undefined');
+  }
 });

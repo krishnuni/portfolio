@@ -18,6 +18,7 @@ export default defineConfig({
         gateway: resolve('work/gateway/index.html'),
         atlas: resolve('work/search-atlas/index.html'),
         fold: resolve('work/fold/index.html'),
+        needle: resolve('work/needle/index.html'),
         resume: resolve('resume/index.html'),
         notFound: resolve('404.html'),
       },
