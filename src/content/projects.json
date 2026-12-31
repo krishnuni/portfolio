@@ -186,5 +186,50 @@
     "takeaway": "The hardest part was the few millimetres a tab travels before it reaches its slot. A drawing of the finished tray hides that entire problem.",
     "secondaryImage": null,
     "secondaryAlt": null
+  },
+  {
+    "id": "needle",
+    "number": "05",
+    "name": "Needle",
+    "category": "Listening history",
+    "tagline": "What’s been on repeat lately?",
+    "summary": "I wanted to see how my taste had changed over the years. Needle brings Spotify and Last.fm into one searchable timeline and keeps Apple Music Replay alongside it. Your library stays in your browser.",
+    "live": "https://krishnuni.github.io/Needle/",
+    "repo": "https://github.com/krishnuni/Needle",
+    "evidence": "https://github.com/krishnuni/Needle/blob/main/tests.mjs",
+    "stack": [
+      "JavaScript",
+      "IndexedDB",
+      "Web Workers",
+      "Last.fm API"
+    ],
+    "intro": "A song I played every day for a week could be buried under years of old favourites. I wanted to find that song again, even if all I remembered was roughly when I heard it. That meant getting years of listening history from different services into a form I could search.",
+    "contribution": "I built a browser app that reads Spotify exports and Last.fm scrobbles, draws a timeline and lets me search by date, artist, track or genre. I can correct a genre for one track or a whole artist. With a Last.fm API key that has read access, opening the archive also brings in new plays.",
+    "decisions": [
+      {
+        "title": "Give recent favourites a chance.",
+        "text": "I kept the ordinary play count and added a second way to rank tracks. Each play loses half its weight every 21 days. Four plays six weeks ago are worth one play today. Flip the record above to see the same four tracks change places."
+      },
+      {
+        "title": "Decide where one source takes over.",
+        "text": "Spotify and Last.fm can record the same listen at different times. I keep Spotify’s records through the end of its export and take Last.fm plays after that point. This avoids counting both, at the cost of missing plays from other services during the overlap."
+      },
+      {
+        "title": "Leave gaps visible.",
+        "text": "An Apple Music Replay summary can tell me a song’s play count and the first and last times I heard it. It can’t tell me when the plays in between happened. I keep those rankings in a separate view so an annual total never becomes a made-up run of dates."
+      }
+    ],
+    "architecture": [
+      "Spotify archive or Last.fm records",
+      "Import and validation in a worker",
+      "Track catalogue and timestamped plays",
+      "Local storage in IndexedDB",
+      "Timeline, genre filters and rankings"
+    ],
+    "verification": "The test suite checks repeat imports, overlapping exports, late scrobbles and multiple tracks recorded in the same second. It also checks that a Replay import leaves the timeline and the next sync timestamp untouched.",
+    "limits": "Direct updates require a Last.fm API key with read access. A CSV import works without one. Last.fm plays have no measured duration here, so only Spotify contributes to listening hours. Clearing site data removes the local library unless you’ve exported a backup.",
+    "takeaway": "A week can be easier to remember than a song title. That’s why the same search box accepts both.",
+    "secondaryImage": null,
+    "secondaryAlt": null
   }
 ]

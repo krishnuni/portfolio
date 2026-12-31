@@ -95,7 +95,15 @@ function hinge() {
     return `<path d="M12 81 52 56 L${x+40} ${y-25} L${x} ${y} Z"/>`;
   }).join('');
 }
+function record() {
+  const grooves = [44, 40, 36, 32, 28, 24, 20]
+    .map(r => `<circle cx="47" cy="49" r="${r}"/>`).join('');
+  return `${grooves}<circle cx="47" cy="49" r="12" stroke-width="9"/>
+    <path d="M87 8 76 39 59 53" fill="none" stroke="var(--paper)" stroke-width="9"/>
+    <path d="M87 8 76 39 59 53" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="87" cy="8" r="5" fill="currentColor"/>`;
+}
 export function vignette(id) {
   return `<svg class="vignette" viewBox="0 0 96 96" aria-hidden="true" stroke="currentColor"
-    fill="none" stroke-width="2.25">${({ hush: pages, gateway: trajectories, 'search-atlas': terrain, fold: hinge })[id]()}</svg>`;
+    fill="none" stroke-width="2.25">${({ hush: pages, gateway: trajectories, 'search-atlas': terrain, fold: hinge, needle: record })[id]()}</svg>`;
 }

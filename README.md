@@ -1,10 +1,10 @@
 # Vai Krishnan — Software engineering
 
-My software engineering portfolio features **Hush**, **Gateway**, **Search Atlas** and **Fold**, with case studies, experience and a downloadable CV.
+My software engineering portfolio features **Hush**, **Gateway**, **Search Atlas**, **Fold** and **Needle**, with case studies, experience and a downloadable CV.
 
 **[Visit the portfolio](https://vai.is-a.dev/)** · [Design](docs/DESIGN.md) · [Architecture](docs/ARCHITECTURE.md) · [Verification](docs/VERIFICATION.md)
 
-![Desktop opening with all four selected projects](docs/screenshots/desktop.jpg)
+![Desktop opening before the addition of Needle](docs/screenshots/desktop.jpg)
 
 ## The experience
 
@@ -14,6 +14,7 @@ The opening combines custom lettering with a moving print. Move the pointer acro
 - **[Gateway](https://vai.is-a.dev/work/gateway/)** visualises the geometry of gravitational transport. Pick one of 33 computed trajectories through Earth–Moon L1, then explore the actual Sun–Jupiter experiment, numerical choices and validation record.
 - **[Search Atlas](https://vai.is-a.dev/work/search-atlas/)** demonstrates weighted pathfinding with an editable example. Compare A*, Dijkstra and breadth-first search on the same terrain.
 - **[Fold](https://vai.is-a.dev/work/fold/)** turns a 3D object into a cut-and-crease pattern. [Scrub through 18 folds](https://vai.is-a.dev/#fold) to see a single sheet become a camera insert.
+- **[Needle](https://vai.is-a.dev/work/needle/)** brings Spotify history, Last.fm scrobbles and Apple Music Replay together in the browser. [Flip the sample record](https://vai.is-a.dev/#needle) to compare total plays with a ranking that gives recent listens more weight.
 
 The case studies describe each implementation, its trade-offs and the limits of its verification. The résumé includes the original October 2026 CV.
 
@@ -74,7 +75,7 @@ npx playwright install --with-deps chromium
 BASE_PATH=/portfolio/ npm run test:browser
 ```
 
-In PowerShell, set `$env:BASE_PATH = '/portfolio/'` for the project-path build and browser checks. Browser tests use the actual built artifact, including its base path. They cover desktop/phone navigation, CV delivery, case studies, voice switching, camera assembly, the four passion projects, keyboard controls, weighted search, the reading study, overflow, reduced motion and selected automated accessibility checks. [Executed results and limits](docs/VERIFICATION.md) are separate from configured tests.
+In PowerShell, set `$env:BASE_PATH = '/portfolio/'` for the project-path build and browser checks. Browser tests use the actual built artifact, including its base path. They cover desktop/phone navigation, CV delivery, case studies, voice switching, camera assembly, recent listening scores, the four passion projects, keyboard controls, weighted search, the reading study, overflow, reduced motion and selected automated accessibility checks. [Executed results and limits](docs/VERIFICATION.md) are separate from configured tests.
 
 ## Repository map
 
@@ -90,6 +91,7 @@ In PowerShell, set `$env:BASE_PATH = '/portfolio/'` for the project-path build a
 | `src/lib/search.ts`           | Original small search implementation for this portfolio              |
 | `src/lib/fold.ts`             | Rigid panel rotations and cached poses of the camera insert           |
 | `src/fold.ts`                 | Canvas projection, timeline and accessible fold controls              |
+| `src/lib/needle.ts`           | Sample listening history and the 21-day weighting calculation       |
 | `src/voices.ts`               | Two local speech samples and sentence-aligned voice switching        |
 | `scripts/sketchbook.mjs`      | Initial artwork, accessible controls and captions                    |
 | `src/art/`                    | Project selection, animation lifecycles and Canvas rendering         |

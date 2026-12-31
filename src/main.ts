@@ -1,3 +1,4 @@
+import { mountNeedle } from './needle.ts';
 import { preview } from './voices.ts';
 import { sketchbook } from './art/index.ts';
 import { motion } from './motion.ts';
@@ -74,6 +75,7 @@ if (links.length) {
   highlight();
 }
 
+document.querySelectorAll<HTMLElement>('[data-needle]').forEach(mountNeedle);
 document.querySelectorAll<HTMLElement>('#hush').forEach(preview);
 document.querySelectorAll<HTMLElement>('[data-sketchbook]').forEach(sketchbook);
 
